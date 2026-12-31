@@ -1,0 +1,146 @@
+/* 로그인하지 않은 첫 화면: 탐색 지도 보드가 있는 한 장(이슈 #669). 색은 tokens.css 의 두 판을 쓴다. 면은 단색이고 장식은 두지 않는다(이슈 #690) */
+
+/* 글씨 크기: 기본은 시안보다 크게. 주소의 ?size=1(작게), 3(더 크게)으로 골라 본다. 하나로 정하면 나머지 두 줄을 지운다 */
+.landing { max-width: 1200px; margin: 0 auto; font-size: var(--t-m); --t-xs: 14px; --t-s: 16px; --t-m: 17px; --t-l: 19px; --t-xl: 24px; }
+:root[data-size="1"] .landing { --t-xs: 13px; --t-s: 14px; --t-m: 16px; --t-l: 18px; --t-xl: 21px; }
+:root[data-size="3"] .landing { --t-xs: 15px; --t-s: 17px; --t-m: 19px; --t-l: 21px; --t-xl: 27px; }
+html:has(.landing) { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (prefers-reduced-motion: reduce) { html:has(.landing) { scroll-behavior: auto; } }
+
+/* 위쪽 띠: 평평한 한 줄 */
+.top.over { position: sticky; top: 0; z-index: 9; background: var(--paper); border-bottom: 1px solid var(--mist); padding-inline: max(var(--s-4), calc((100vw - 1132px) / 2)); }
+.top.over nav { justify-content: center; column-gap: var(--s-5); }
+@media (max-width: 760px) { .top.over nav { display: none; } }
+
+.landing p { max-width: none; }
+.landing h2, .landing h3 { margin: 0; }
+.landing > section { margin-top: var(--s-8); }
+.landing code { font-family: ui-monospace, Consolas, monospace; }
+.landing blockquote { margin: 0; }
+.landing summary { cursor: pointer; }
+.landing .sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-5); margin-bottom: var(--s-4); }
+.landing .sec h2 { font-size: 26px; letter-spacing: -0.025em; }
+.landing .sec p { margin: 0; color: var(--ink-2); font-size: var(--t-s); }
+.landing .tag-won, .landing .tag-lost { display: inline-block; font-size: var(--t-xs); font-weight: 700; line-height: 1.5; border-radius: var(--r-chip); padding: 1px 7px; border: 2px solid var(--won); }
+.landing .tag-lost { border: 1px solid var(--edge); color: var(--ink-2); }
+.landing .tag-lost.is-going { border-color: var(--going); }
+.landing .tag-lost.is-left { border: 1px dashed var(--left); }
+
+/* 머리: 왼쪽은 소개와 설치, 오른쪽은 보드 */
+.landing .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--s-6); align-items: center; padding: var(--s-5) 0 var(--s-6); }
+.landing h1 { font-size: 52px; line-height: 1.15; letter-spacing: -0.035em; margin: 0 0 var(--s-4); }
+.landing h1 span { display: block; }
+.landing h1 span:last-child { text-wrap: balance; font-size: 25px; line-height: 1.35; color: var(--ink-2); margin-top: var(--s-1); letter-spacing: -0.025em; }
+.landing .lead { margin: 0 0 var(--s-5); font-size: var(--t-l); line-height: 1.6; color: var(--ink-2); }
+.landing .hint { margin: var(--s-2) 0 0; }
+
+/* 설치 명령: 가로로 밀지 않고 줄을 바꿔 모두 보인다 */
+.landing .install .cmd { background: var(--paper); border: 1px solid var(--mist); border-radius: 8px; padding: var(--s-3) var(--s-4); }
+.landing .install .acts b { margin-right: auto; font-size: var(--t-s); color: var(--haze); }
+.landing .install .told { margin: var(--s-2) 0 0; padding: 0; border: 0; background: none; font-family: ui-monospace, Consolas, monospace; font-size: var(--t-s); overflow-wrap: anywhere; word-break: break-all; }
+.landing .fits { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: var(--s-3) 0 0; padding: 0; font-size: var(--t-s); color: var(--ink-2); }
+.landing .fits b { color: var(--ink); }
+
+/* 탐색 지도 보드 */
+.landing .board { background: var(--paper); border: 1px solid var(--mist); border-radius: 8px; padding: var(--s-4); min-width: 0; }
+.landing .board header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-1) var(--s-3); }
+.landing .board h2 { font-size: var(--t-l); }
+.landing .board header p { margin: 0; font-size: var(--t-xs); color: var(--haze); }
+.landing .board .asked { margin: 0; padding-bottom: var(--s-2); border-bottom: 1px solid var(--mist); font-size: var(--t-s); color: var(--ink-2); }
+.landing .board .zone { margin-top: var(--s-2); }
+.landing .board h3 { font-size: var(--t-xs); color: var(--ink-2); margin: 0 0 var(--s-1); }
+.landing .areas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.landing .area {
+  width: 100%; height: 100%; padding: 7px 8px; display: flex; flex-direction: column; gap: 2px;
+  text-align: left; font: inherit; font-size: var(--t-xs); line-height: 1.3; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--won); border-radius: 5px;
+}
+/* 이름을 자르지 않는다. 칸의 높이는 내용에 맞고, 같은 줄의 칸끼리는 격자가 맞춘다 */
+.landing .area span { overflow-wrap: anywhere; }
+.landing .area small { margin-top: auto; padding-top: 2px; font-size: 13px; color: var(--ink-2); }
+.landing .area.is-going { border: 1px solid var(--edge); border-top: 3px solid var(--going); }
+.landing .area.is-left { background: transparent; color: var(--ink-2); border: 1px dashed var(--left); }
+.landing .area:hover { border-color: var(--go); }
+.landing .area[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--go); }
+.landing .why { margin: var(--s-2) 0 var(--s-4); padding: var(--s-2) var(--s-3); border-left: 4px solid var(--ink); font-size: var(--t-s); }
+.landing .why p, .landing .why ul { margin: 0; padding: 0; list-style: none; color: var(--ink-2); }
+.landing .why .head { margin-bottom: var(--s-1); color: var(--ink); }
+.landing .why li + li { margin-top: var(--s-1); }
+.landing .why .lost { margin-top: var(--s-3); padding-top: var(--s-2); border-top: 1px dashed var(--left); color: var(--ink-2); }
+.landing .why li b { color: var(--ink); }
+.landing .why em, .landing .won em { font-style: normal; font-weight: 400; white-space: nowrap; color: var(--haze); border-bottom: 1px dashed var(--left); }
+
+/* 지표 한 줄 */
+.landing .numbers { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-5); margin: 0; padding: var(--s-4) 0; border-block: 1px solid var(--mist); }
+.landing .numbers > div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: var(--s-2); }
+.landing .numbers dt { font-size: var(--t-s); color: var(--ink-2); }
+.landing .numbers dd { margin: 0; font-size: var(--t-xl); font-weight: 700; }
+
+/* 번호 목록 */
+.landing .index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mist); }
+.landing .index > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s-3); align-items: baseline; padding: var(--s-4) 0; border-bottom: 1px solid var(--mist); }
+.landing .index .no { font-size: var(--t-s); font-weight: 700; color: var(--pine); }
+.landing .index li > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--s-1) var(--s-5); align-items: baseline; }
+.landing .index h3 { font-size: var(--t-l); }
+.landing .index p, .landing .index blockquote { margin: 0; color: var(--ink-2); }
+.landing .index .with { margin-top: var(--s-1); font-size: var(--t-s); }
+.landing .index p b { color: var(--ink); }
+.landing .files { grid-column: 2; list-style: none; margin: var(--s-1) 0 0; padding: 0; display: grid; gap: var(--s-1); font-size: var(--t-s); color: var(--ink-2); }
+.landing .files li { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-3); }
+.landing .files code { color: var(--ink); }
+
+/* 대상 사용자 */
+.landing .audience { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.landing .audience li { background: var(--paper); border: 1px solid var(--mist); border-radius: 8px; padding: var(--s-4); }
+.landing .audience h3 { font-size: var(--t-l); margin: var(--s-2) 0 var(--s-1); }
+.landing .audience p { margin: 0; color: var(--ink-2); }
+
+/* 탭 줄: 설치 방법(첫 화면, 로그인, 새 조사)과 탐색 기록 */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s-3); }
+.tabs button { min-height: 40px; padding: 0 var(--s-3); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; border: 1px solid var(--edge); border-radius: 6px; background: var(--paper); color: var(--ink-2); }
+.tabs [aria-selected="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+
+/* 탐색 기록 */
+.landing .record { background: var(--paper); border: 1px solid var(--mist); border-radius: 8px; padding: var(--s-4); }
+.landing .record .meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin: 0 0 var(--s-3); padding-bottom: var(--s-3); border-bottom: 1px solid var(--mist); font-size: var(--t-s); color: var(--ink-2); }
+.landing .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.landing .pair > section { border: 1px solid var(--mist); border-radius: 6px; padding: var(--s-3) var(--s-4); min-width: 0; }
+.landing .pair h4 { margin: var(--s-3) 0 var(--s-1); font-size: var(--t-xs); color: var(--haze); }
+.landing .pair details { border-top: 1px solid var(--mist); padding: var(--s-1) 0; }
+.landing .pair summary { color: var(--ink); font-weight: 700; font-size: var(--t-s); }
+.landing .pair ul { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.landing .pair li + li { margin-top: var(--s-3); }
+.landing .pair dl { margin: var(--s-4) 0 0; padding-top: var(--s-3); border-top: 1px solid var(--edge); font-size: var(--t-s); }
+.landing .pair dl > div { display: flex; justify-content: space-between; gap: var(--s-3); color: var(--ink-2); }
+.landing .pair dd { margin: 0; font-weight: 700; color: var(--ink); }
+.landing .pair .lost { border-color: transparent; background: var(--mist-2); }
+.landing .pair p { margin: 0; color: var(--ink-2); font-size: var(--t-s); }
+.landing .pair h3 { margin: 0; font-size: var(--t-m); }
+.landing .record .said { margin-top: var(--s-3); font-size: var(--t-s); }
+.landing .record .said summary { color: var(--pine); }
+.landing .record blockquote { margin-top: var(--s-2); color: var(--ink-2); }
+
+/* 설치와 아래 띠 */
+.landing #install .install { margin-bottom: var(--s-4); }
+.landing .in-ai { border-radius: 8px; }
+.landing .web { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.landing footer { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); align-items: baseline; margin-top: var(--s-8); border-top: 1px solid var(--mist); padding: var(--s-4) 0 0; font-size: var(--t-s); color: var(--haze); }
+.landing footer b { color: var(--ink); }
+.landing footer nav { margin-left: auto; display: flex; gap: var(--s-4); }
+
+@media (max-width: 960px) { .landing .hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .landing > section { margin-top: var(--s-7); }
+  .landing .hero { padding-top: var(--s-3); gap: var(--s-5); }
+  .landing h1 { font-size: 40px; }
+  .landing h1 span:last-child { font-size: 22px; }
+  .landing .board { padding: var(--s-3); }
+  .landing .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing .numbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing .numbers > div { flex-direction: column-reverse; gap: 0; }
+  .landing .index > li { grid-template-columns: 28px minmax(0, 1fr); gap: var(--s-2); }
+  .landing .index li > div, .landing .files li, .landing .pair, .landing .audience { grid-template-columns: minmax(0, 1fr); }
+  .landing .files { grid-column: 1; }
+  .landing .files li { gap: 0; }
+  .landing footer nav { margin-left: 0; }
+}

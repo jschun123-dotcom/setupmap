@@ -1,0 +1,6 @@
+{"items": [
+  {"full_name": "demo/plant-calendar", "description": "Calendar for plants"},
+  {"full_name": "demo/rain-check", "description": "Skip watering after rain"},
+  {"full_name": "demo/plant-leaf-look", "description": null},
+  {"full_name": "demo/pot-list", "description": "Watering list for pots"},
+  {"full_name": "demo/soil-meter", "description": "Reads soil for plant watering"}]}

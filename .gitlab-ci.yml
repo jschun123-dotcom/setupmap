@@ -1,0 +1,106 @@
+# 수업 GitLab에서 전체 검사(bash scripts/check.sh)를 돌리는 CI 파일 (#78)
+#
+# 무엇을 확인하나
+#   1. 이 저장소(프로젝트)에 러너가 배정돼 작업을 받는지
+#   2. 받으면, 로컬과 같은 순서(가상 환경 → 의존성 설치 → 전체 검사)가 러너에서도 통과하는지
+#
+# 파이프라인이 "대기(pending)"로만 남으면
+#   - 이 프로젝트에 쓸 수 있는 러너가 없음: 설정 > CI/CD > 러너에서 배정된 러너 확인(러너 등록은 사람이 함)
+#   - 러너가 꼬리표(tag)가 붙은 작업만 받게 돼 있음: 아래 작업에 tags가 없으므로, 그 러너의 꼬리표를 확인해
+#     "꼬리표 없는 작업도 받기"를 켜거나 작업에 tags를 붙여야 함
+#   - 러너가 docker 실행기가 아니면 image가 무시됨: 러너 실행기 종류 확인
+#
+# 돌리는 때: 기본 브랜치에 올라올 때, 병합 요청(merge request), 수동 실행(파이프라인 실행 단추)에서만.
+# 정기 실행(schedule)은 없음(결정 022)
+# 비밀값·토큰 없음. 공상과학·달멍 원본(incoming/)이 없는 곳이라 그 대조 테스트는 건너뜀(check.sh 동작 그대로)
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+    # 웹의 [다시 학습]과 [배포]가 부른 것(#582, 결정 151). 값의 꼴이 맞을 때만 파이프라인이 생기고 판정 모델 작업만 돈다
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_DATA =~ /^[0-9a-f]{8}$/ && $JUDGE_NEXT =~ /^[0-9]+\.[0-9]+\.[0-9]+$/
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_DEPLOY =~ /^[0-9]+\.[0-9]+\.[0-9]+$/
+
+# 웹서비스(service/)의 검사·배포 작업(#258). 아래 check·bundle-up과 서로 기다리지 않음
+include:
+  - local: service/deploy/ci/service.gitlab-ci.yml
+
+check:
+  # 판을 고정한 파이썬 이미지(git 포함). 로컬 검사 파이썬과 같은 3.14.10
+  image: python:3.14.10-bookworm
+  # 부른 것(trigger)에서는 돌지 않는다. 그 밖은 rules 가 없을 때의 처음 값(브랜치 파이프라인)과 같다
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+      when: never
+    - if: $CI_COMMIT_BRANCH
+  variables:
+    # 조사 기록의 시각은 한국 시각인데 러너는 UTC라, 옛 작업 폴더를 다시 쓰면 "파일 저장보다 미래"로 거부됨(27개 실패)
+    TZ: KST-9
+    # check.sh의 공백 검사(git diff --check 기준...HEAD)에 공통 조상이 필요해 얕은 복제를 끔
+    GIT_DEPTH: "0"
+  script:
+    # 비교 기준: 러너의 작업 폴더에는 origin/main이 없으므로 기본 브랜치를 받아 CHECK_BASE로 줌
+    - git fetch --no-tags origin "+refs/heads/${CI_DEFAULT_BRANCH}:refs/remotes/origin/${CI_DEFAULT_BRANCH}"
+    - export CHECK_BASE="origin/${CI_DEFAULT_BRANCH}"
+    # 준비(scripts/check.sh 머리말의 리눅스 순서 그대로)
+    - python3 -m venv .venv
+    - .venv/bin/python -m pip install -r requirements-dev.txt
+    - bash scripts/check.sh
+
+# 작은 환경 묶음을 컨테이너로 띄워 건강 확인까지 보는 검사(CT 첫걸음, #85, 결정 022)
+#
+# 순서(python -m fogmap.up 머리말): 도커 확인 → 묶음 만들기·검사 → 띄우기 → 건강 확인 → 반드시 내림
+# 결과: 작업 기록 마지막 줄(사람용 한 줄)과 산출물 bundle-up/result.json(기계용)
+#
+# 러너 실행기에 따라
+#   - docker 실행기: 아래 image와 docker-in-docker 서비스를 씀. 서비스는 러너가 privileged여야 뜸.
+#     안 뜨면 도커 서버에 닿지 않아 "건너뜀"(끝 코드 3 → 경고 표시)으로 끝남
+#   - shell 실행기: image·services는 무시되고 그 기계의 docker와 python3를 씀. 없으면 "건너뜀"
+# 건너뜀은 통과로 숨기지 않고 경고(주황)로 보임. 띄우기·건강 확인 실패는 실패(빨강)
+# 공용 서버: 작은 묶음 하나(whoami 이미지 약 5MB), 호스트 포트를 열지 않음, 10분 제한, 비밀값 없음
+bundle-up:
+  image: docker:29.10.2-cli
+  services:
+    - name: docker:29.10.2-dind
+      alias: docker
+  variables:
+    # docker-in-docker를 TLS 없이(tcp://docker:2375). 이 작업 안에서만 쓰는 서버라 바깥에 열리지 않음
+    DOCKER_TLS_CERTDIR: ""
+    UP_PROJECT: "fogmap-up-${CI_PIPELINE_ID}-${CI_JOB_ID}"
+    # 시간: 작업 10분 > 스크립트 7분 30초 + after_script 2분(둘의 합이 작업 시간을 넘지 않아야 after_script가 돎).
+    # 스크립트 안의 fogmap.up은 절대 기한 --budget 420초(7분, 정리 100초 포함)로 스스로 먼저 끝냄.
+    # after_script는 명령마다 timeout을 붙여 합이 105초(2분 안): 하나가 멈춰도 다음 정리로 넘어감
+    RUNNER_SCRIPT_TIMEOUT: 7m30s
+    RUNNER_AFTER_SCRIPT_TIMEOUT: 2m
+  timeout: 10m
+  # 작업에도 같은 조건을 그대로(워크플로 조건이 넓어져도 이 작업은 정기 실행·API·트리거에서 돌지 않게, 결정 022)
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "web"
+  before_script:
+    # docker:cli 이미지(알파인)에는 파이썬이 없어 설치. fogmap은 표준 라이브러리만 씀
+    - command -v python3 >/dev/null || apk add --no-cache python3
+  script:
+    - python3 -m fogmap.up examples/bundle-up/up.json --out bundle-up/out --result bundle-up/result.json --project "$UP_PROJECT" --budget 420
+  after_script:
+    # 작업이 끊기거나 시간이 넘어도 띄운 것을 내림(이미 내렸으면 아무 일도 없음). 묶음 파일이 없으면 띄운 것도 없음
+    # 도커 위치는 fogmap.up과 같은 규칙: DOCKER_HOST가 없고 이름 docker가 풀리면 docker-in-docker 서비스
+    - if [ -z "${DOCKER_HOST:-}" ] && timeout 5 python3 -c "import socket; socket.gethostbyname('docker')" 2>/dev/null; then export DOCKER_HOST=tcp://docker:2375; fi
+    - timeout 20 docker rm -f "${UP_PROJECT}-probe" >/dev/null 2>&1 || true
+    - if [ -f bundle-up/out/docker-compose.yml ]; then timeout 40 docker compose -p "$UP_PROJECT" -f bundle-up/out/docker-compose.yml down -v --remove-orphans --timeout 10 || true; fi
+    # 남은 자원 확인(건강 확인 컨테이너 포함, 있으면 작업 기록에 보임)
+    - echo "남은 컨테이너·건강 확인 컨테이너·네트워크·볼륨:"
+    - timeout 10 docker ps -aq --filter "label=com.docker.compose.project=$UP_PROJECT" || true
+    - timeout 10 docker ps -aq --filter "name=^${UP_PROJECT}-probe$" || true
+    - timeout 10 docker network ls -q --filter "label=com.docker.compose.project=$UP_PROJECT" || true
+    - timeout 10 docker volume ls -q --filter "label=com.docker.compose.project=$UP_PROJECT" || true
+  allow_failure:
+    exit_codes: [3]
+  artifacts:
+    when: always
+    paths:
+      - bundle-up/
+    expire_in: 1 week

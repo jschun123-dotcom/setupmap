@@ -1,0 +1,6 @@
+{
+  "name": "setupmap",
+  "version": "0.1.0",
+  "description": "조사하는 동안 대화 옆에 셋업 지도를 띄워, 걷힌 자리와 아직 못 본 자리를 보여 줌",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,5 @@
+{
+ "title": "추가 지시 예시(지어낸 기록)",
+ "note": "example-C1을 본 사람이 지시 파일로 볼 곳·검색어를 더하고 다시 돈 조사",
+ "cells": [{"id": "C1", "name": "목적과 결과", "runs": ["example-C1-again"]}]
+}

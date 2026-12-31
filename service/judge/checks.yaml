@@ -1,0 +1,12 @@
+# 과적합과 누수 점검(check.py)의 문턱. 근거는 ../deploy/judge_checks.md.
+# gate.yaml 처럼 R1 전에 고정하고 R5 까지 바꾸지 않는다(바꾸면 change_kind.py 가 멈춘다).
+same_purpose_cosine: 0.98     # ② 누수: train 과 test 의 목적 글이 이만큼 닮으면 탈락
+missing_gap: 0.15             # ③ 경고: 문제 안에서 정답과 오답의 결측 비율 차이(평균)
+shuffled_over_blind: 0.05     # ⑤ 누수: 라벨을 섞은 모델과, 진짜 정답을 읽지 않고 가르친 모델의 recall@3 차이. 95% 구간의 아래끝이 이보다 높으면 탈락
+shuffles: 5                   # ⑤ 섞는 횟수(씨앗)
+curve:                        # ① 학습 곡선. 모두 파이프라인을 멈추지 않음
+  fractions: [0.25, 0.5, 0.75, 1.0]
+  seeds: 5
+  gap: 0.10                   # train - validation 이 이보다 크면 '차이가 큼'
+  rise: 0.01                  # 자료를 75%에서 100%로 늘렸을 때 validation 이 이만큼 오르면 '아직 오름', 이만큼 내리면 '내려감'
+  low: 0.15                   # 무작위보다 이만큼도 높지 않으면 '낮음'

@@ -1,0 +1,952 @@
+{
+ "달 새 충돌구 탐지 서비스": {
+  "queries": [
+   "lunar crater detection",
+   "lunar surface change detection",
+   "moon impact crater"
+  ],
+  "about": [
+   "lunar",
+   "crater"
+  ],
+  "answers": {
+   "github.com lunar crater detection": [
+    [
+     "crater-detection",
+     "https://github.com/wdoppenberg/crater-detection",
+     "wdoppenberg/crater-detection - Autonomous Lunar Orbit Navigation Using Ellipse R-CNN and Crater Pattern Matching"
+    ],
+    [
+     "Crater-Detection-on-Lunar-Surface",
+     "https://github.com/isatyamks/Crater-Detection-on-Lunar-Surface",
+     "isatyamks/Crater-Detection-on-Lunar-Surface - Utilizing a pre-trained Mask R-CNN model for the automatic detection of lunar craters"
+    ],
+    [
+     "Lunar_Crater_Detection_Data",
+     "https://github.com/yizuifangxiuyh/Lunar_Crater_Detection_Data",
+     "yizuifangxiuyh/Lunar_Crater_Detection_Data - A new lunar crater dataset that contains nearly 20,000 craters captured from different NAC CDR images for crater detection studies."
+    ],
+    [
+     "CraterNet",
+     "https://github.com/QuentinGlaude/CraterNet",
+     "QuentinGlaude/CraterNet - A Fully Convolutional Neural Network for Lunar Crater Detection Based on Remotely Sensed Data"
+    ],
+    [
+     "Crater-Explorer",
+     "https://github.com/firestarx35/Crater-Explorer",
+     "firestarx35/Crater-Explorer - Lunar and Martian Crater Detection and Surface Dating Application"
+    ],
+    [
+     "Crater_Detection",
+     "https://github.com/Pirate-Emperor/Crater_Detection",
+     "Pirate-Emperor/Crater_Detection - Crater_Detection is a specialized repository developed by Pirate-Emperor that focuses on identifying and outlining impact craters on lunar surfaces. This project combines the outputs of various lunar models, including Lunar_ISR, Crater_Detection itself, Height_Map, DTM_3D, Slope, Shadow, and Hazard_Map, to create detailed crater maps."
+    ],
+    [
+     "DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE",
+     "https://github.com/Anjanathangavel/DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE",
+     "Anjanathangavel/DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE"
+    ],
+    [
+     "lunar_crater_detection",
+     "https://github.com/PrasannaMishra001/lunar_crater_detection",
+     "PrasannaMishra001/lunar_crater_detection - Lunar Crater Matching Using Triangle-Based Global Second-Order Similarity for Precision Navigation | AIP Group 3 Project"
+    ],
+    [
+     "lunar_crater_detection",
+     "https://github.com/RithikaHamsagouni/lunar_crater_detection",
+     "RithikaHamsagouni/lunar_crater_detection"
+    ],
+    [
+     "Dbyolo",
+     "https://github.com/cfk4563/Dbyolo",
+     "cfk4563/Dbyolo - DBYOLO：Dual-Backbone YOLO Network for Lunar Crater Detection"
+    ],
+    [
+     "lunar-crater-detector",
+     "https://github.com/rammaruboina-rgb/lunar-crater-detector",
+     "rammaruboina-rgb/lunar-crater-detector - Automatic crater detection on grayscale lunar PNG images using OpenCV, morphological operations, and ellipse fitting."
+    ],
+    [
+     "lunar_crater_detection_diffusion_models",
+     "https://github.com/RithikaHamsagouni/lunar_crater_detection_diffusion_models",
+     "RithikaHamsagouni/lunar_crater_detection_diffusion_models"
+    ],
+    [
+     "lunar-crater-detection",
+     "https://github.com/Daylinn/lunar-crater-detection",
+     "Daylinn/lunar-crater-detection"
+    ],
+    [
+     "Lunar-Crater-Detection-",
+     "https://github.com/DHANUSHGANDEPALLI/Lunar-Crater-Detection-",
+     "DHANUSHGANDEPALLI/Lunar-Crater-Detection- - To Detect the sub kilometer craters on the lunar surface using YOLOv8 model , trained with custom dataset prepared by tiling LROC WAC Mosaic 100meter / pixel."
+    ],
+    [
+     "Lunar_Docs",
+     "https://github.com/Pirate-Emperor/Lunar_Docs",
+     "Pirate-Emperor/Lunar_Docs - Lunar Navigation is a critical component for the success of lunar missions, a multifaceted system aims to ensure safe lunar navigation through the generation of high-resolution hazard maps, employing super-resolution methods, crater detection, crater pattern matching, and visual terrain relative navigation."
+    ]
+   ],
+   "github.com lunar surface change": [],
+   "github.com lunar surface": [
+    [
+     "vim-luna",
+     "https://github.com/notpratheek/vim-luna",
+     "notpratheek/vim-luna - Touchdown on Lunar Surface ! :)"
+    ],
+    [
+     "Crater-Detection-on-Lunar-Surface",
+     "https://github.com/isatyamks/Crater-Detection-on-Lunar-Surface",
+     "isatyamks/Crater-Detection-on-Lunar-Surface - Utilizing a pre-trained Mask R-CNN model for the automatic detection of lunar craters"
+    ],
+    [
+     "O3DTM",
+     "https://github.com/tw7044/O3DTM",
+     "tw7044/O3DTM - 3D thermal physical model for the lunar surface"
+    ],
+    [
+     "lunarsky",
+     "https://github.com/aelanman/lunarsky",
+     "aelanman/lunarsky - An astropy extension to describe observations from the surface of the Moon."
+    ],
+    [
+     "moon-surface",
+     "https://github.com/TarasShyn/moon-surface",
+     "TarasShyn/moon-surface - Real-time WebGPU lunar surface: procedural craters and rocks, soft sun shadows over a curved Moon, a moving sky with the Earth."
+    ],
+    [
+     "Image_Restoration_On_Lunar_Surface_Images",
+     "https://github.com/Dhanvanth0905/Image_Restoration_On_Lunar_Surface_Images",
+     "Dhanvanth0905/Image_Restoration_On_Lunar_Surface_Images - This repository compares Wiener, Median, and Gaussian filters for lunar surface image restoration."
+    ],
+    [
+     "Rock-Segmentation-Artificial-Lunar-Landscape",
+     "https://github.com/Moeinh77/Rock-Segmentation-Artificial-Lunar-Landscape",
+     "Moeinh77/Rock-Segmentation-Artificial-Lunar-Landscape - Kaggle's Photorealistic images of the Moon's surface with ground truth rock segmentation."
+    ],
+    [
+     "Image-Restoration-on-Lunar-Surface-Images",
+     "https://github.com/Jayasurya-Marasani/Image-Restoration-on-Lunar-Surface-Images",
+     "Jayasurya-Marasani/Image-Restoration-on-Lunar-Surface-Images - This repository compares Wiener, Median, and Gaussian filters for lunar surface image restoration."
+    ],
+    [
+     "StereoLunar",
+     "https://github.com/clementinegrethen/StereoLunar",
+     "clementinegrethen/StereoLunar - Official implementation of \"Adapting Stereo Vision From Objects To 3D Lunar Surface Reconstruction with the StereoLunar Dataset\", ICCV W 2025"
+    ],
+    [
+     "Crater-Explorer",
+     "https://github.com/firestarx35/Crater-Explorer",
+     "firestarx35/Crater-Explorer - Lunar and Martian Crater Detection and Surface Dating Application"
+    ],
+    [
+     "DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE",
+     "https://github.com/Anjanathangavel/DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE",
+     "Anjanathangavel/DETECTION-OF-CRATERS-AND-BOULDERS-IN-LUNAR-SURFACE"
+    ],
+    [
+     "ARKit-Stereoscope",
+     "https://github.com/Physicslibrary/ARKit-Stereoscope",
+     "Physicslibrary/ARKit-Stereoscope - Visualize the lunar surface with 3D files generated from https://trek.nasa.gov/moon"
+    ],
+    [
+     "lstm",
+     "https://github.com/ishigami-lab/lstm",
+     "ishigami-lab/lstm - Lunar surface topographic map"
+    ],
+    [
+     "Work.LunarSurface",
+     "https://github.com/KimchiAndChips/Work.LunarSurface",
+     "KimchiAndChips/Work.LunarSurface"
+    ],
+    [
+     "iono-lugre",
+     "https://github.com/viventriglia/iono-lugre",
+     "viventriglia/iono-lugre - Official repository for the paper \"Observing the Earth’s Plasmasphere and Ionosphere from the Lunar Surface\"."
+    ]
+   ],
+   "github.com crater moon impact": [
+    [
+     "Crater_Explorer",
+     "https://github.com/Pirate-Emperor/Crater_Explorer",
+     "Pirate-Emperor/Crater_Explorer - Crater Explorer is an innovative project developed by Pirate-Emperor that focuses on automatic Impact Crater Detection on the Moon. This project utilizes advanced image processing and machine learning techniques to analyze lunar images and identify impact craters with high precision."
+    ],
+    [
+     "Impact-Cratering",
+     "https://github.com/michael-carter-projects/Impact-Cratering",
+     "michael-carter-projects/Impact-Cratering - [Python] The only two files that make up my Planets, Moons, and Rings course project (Fall 2017)."
+    ],
+    [
+     "ORION",
+     "https://github.com/theradhikakohli08-create/ORION",
+     "theradhikakohli08-create/ORION - Comparative Analysis of Impact Craters on Mars and the Moon"
+    ],
+    [
+     "Saturation-Cratering-Simulation",
+     "https://github.com/JorelAkers/Saturation-Cratering-Simulation",
+     "JorelAkers/Saturation-Cratering-Simulation - Python script that simulates a 500 by 500 km area on a planet or moon then drops impact craters onto that surface every 1000 years. Part one and two use different models for determinging the diameter of the crater. Simulation runs until a certain amount of time passes, than ends, out putting a graph of number of impacts versus time."
+    ],
+    [
+     "hydrothermal-convection-in-porous-media",
+     "https://github.com/mashadab/hydrothermal-convection-in-porous-media",
+     "mashadab/hydrothermal-convection-in-porous-media - A model for hydrothermal convection in porous media. This has applications to several research problems, including the post impact hydrothermal evolution of the Chicxulub crater and the mining of elements from the silicate interior of asteroids and moons, in particular Jupiter’s moon Europa. All the codes will be written in both MATLAB and Python."
+    ],
+    [
+     "FalconX",
+     "https://github.com/SeyeleyeS/FalconX",
+     "SeyeleyeS/FalconX - The Space X Rocket Fa;lcon 9 Collided with the lunar Surface of the moon Aug. 5 2026 while travelling 5400 MPH and creating a Crater roughly 60 feet wide and 12ft deep. Lithium and sodium clouds of debris were observed by scientists confirming its impact near the Einstein Crater"
+    ],
+    [
+     "6th-Planet-Renewed",
+     "https://github.com/RJVB09/6th-Planet-Renewed",
+     "RJVB09/6th-Planet-Renewed - This is a more improved version of my first planet pack It's a small but decent pack. It adds: -Yela: A cold yellow gas giant. Its existence was unknown for a long time, but scientists managed to find it. -Ucko: A small asteroid moon in low orbit around Yela, it has a small sphere of influence making it sometimes hard to get an encounter. -Ela: An icy world covered with endless sheets of ice and a thin atmosphere. The view is rather beautiful when on the correct side."
+    ]
+   ],
+   "huggingface.co lunar crater detection": [
+    [
+     "spice-hl3",
+     "https://github.com/spaceuma/spice-hl3",
+     "spaceuma/spice-hl3 - SPICE-HL3: Single-Photon, Inertial, and Stereo Camera dataset for Exploration of High-Latitude Lunar Landscapes"
+    ],
+    [
+     "SelenoVLM",
+     "https://github.com/TechnicToms/SelenoVLM",
+     "TechnicToms/SelenoVLM - Verifiably grounded machine interpretation of lunar geology"
+    ],
+    [
+     "luseg",
+     "https://github.com/nubot-nudt/luseg",
+     "nubot-nudt/luseg - LuSeg: Efficient Negative and Positive Obstacles Segmentation via Contrast-Driven Multi-Modal Feature Fusion on the Lunar"
+    ]
+   ]
+  },
+  "inside": {
+   "https://github.com/wdoppenberg/crater-detection": {
+    "inside:1": "",
+    "pypi:scipy": "requirements.txt",
+    "pypi:scikit-learn": "requirements.txt",
+    "pypi:astropy": "requirements.txt",
+    "pypi:pandas": "requirements.txt",
+    "pypi:mlflow": "requirements.txt",
+    "pypi:onnx": "requirements.txt",
+    "pypi:spiceypy": "requirements.txt",
+    "pypi:torchvision": "requirements.txt",
+    "pypi:h5py": "requirements.txt",
+    "pypi:torch": "requirements.txt",
+    "pypi:networkx": "requirements.txt",
+    "pypi:numba": "requirements.txt",
+    "pypi:matplotlib": "requirements.txt",
+    "pypi:numpy": "requirements.txt",
+    "pypi:tqdm": "requirements.txt",
+    "name:2:Faster R-CNN": "README.md",
+    "name:2:ResNet": "README.md",
+    "link:2:https://arxiv.org/abs/2001.11584": "README.md#Ellipse R-CNN",
+    "link:2:https://arxiv.org/abs/2009.01228": "README.md#Christian et al., 2020"
+   },
+   "https://github.com/isatyamks/Crater-Detection-on-Lunar-Surface": {
+    "inside:1": "",
+    "pypi:jupyter": "requirements.txt",
+    "pypi:opencv-python": "requirements.txt",
+    "pypi:matplotlib": "requirements.txt",
+    "pypi:ultralytics": "requirements.txt",
+    "pypi:numpy": "requirements.txt",
+    "name:2:YOLO": "readme.md"
+   },
+   "https://github.com/yizuifangxiuyh/Lunar_Crater_Detection_Data": {
+    "inside:1": "",
+    "pypi:opencv-python": "usage_example.py",
+    "pypi:pillow": "usage_example.py",
+    "pypi:numpy": "usage_example.py"
+   },
+   "https://github.com/QuentinGlaude/CraterNet": {
+    "inside:1": ""
+   },
+   "https://github.com/firestarx35/Crater-Explorer": {
+    "inside:1": "",
+    "pypi:jinja2": "requirements.txt",
+    "pypi:fastapi": "requirements.txt",
+    "pypi:ultralytics": "requirements.txt",
+    "pypi:uvicorn": "requirements.txt",
+    "name:2:YOLO": "README.md",
+    "link:2:https://doi.org/10.1029/2011JE003966": "README.md#Robbins and Hynek, 2012",
+    "link:2:https://doi.org/10.1029/2018JE00559": "README.md#Robbins, 2019",
+    "link:2:https://doi.org/10.1016/j.icarus.2014.02.022": "README.md#Robbins et al., 2014",
+    "link:2:https://doi.org/10.1016/j.asr.2019.07.017": "README.md#doi.org/10.1016/j.asr.2019.07.017",
+    "link:2:https://doi.org/10.1109/CVPR.2016.91": "README.md#Redmon et al., 2016",
+    "link:4:https://zenodo.org/records/4418161": "README.md#Jocher et al., 2021",
+    "link:2:https://doi.org/10.1029/2019EA001005": "README.md#Benedix et al., 2020",
+    "link:2:https://doi.org/10.1029/2020EA001598": "README.md#Lagain et al., 2021",
+    "link:2:https://doi.org/10.1029/2021EA002177": "README.md#doi.org/10.1029/2021EA002177",
+    "link:4:https://astrogeology.usgs.gov/maps/": "README.md#THEMIS"
+   },
+   "https://github.com/TarasShyn/moon-surface": {
+    "inside:1": ""
+   },
+   "https://github.com/Pirate-Emperor/Crater_Explorer": {
+    "inside:1": "",
+    "pypi:jinja2": "requirements.txt",
+    "pypi:fastapi": "requirements.txt",
+    "pypi:ultralytics": "requirements.txt",
+    "pypi:uvicorn": "requirements.txt",
+    "link:4:https://astrogeology.usgs.gov/maps/": "README.md#THEMIS",
+    "link:2:https://doi.org/10.1029/2019EA001005": "README.md#Benedix et al., 2020",
+    "link:2:https://doi.org/10.1029/2018JE00559": "README.md#Robbins, 2019"
+   },
+   "https://github.com/SeyeleyeS/FalconX": {
+    "inside:1": ""
+   }
+  },
+  "pypi_missing": []
+ },
+ "태양 폭발 예보 대시보드": {
+  "queries": [
+   "solar flare forecast",
+   "solar flare prediction",
+   "solar flare dashboard"
+  ],
+  "about": [
+   "solar",
+   "flare"
+  ],
+  "answers": {
+   "github.com solar flare forecast": [
+    [
+     "flare_duration_forecasting",
+     "https://github.com/USNavalResearchLaboratory/flare_duration_forecasting",
+     "USNavalResearchLaboratory/flare_duration_forecasting - Solar Flare Duration Forecasting"
+    ],
+    [
+     "solar_flares_forecasting",
+     "https://github.com/iknyazeva/solar_flares_forecasting",
+     "iknyazeva/solar_flares_forecasting - The sun produces solar flares, which have the power to affect the Earth and near-Earth environment with their great bursts of electromagnetic energy and particles. These flares have the power to blow out transformers on power grids and disrupt satellite systems. There is a long lasting task of predictions such events for minimizing its negative impact. Doing so is a difficult task because of the rarity of these events. The success in this task not changes sig"
+    ],
+    [
+     "Solar-Flare-Forecast",
+     "https://github.com/juliabringewald/Solar-Flare-Forecast",
+     "juliabringewald/Solar-Flare-Forecast - A Comparative Analysis of Machine Learning Algorithms for Predicting Solar Flare Classes"
+    ],
+    [
+     "solar-flare-forecaster",
+     "https://github.com/inaf-oact-ai/solar-flare-forecaster",
+     "inaf-oact-ai/solar-flare-forecaster - Solar flare forecaster application based on transformer models"
+    ],
+    [
+     "Time-Series-Forecasting",
+     "https://github.com/krishnayash-T/Time-Series-Forecasting",
+     "krishnayash-T/Time-Series-Forecasting - Applied Levenberg Marquardt Algorithm in Matlab for prediction of the next solar flare"
+    ],
+    [
+     "knoxis",
+     "https://github.com/Ashutosh-Chaturvedi/knoxis",
+     "Ashutosh-Chaturvedi/knoxis - Dual-mode solar flare forecasting and nowcasting system built on real Aditya-L1 satellite data (ISRO PRADAN portal)."
+    ],
+    [
+     "Space-Weather-Forecasting-using-igs-solar-parameters-igs",
+     "https://github.com/eshita01/Space-Weather-Forecasting-using-igs-solar-parameters-igs",
+     "eshita01/Space-Weather-Forecasting-using-igs-solar-parameters-igs - Task was to develop an ionospheric model based on different geomagnetic locations on earth. The work done as a part of this internship was to Correlate Total Electron Count (TEC) from GNSS data with solar indices and parameters like flare speed, sunspot number, DST, solar wind speed, etc for an X class flare for some days. Moreover, the results from the correlations were used in order to develop a regional and later on a global "
+    ],
+    [
+     "solar-flare-forecast",
+     "https://github.com/mburchnmsu/solar-flare-forecast",
+     "mburchnmsu/solar-flare-forecast"
+    ],
+    [
+     "flare-forecasting",
+     "https://github.com/ulrichw/flare-forecasting",
+     "ulrichw/flare-forecasting - Python and R machine-learning codes for the forecasting of solar flares"
+    ],
+    [
+     "Solar-flare-dashboard",
+     "https://github.com/amanchadhanusyasree/Solar-flare-dashboard",
+     "amanchadhanusyasree/Solar-flare-dashboard - Solar Flare Forecasting Dashboard"
+    ],
+    [
+     "SolarFlare_Forecasting",
+     "https://github.com/Navya-Chaddha/SolarFlare_Forecasting",
+     "Navya-Chaddha/SolarFlare_Forecasting"
+    ],
+    [
+     "SolarFlareForecasting",
+     "https://github.com/rkrrish/SolarFlareForecasting",
+     "rkrrish/SolarFlareForecasting"
+    ],
+    [
+     "SolarFlareForecasting",
+     "https://github.com/yuan39/SolarFlareForecasting",
+     "yuan39/SolarFlareForecasting - Automatic Solar Flares Forecasting"
+    ],
+    [
+     "Reinforcement-learing-for-Solar-flare-prediction",
+     "https://github.com/KWYi/Reinforcement-learing-for-Solar-flare-prediction",
+     "KWYi/Reinforcement-learing-for-Solar-flare-prediction - PyTorch implementation of reinforcement learning, DQN an dDouble DQN, to forecast >=M class solar flare 24 hours prediction."
+    ],
+    [
+     "Sola",
+     "https://github.com/domijan/Sola",
+     "domijan/Sola - Code for \"Solar Flare Forecasting from Magnetic Feature Properties Generated by SMART\""
+    ]
+   ],
+   "github.com solar flare prediction": [
+    [
+     "DATA-SET-FOR-SOLAR-FLARE-PREDICTION",
+     "https://github.com/alciomarhollanda/DATA-SET-FOR-SOLAR-FLARE-PREDICTION",
+     "alciomarhollanda/DATA-SET-FOR-SOLAR-FLARE-PREDICTION"
+    ],
+    [
+     "DeepFlarePred",
+     "https://github.com/Dewald928/DeepFlarePred",
+     "Dewald928/DeepFlarePred - Solar Flare prediction using TCNs and LSTMs"
+    ],
+    [
+     "Solar-flare-prediction",
+     "https://github.com/Luckilyeee/Solar-flare-prediction",
+     "Luckilyeee/Solar-flare-prediction"
+    ],
+    [
+     "Solar-Flares-Prediction-RHESSI-Mission",
+     "https://github.com/Byte7/Solar-Flares-Prediction-RHESSI-Mission",
+     "Byte7/Solar-Flares-Prediction-RHESSI-Mission - Solar flare prediction RHESSI Mission"
+    ],
+    [
+     "SolarFlarePredition",
+     "https://github.com/ZeinabHassani/SolarFlarePredition",
+     "ZeinabHassani/SolarFlarePredition - Solar Flare Prediction"
+    ],
+    [
+     "DeepSWM",
+     "https://github.com/keio-smilab25/DeepSWM",
+     "keio-smilab25/DeepSWM - [ICCV25] Deep Space Weather Model: Long-Range Solar Flare Prediction from Multi-Wavelength Images"
+    ],
+    [
+     "solar_flares_forecasting",
+     "https://github.com/iknyazeva/solar_flares_forecasting",
+     "iknyazeva/solar_flares_forecasting - The sun produces solar flares, which have the power to affect the Earth and near-Earth environment with their great bursts of electromagnetic energy and particles. These flares have the power to blow out transformers on power grids and disrupt satellite systems. There is a long lasting task of predictions such events for minimizing its negative impact. Doing so is a difficult task because of the rarity of these events. The success in this task not changes sig"
+    ],
+    [
+     "Time-Series-Forecasting",
+     "https://github.com/krishnayash-T/Time-Series-Forecasting",
+     "krishnayash-T/Time-Series-Forecasting - Applied Levenberg Marquardt Algorithm in Matlab for prediction of the next solar flare"
+    ],
+    [
+     "solar-flares-prediction",
+     "https://github.com/bessolof/solar-flares-prediction",
+     "bessolof/solar-flares-prediction"
+    ],
+    [
+     "fulldisk-spatial-analytics",
+     "https://github.com/chetrajpandey/fulldisk-spatial-analytics",
+     "chetrajpandey/fulldisk-spatial-analytics - Full-disk Solar Flare Prediction with Deep Learning: Uncovering Prediction Capabilities for Near-limb Solar Flares with Spatial Analytics"
+    ],
+    [
+     "HPF-Two-stage-Hierarchical-Framework-for-Solar-Flare-Prediction",
+     "https://github.com/alphabet666/HPF-Two-stage-Hierarchical-Framework-for-Solar-Flare-Prediction",
+     "alphabet666/HPF-Two-stage-Hierarchical-Framework-for-Solar-Flare-Prediction"
+    ],
+    [
+     "Reinforcement-learing-for-Solar-flare-prediction",
+     "https://github.com/KWYi/Reinforcement-learing-for-Solar-flare-prediction",
+     "KWYi/Reinforcement-learing-for-Solar-flare-prediction - PyTorch implementation of reinforcement learning, DQN an dDouble DQN, to forecast >=M class solar flare 24 hours prediction."
+    ],
+    [
+     "IEEE_BigData2019_SolarFalrePrediction",
+     "https://github.com/fusion-research/IEEE_BigData2019_SolarFalrePrediction",
+     "fusion-research/IEEE_BigData2019_SolarFalrePrediction - solar flare"
+    ],
+    [
+     "solar-flare-prediction",
+     "https://github.com/space-weather-KU/solar-flare-prediction",
+     "space-weather-KU/solar-flare-prediction - predict solar flare"
+    ],
+    [
+     "Flare-Prediction-With-Temporal-Dynamics",
+     "https://github.com/AadiJo/Flare-Prediction-With-Temporal-Dynamics",
+     "AadiJo/Flare-Prediction-With-Temporal-Dynamics - A spatial temporal deep learning system that uses multi channel solar data and attention guided sequence modeling to deliver early and computationally efficient forecasts of major solar flares."
+    ]
+   ],
+   "github.com solar flare dashboard": [
+    [
+     "solar-flare-dashboard",
+     "https://github.com/ShubhamPenkar/solar-flare-dashboard",
+     "ShubhamPenkar/solar-flare-dashboard"
+    ],
+    [
+     "Solar-flare-dashboard",
+     "https://github.com/amanchadhanusyasree/Solar-flare-dashboard",
+     "amanchadhanusyasree/Solar-flare-dashboard - Solar Flare Forecasting Dashboard"
+    ],
+    [
+     "SolarFlare",
+     "https://github.com/CraftArt/SolarFlare",
+     "CraftArt/SolarFlare - Realtime dashboard using D3 and react"
+    ],
+    [
+     "Advanced-Situational-Surveillance-Analytics-Dashboard",
+     "https://github.com/Tripti-Anand/Advanced-Situational-Surveillance-Analytics-Dashboard",
+     "Tripti-Anand/Advanced-Situational-Surveillance-Analytics-Dashboard - Full-stack SSA analytics system leveraging NASA/NOAA data streams for real-time solar flare, CME, SEP, and solar wind intelligence."
+    ],
+    [
+     "SolarFlare-Dashboard",
+     "https://github.com/mihailoshahov-ai/SolarFlare-Dashboard",
+     "mihailoshahov-ai/SolarFlare-Dashboard - 3D Solar Weather Dashboard with NASA APIs"
+    ],
+    [
+     "SolarFlare-Dashboard",
+     "https://github.com/Aryan-Batra/SolarFlare-Dashboard",
+     "Aryan-Batra/SolarFlare-Dashboard"
+    ],
+    [
+     "Flarecast",
+     "https://github.com/armit26/Flarecast",
+     "armit26/Flarecast - Calibrated 24-hour M1.0+ solar flare probability forecaster using live NOAA GOES-18 X-ray telemetry, a zero-skew time-series pipeline, Platt-calibrated LightGBM with TreeSHAP (0.162 Brier, 3.9% ECE, 0.421 TSS on 2024 holdout), and a FastAPI + React/Tailwind dashboard with storm replays and a What-If Lab."
+    ],
+    [
+     "solar-flare-dashboard",
+     "https://github.com/Aditya-Patil06/solar-flare-dashboard",
+     "Aditya-Patil06/solar-flare-dashboard"
+    ],
+    [
+     "solar-flares-dashboard",
+     "https://github.com/L1ZLe/solar-flares-dashboard",
+     "L1ZLe/solar-flares-dashboard"
+    ],
+    [
+     "Solar-Flare-Dashboard",
+     "https://github.com/Agrannya-Singh/Solar-Flare-Dashboard",
+     "Agrannya-Singh/Solar-Flare-Dashboard - A responsive React dashboard that visualizes NASA's solar flare data through an interactive global map and statistical panels. Designed for space enthusiasts to track solar activity patterns with intuitive filtering capabilities. Version 2 includes mapping over the global map"
+    ],
+    [
+     "DONKI-SolarFlare",
+     "https://github.com/ErickGoldberg/DONKI-SolarFlare",
+     "ErickGoldberg/DONKI-SolarFlare - Dashboard feita com pandas e matplotlib com a api da nasa DONKI(Database Of Notifications, Knowledge, Information)"
+    ],
+    [
+     "Solar-Flare-Real-Time-Dashboard",
+     "https://github.com/JoachoNF/Solar-Flare-Real-Time-Dashboard",
+     "JoachoNF/Solar-Flare-Real-Time-Dashboard - Real-time analysis and visualization of solar flares using PyFlink, PyNot, and Grafana."
+    ],
+    [
+     "Solaris",
+     "https://github.com/F123Dash/Solaris",
+     "F123Dash/Solaris - Solar flare nowcasting and forecasting from ISRO's Aditya-L1 X-ray spectrometers, SoLEXS and HEL1OS. Causal flare detection, a master flare catalogue, C+/M+ flare probabilities 10 to 60 minutes ahead"
+    ],
+    [
+     "Solar-Flare-Mission-Control",
+     "https://github.com/SK-1094/Solar-Flare-Mission-Control",
+     "SK-1094/Solar-Flare-Mission-Control - ML-powered solar flare prediction dashboard with simulated telemetry, real-time monitoring, and automated flare-risk forecasting."
+    ],
+    [
+     "Space-Weather-Solar-Flare-Predicton",
+     "https://github.com/Watchman77/Space-Weather-Solar-Flare-Predicton",
+     "Watchman77/Space-Weather-Solar-Flare-Predicton - This is my Dashboard to predict my solar flares"
+    ]
+   ],
+   "huggingface.co solar flare forecast": [
+    [
+     "tensorgpst",
+     "https://github.com/husun0822/tensorgpst",
+     "husun0822/tensorgpst - Tensor Gaussian Process with Contraction for Multi-Channel Imaging Analysis"
+    ],
+    [
+     "DeepSWM",
+     "https://github.com/keio-smilab25/DeepSWM",
+     "keio-smilab25/DeepSWM - Deep Space Weather Model: Long-Range Solar Flare Prediction from Multi-Wavelength Images"
+    ],
+    [
+     "fcn4flare",
+     "https://github.com/NAOC-LAMOST/fcn4flare",
+     "NAOC-LAMOST/fcn4flare - FCN4Flare: Fully Convolution Neural Networks for Flare Detection"
+    ]
+   ]
+  },
+  "inside": {
+   "https://github.com/USNavalResearchLaboratory/flare_duration_forecasting": {
+    "inside:1": "",
+    "pypi:scipy": "light_curves_calc.ipynb",
+    "pypi:scikit-learn": "light_curves_calc.ipynb",
+    "pypi:astropy": "light_curves_calc.ipynb",
+    "pypi:sunpy": "light_curves_calc.ipynb",
+    "pypi:h5py": "light_curves_calc.ipynb",
+    "pypi:matplotlib": "light_curves_calc.ipynb",
+    "pypi:numpy": "light_curves_calc.ipynb",
+    "pypi:seaborn": "random_forest_statistics.ipynb",
+    "pypi:pandas": "random_forest_statistics.ipynb",
+    "name:2:Random Forest": "random_forest_statistics.ipynb"
+   },
+   "https://github.com/iknyazeva/solar_flares_forecasting": {
+    "inside:1": "",
+    "pypi:drms": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:seaborn": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:wget": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:pandas": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:sunpy": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:numpy": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:matplotlib": "Solar flares forecasting_Knyazeva.ipynb",
+    "pypi:tqdm": "Solar flares forecasting_Knyazeva.ipynb"
+   },
+   "https://github.com/juliabringewald/Solar-Flare-Forecast": {
+    "inside:1": "",
+    "pypi:scikit-learn": "Data_Preprocessing.ipynb",
+    "pypi:matplotlib": "KNN_model.ipynb",
+    "pypi:pandas": "KNN_model.ipynb",
+    "pypi:numpy": "KNN_model.ipynb",
+    "name:2:XGBoost": "XGBOOST_model.ipynb",
+    "name:2:Random Forest": "README.md",
+    "link:2:https://arxiv.org/abs/2505.03385": "README.md#arxiv.org/abs/2505.03385",
+    "link:2:https://doi.org/10.3390/astronomy4040023": "README.md#doi.org/10.3390/astronomy4040023"
+   },
+   "https://github.com/alciomarhollanda/DATA-SET-FOR-SOLAR-FLARE-PREDICTION": {
+    "inside:1": "",
+    "pypi:sunpy": "00.0-GET GOES_EVENT.py",
+    "pypi:pandas": "00.0-GET GOES_EVENT.py",
+    "pypi:python-dateutil": "00.0-GET GOES_EVENT.py"
+   },
+   "https://github.com/Dewald928/DeepFlarePred": {
+    "inside:1": "",
+    "pypi:gradient-sdk": "environment.yml",
+    "pypi:gradient-statsd": "environment.yml",
+    "pypi:pyqtwebengine": "environment.yml",
+    "pypi:marshmallow": "environment.yml",
+    "pypi:smmap2": "environment.yml",
+    "pypi:shortuuid": "environment.yml",
+    "pypi:terminaltables": "environment.yml",
+    "pypi:log-symbols": "environment.yml",
+    "pypi:progressbar2": "environment.yml",
+    "pypi:colorama": "environment.yml",
+    "pypi:hyperopt": "environment.yml",
+    "pypi:pyqt5-sip": "environment.yml",
+    "pypi:cursor": "environment.yml",
+    "pypi:torchsummary": "environment.yml",
+    "pypi:spinners": "environment.yml",
+    "pypi:smmap": "environment.yml",
+    "pypi:configparser": "environment.yml",
+    "pypi:graphql-core": "environment.yml",
+    "pypi:promise": "environment.yml",
+    "pypi:termcolor": "environment.yml",
+    "pypi:gradient": "environment.yml",
+    "pypi:wandb": "environment.yml",
+    "pypi:halo": "environment.yml",
+    "pypi:ddt": "environment.yml",
+    "pypi:pymongo": "environment.yml",
+    "pypi:rx": "environment.yml",
+    "pypi:click-completion": "environment.yml",
+    "pypi:click-help-colors": "environment.yml",
+    "pypi:pathtools": "environment.yml",
+    "pypi:shellingham": "environment.yml",
+    "pypi:click-didyoumean": "environment.yml",
+    "pypi:datadog": "environment.yml",
+    "pypi:gitdb": "environment.yml",
+    "pypi:python-utils": "environment.yml",
+    "pypi:pyyaml": "environment.yml",
+    "pypi:sentry-sdk": "environment.yml",
+    "pypi:click": "environment.yml",
+    "pypi:torch-lr-finder": "environment.yml",
+    "pypi:watchdog": "environment.yml",
+    "pypi:gitdb2": "environment.yml",
+    "pypi:future": "environment.yml",
+    "pypi:attrs": "environment.yml",
+    "pypi:gql": "environment.yml",
+    "pypi:subprocess32": "environment.yml",
+    "pypi:gitpython": "environment.yml",
+    "name:8:Docker": "Dockerfile",
+    "name:8:continuumio/miniconda3": "Dockerfile",
+    "name:2:LSTM": "archive/main_LSTM_Liu.py",
+    "name:2:Temporal Convolutional Network": "main_TCN_Liu.py",
+    "name:2:Support Vector Machine": "README.md",
+    "name:2:GRU": "README.md",
+    "link:4:https://deepblue.lib.umich.edu/data/": "README.md#Chen et al. 2019 data (some of it)"
+   },
+   "https://github.com/Luckilyeee/Solar-flare-prediction": {
+    "inside:1": "",
+    "pypi:seaborn": "1_Deep_learning_binary_33_60.ipynb",
+    "pypi:scikit-learn": "1_Deep_learning_binary_33_60.ipynb",
+    "pypi:keras": "1_Deep_learning_binary_33_60.ipynb",
+    "pypi:pandas": "1_Deep_learning_binary_33_60.ipynb",
+    "pypi:matplotlib": "1_Deep_learning_binary_33_60.ipynb",
+    "pypi:numpy": "1_Deep_learning_binary_33_60.ipynb",
+    "link:4:https://kaggle.com/c/bigdata2020-flare-prediction": "README.md#kaggle.com/c/bigdata2020-flare-prediction/data"
+   },
+   "https://github.com/ShubhamPenkar/solar-flare-dashboard": {
+    "inside:1": "",
+    "pypi:joblib": "requirements.txt",
+    "pypi:scikit-learn": "requirements.txt",
+    "pypi:numpy": "requirements.txt",
+    "pypi:streamlit": "requirements.txt"
+   },
+   "https://github.com/CraftArt/SolarFlare": {
+    "inside:1": "",
+    "npm:jade": "package.json",
+    "npm:underscore": "package.json",
+    "npm:body-parser": "package.json",
+    "npm:serve-favicon": "package.json",
+    "npm:cookie-parser": "package.json",
+    "npm:express": "package.json",
+    "npm:debug": "package.json",
+    "npm:csvtojson": "package.json",
+    "npm:morgan": "package.json"
+   }
+  },
+  "pypi_missing": []
+ },
+ "보이저 탐사선의 위치와 자료를 보여 주는 화면": {
+  "queries": [
+   "voyager trajectory",
+   "voyager spacecraft data",
+   "voyager tracker"
+  ],
+  "about": [
+   "voyager",
+   "spacecraft"
+  ],
+  "answers": {
+   "github.com voyager trajectory": [
+    [
+     "nasa-spacecraft-trajectory",
+     "https://github.com/3pr0mpt/nasa-spacecraft-trajectory",
+     "3pr0mpt/nasa-spacecraft-trajectory - This repo makes videos from still images captured on http://space.jpl.nasa.gov/ for multiple outer space missions: Juno, Cassini, New Horizons, Voyager I and Voyager II"
+    ],
+    [
+     "voyagerTrajectoryCalculator",
+     "https://github.com/tylera277/voyagerTrajectoryCalculator",
+     "tylera277/voyagerTrajectoryCalculator - Program which calculates when another Voyager-like grand tour can take place."
+    ],
+    [
+     "Voyager-1-Trajectory",
+     "https://github.com/Lanablaster69/Voyager-1-Trajectory",
+     "Lanablaster69/Voyager-1-Trajectory"
+    ],
+    [
+     "voyager-interstellar-trajectory",
+     "https://github.com/DipuHaidar/voyager-interstellar-trajectory",
+     "DipuHaidar/voyager-interstellar-trajectory"
+    ],
+    [
+     "IP-Trajectory-Optimisation-SN",
+     "https://github.com/snath222/IP-Trajectory-Optimisation-SN",
+     "snath222/IP-Trajectory-Optimisation-SN - Interplanetary Trajectory Optimisation of Voyager I and II Missions"
+    ],
+    [
+     "trajectory-studio",
+     "https://github.com/BraxtonMcCormack/trajectory-studio",
+     "BraxtonMcCormack/trajectory-studio - Interactive visualizer for interplanetary spaceflight trajectories — Lyra, Voyager 2, Parker, 'Oumuamua, and custom missions."
+    ],
+    [
+     "voyager1-analysis",
+     "https://github.com/PSadasivam/voyager1-analysis",
+     "PSadasivam/voyager1-analysis - Voyager 1 deep space analysis — trajectory, magnetometer, plasma wave, and electron density pipelines using NASA SPDF and JPL HORIZONS data"
+    ],
+    [
+     "voyager2-mission-analysis",
+     "https://github.com/ayasaeedmubarak-lab/voyager2-mission-analysis",
+     "ayasaeedmubarak-lab/voyager2-mission-analysis - Technical mission analysis of NASA's Voyager 2 - trajectory, subsystems, requirements trade-offs (Space Mission Analysis & Design course project)."
+    ],
+    [
+     "458_lab-voyager-one",
+     "https://github.com/Liyucheng1997/458_lab-voyager-one",
+     "Liyucheng1997/458_lab-voyager-one - Voyager 1: Blender model + interactive 3D trajectory with real-time position and prediction (JPL Horizons data)"
+    ],
+    [
+     "voyager-deep-space-observatory",
+     "https://github.com/Techwrekfix/voyager-deep-space-observatory",
+     "Techwrekfix/voyager-deep-space-observatory - Python application for NASA/JPL Voyager 1 trajectory data, featuring API integration, validation, and automated tests."
+    ],
+    [
+     "voyager-terminal",
+     "https://github.com/solomonquant62/voyager-terminal",
+     "solomonquant62/voyager-terminal - Voyager 1 · Live Interstellar Observatory. Ride the real JPL Horizons trajectory from 1977 to one light-day and 40,000 years beyond."
+    ],
+    [
+     "Voyager-2-Pioneer-11-GMAT",
+     "https://github.com/AdeshKrishnan/Voyager-2-Pioneer-11-GMAT",
+     "AdeshKrishnan/Voyager-2-Pioneer-11-GMAT - Application of NASA’s General Mission Analysis Tool (GMAT) in replicating and optimising historical interplanetary trajectories."
+    ],
+    [
+     "voyager-tracker",
+     "https://github.com/AlanJLJ2202/voyager-tracker",
+     "AlanJLJ2202/voyager-tracker - 🪐 3D Solar System & Voyager Tracker. Built in a single HTML file with Claude Fable 5. Features real JPL Keplerian mechanics & trajectories (1977-2076)."
+    ],
+    [
+     "voyager-tribute-screensaver",
+     "https://github.com/jammach/voyager-tribute-screensaver",
+     "jammach/voyager-tribute-screensaver - Windows screen saver: real-time reconstruction of the Voyager 1 and 2 flights, with real star catalogue, ephemeris-based trajectories and ray-traced planets"
+    ],
+    [
+     "OrreryCursor",
+     "https://github.com/albiejy/OrreryCursor",
+     "albiejy/OrreryCursor - True-scale 3D solar system orrery with Pioneer, Voyager, and New Horizons trajectories"
+    ]
+   ],
+   "github.com voyager spacecraft data": [
+    [
+     "voyager-pulse-wave-data-tools",
+     "https://github.com/tylr/voyager-pulse-wave-data-tools",
+     "tylr/voyager-pulse-wave-data-tools - Some bare metal scripts that parse data from the Voyager spacecrafts pulse wave spectrum analyzer into a friendly format"
+    ],
+    [
+     "voyager-tracker",
+     "https://github.com/donaldhall3/voyager-tracker",
+     "donaldhall3/voyager-tracker - Real-time 3D Voyager spacecraft tracker using JPL Horizons data — Electron + Three.js"
+    ],
+    [
+     "Reading-Voyager-Data-into-Python-and-Plotting",
+     "https://github.com/Biswajit1999/Reading-Voyager-Data-into-Python-and-Plotting",
+     "Biswajit1999/Reading-Voyager-Data-into-Python-and-Plotting - Python workflow for reading, exploring and plotting Voyager spacecraft data for reproducible space-science analysis. Includes documented computational analysis, visualization and reproducible workflows appropriate to the project scope."
+    ],
+    [
+     "Voyager",
+     "https://github.com/AlpineMeadow/Voyager",
+     "AlpineMeadow/Voyager - A program that analyses the data returned by the Voyager spacecraft electric field instruments. I was looking for electrostatic solitary waves. I never got around to publishing these results. I code is written in IDL."
+    ],
+    [
+     "Voyager-2",
+     "https://github.com/shu195/Voyager-2",
+     "shu195/Voyager-2 - Interactive procedural 3D scientific visualizer of NASA's Voyager 2 spacecraft built with React, TypeScript, and Three.js — featuring 16 detachable subsystems, internal Power/Data/RF wiring traces, live mechanical kinematics, instrument FOV & X-band RF beam cones, HDR lighting, and FLIR thermal IR inspection."
+    ],
+    [
+     "ProbeClock-Widget",
+     "https://github.com/Kacker0815/ProbeClock-Widget",
+     "Kacker0815/ProbeClock-Widget - ProbeClock displays distance from Earth, one-way light time, mission age and relative velocity for Voyager and Pioneer spacecraft. JPL Horizon data is referenced to the center of Earth."
+    ],
+    [
+     "Speed-stealing-from-planets-to-gain-speed",
+     "https://github.com/AstronomyClub-VITStellar/Speed-stealing-from-planets-to-gain-speed",
+     "AstronomyClub-VITStellar/Speed-stealing-from-planets-to-gain-speed - Analyze gravity assists using NASA JPL Horizons data for Voyager 2 and New Horizons. Measure velocity changes during Jupiter flybys, compare observations with theoretical predictions, simulate spacecraft trajectories using Python, and estimate propellant savings using the rocket equation. Illustrate planetary gravity enables deep-space exploration."
+    ]
+   ],
+   "github.com voyager tracker": [
+    [
+     "linea-voyager-snap",
+     "https://github.com/Consensys/linea-voyager-snap",
+     "Consensys/linea-voyager-snap - A Snap to track your Linea Voyage progress in MetaMask"
+    ],
+    [
+     "Track-Voyager",
+     "https://github.com/kawdoco/Track-Voyager",
+     "kawdoco/Track-Voyager - Track-Voyager"
+    ],
+    [
+     "keyjitsu",
+     "https://github.com/martinezooo/keyjitsu",
+     "martinezooo/keyjitsu - Local keyboard manager for ZSA Voyager. Edit layouts, customize RGB, track key usage and build firmware locally."
+    ],
+    [
+     "stark-schedule",
+     "https://github.com/seetadev/stark-schedule",
+     "seetadev/stark-schedule - Web3 tools for patients to enable management of diabetes easily by keeping a track of blood sugar along with meals and exercise using Starknet, Voyager, Dynamic SDKs and Starknet ecosystem tools."
+    ],
+    [
+     "voyager",
+     "https://github.com/mcginty/voyager",
+     "mcginty/voyager - DEPRECATED - no longer maintained since 2012. Update your friends on your road trip in real-time online and keep track of the marks you've made on the road over your lifetime."
+    ],
+    [
+     "Voyager",
+     "https://github.com/dantleech/Voyager",
+     "dantleech/Voyager - Web Application to track my bike touring, written with Symfony2"
+    ],
+    [
+     "voyager-sat-tracker",
+     "https://github.com/Soham-Ghosal/voyager-sat-tracker",
+     "Soham-Ghosal/voyager-sat-tracker - A real-time satellite tracking application using Python, SGP4 and CesiumJS"
+    ],
+    [
+     "voyager-android",
+     "https://github.com/mcginty/voyager-android",
+     "mcginty/voyager-android - DEPRECATED - no longer maintained since 2012. Update your friends on your road trip in real-time online and keep track of the marks you've made on the road over your lifetime."
+    ],
+    [
+     "venueVoyager",
+     "https://github.com/P5YC0DR3AM3R/venueVoyager",
+     "P5YC0DR3AM3R/venueVoyager - A stadium tracker with personal reviews and comments, Throne ranking 0-5 for bathroom facilities."
+    ],
+    [
+     "voyager-tracker.github.io",
+     "https://github.com/voyager-tracker/voyager-tracker.github.io",
+     "voyager-tracker/voyager-tracker.github.io - Voyager 1 & Voyager 2 Tracker — official site"
+    ],
+    [
+     "Voyager-tracker",
+     "https://github.com/sriyansh-18/Voyager-tracker",
+     "sriyansh-18/Voyager-tracker - A voyager tracker"
+    ],
+    [
+     "Voyager",
+     "https://github.com/ChimkinSoup/Voyager",
+     "ChimkinSoup/Voyager - Life tracker!"
+    ],
+    [
+     "Track-Voyager",
+     "https://github.com/DinithMadushan/Track-Voyager",
+     "DinithMadushan/Track-Voyager - Track-Voyager"
+    ],
+    [
+     "VoyagerTracker",
+     "https://github.com/stjohnfinn/VoyagerTracker",
+     "stjohnfinn/VoyagerTracker - Tracker for both of the NASA Voyager Probes."
+    ],
+    [
+     "VoyagerTracker",
+     "https://github.com/wahaha232/VoyagerTracker",
+     "wahaha232/VoyagerTracker"
+    ]
+   ],
+   "huggingface.co voyager trajectory": []
+  },
+  "inside": {
+   "https://github.com/3pr0mpt/nasa-spacecraft-trajectory": {
+    "inside:1": "",
+    "pypi:progress-bar": "nasa-spacecraft.py",
+    "pypi:urllib2": "nasa-spacecraft.py",
+    "link:4:https://space.jpl.nasa.gov/": "README.md#space.jpl.nasa.gov/"
+   },
+   "https://github.com/tylr/voyager-pulse-wave-data-tools": {
+    "inside:1": ""
+   },
+   "https://github.com/donaldhall3/voyager-tracker": {
+    "inside:1": "",
+    "npm:three": "package.json",
+    "name:8:GitHub Actions": ".github/workflows/release.yml"
+   },
+   "https://github.com/Biswajit1999/Reading-Voyager-Data-into-Python-and-Plotting": {
+    "inside:1": "",
+    "pypi:blimpy": "Reading Voyager data and plotting.ipynb",
+    "pypi:pylab": "Reading Voyager data and plotting.ipynb",
+    "pypi:ipython": "Voyager_1_Waterfall_Replay.ipynb",
+    "link:4:https://blpd0.ssl.berkeley.edu/Voyager_data/": "README.md#Breakthrough Listen example archive",
+    "link:4:https://seti.berkeley.edu/opendata/": "README.md#Open data archive"
+   },
+   "https://github.com/AlpineMeadow/Voyager": {
+    "inside:1": ""
+   },
+   "https://github.com/shu195/Voyager-2": {
+    "inside:1": "",
+    "npm:react": "package.json",
+    "npm:dotenv": "package.json",
+    "npm:three": "package.json",
+    "npm:motion": "package.json",
+    "npm:@google/genai": "package.json",
+    "npm:@types/three": "package.json",
+    "npm:@vitejs/plugin-react": "package.json",
+    "npm:express": "package.json",
+    "npm:react-dom": "package.json",
+    "npm:vite": "package.json",
+    "npm:@tailwindcss/vite": "package.json",
+    "npm:lucide-react": "package.json"
+   },
+   "https://github.com/Kacker0815/ProbeClock-Widget": {
+    "inside:1": ""
+   },
+   "https://github.com/AstronomyClub-VITStellar/Speed-stealing-from-planets-to-gain-speed": {
+    "inside:1": "",
+    "pypi:scipy": "grasist.ipynb",
+    "pypi:astropy": "grasist.ipynb",
+    "pypi:astroquery": "grasist.ipynb",
+    "pypi:pandas": "grasist.ipynb",
+    "pypi:matplotlib": "grasist.ipynb",
+    "pypi:numpy": "grasist.ipynb",
+    "link:4:https://ssd.jpl.nasa.gov/horizons/": "README.md#NASA JPL Horizons System",
+    "link:4:https://science.nasa.gov/learn/": "README.md#Basics of Space Flight"
+   }
+  },
+  "pypi_missing": []
+ }
+}

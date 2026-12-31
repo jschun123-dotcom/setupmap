@@ -1,0 +1,34 @@
+/* 새 조사 화면(이슈 #690): 조사의 차례 한 줄, 고르기 두 카드, 최근 조사 카드의 색 띠 */
+.start:has(.idea) { max-width: 920px; }
+
+.journey { list-style: none; display: flex; align-items: center; margin: 0 0 var(--s-4); padding: 0; font-size: var(--t-s); color: var(--haze); white-space: nowrap; }
+.journey li + li::before { content: ""; display: inline-block; vertical-align: middle; width: 24px; height: 1px; margin: 0 var(--s-2); background: var(--edge); }
+.journey .no { display: inline-block; width: 22px; line-height: 20px; margin-right: 2px; text-align: center; font-size: var(--t-xs); border: 1px solid var(--edge); border-radius: 50%; }
+.journey [aria-current] { color: var(--ink); font-weight: 700; }
+.journey [aria-current] .no { background: var(--go); border-color: var(--go); color: var(--on-go); }
+
+.asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-3) 0; }
+.asks > div { background: var(--paper); border: 1px solid var(--mist); border-radius: 8px; padding: var(--s-3) var(--s-4); }
+.asks .level-ask { margin: 0; }
+.asks .acts { gap: 6px; }
+/* 카드 안에 상자를 또 두지 않고 줄로 가른다 */
+.asks .level-choice { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
+.asks .level-choice label { padding: 6px var(--s-2); border: 0; border-top: 1px solid var(--mist); border-radius: 0; }
+.asks .level-choice label:has(input:checked) { background: var(--pine-2); box-shadow: inset 3px 0 0 var(--pine); }
+.asks .level-choice .hint { margin-top: 0; }
+
+/* 띠: 첫 화면의 셋업 지도 카드와 같은 테두리에, 어디까지 왔는지의 색. 뜻은 아래 할 일의 글에도 있다. .cases 를 붙인 것은 shell.css 가 뒤에 들어가기 때문 */
+.cases { --band-done: #1f9d78; --band-now: #d97706; --band-stopped: #64748b; }
+:root:not([data-look="light"]) .cases { --band-done: #3fae8c; --band-now: #d9963f; --band-stopped: #8391a5; }
+.cases .case { border: 1px solid var(--mist); border-top: 3px solid var(--band-now); border-radius: 8px; padding: var(--s-4); }
+.cases .case[data-band="done"] { border-top-color: var(--band-done); }
+.cases .case[data-band="stopped"] { border-top-color: var(--band-stopped); }
+
+@media (max-width: 640px) {
+  .asks { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .asks > div { padding: var(--s-2) var(--s-3); }
+  .journey { font-size: var(--t-xs); justify-content: space-between; }
+  .journey li { text-align: center; }
+  .journey li + li::before { display: none; }
+  .journey .no { display: block; margin: 0 auto 2px; }
+}

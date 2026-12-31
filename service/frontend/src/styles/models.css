@@ -1,0 +1,44 @@
+/* 지금 상태 한 줄: 다섯 화면이 같다(이슈 #657) */
+.now-state { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); max-width: 960px; margin: var(--s-4) 0; padding: var(--s-3) var(--s-4); background: var(--mist-2); border-radius: var(--r-panel); }
+.now-state div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); }
+.now-state dt { color: var(--ink-2); font-size: var(--t-s); }
+.now-state dd { margin: 0; font-weight: 700; }
+.now-state .hint { font-weight: 400; }
+tr.is-here > * { background: var(--mist-2); }
+tr.is-here:focus { outline: 2px solid var(--pine); outline-offset: -2px; }
+.made summary { cursor: pointer; }
+/* 롤백과 Pod 상태, 모델 관리(이슈 #637). 색은 tokens.css 의 이름만 쓴다 */
+.ops-screen { max-width: 960px; }
+.ops-screen > h1 { font-size: var(--t-3xl); margin-bottom: var(--s-5); }
+.ops-screen .down { color: var(--rust); }
+.ops-screen > .panel { padding: var(--s-6); }
+.ops-screen > .panel h2 { font-size: var(--t-xl); margin: 0; }
+.ops-screen > .panel h2 + .scroll { margin-top: var(--s-3); }
+.ops-screen > details { margin-top: var(--s-6); color: var(--ink-2); font-size: var(--t-s); }
+.ops-screen summary { cursor: pointer; }
+.ops-screen table.plain th, .ops-screen table.plain td { padding: var(--s-3) var(--s-4); font-size: var(--t-m); vertical-align: middle; }
+.ops-screen table.plain thead th { color: var(--ink-2); font-size: var(--t-s); background: var(--mist-2); border-bottom: 0; }
+.ops-screen table.plain tbody th { font-weight: 400; }
+.ops-screen table.plain thead th, .ops-screen table.plain td.num { white-space: nowrap; }
+.ops-screen table.plain .is-now th { font-weight: 700; }
+.ops-screen .champion { color: var(--pine); font-weight: 700; }
+.rollhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5); }
+.rollhead > span { color: var(--ink-2); font-size: var(--t-l); }
+.rollsteps { list-style: none; margin: var(--s-5) 0 var(--s-3); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); }
+.rollsteps li { position: relative; text-align: center; }
+.rollsteps li + li::before { content: '→'; position: absolute; right: 100%; width: var(--s-6); top: var(--s-3); color: var(--haze); }
+.rollsteps b { display: block; padding: var(--s-3) var(--s-2); border: 1px solid var(--edge); border-radius: var(--r-panel); font-weight: 400; }
+.rollsteps span { display: block; min-height: 1.8em; margin-top: var(--s-1); color: var(--ink-2); font-size: var(--t-s); }
+.rollsteps .done b { background: var(--mist-2); }
+.rollsteps .now b { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); font-weight: 700; }
+.rollsteps .now span { color: var(--amber); font-weight: 700; }
+.answering { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-2) var(--s-5); background: var(--mist-2); border-radius: var(--r-panel); padding: var(--s-4); }
+.answering b { font-size: var(--t-l); }
+.before { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); margin-top: var(--s-5); padding: var(--s-4) var(--s-4) 0; border-top: 1px solid var(--edge); }
+@media (max-width: 640px) {
+  .ops-screen > .panel { padding: var(--s-4); }
+  .rollsteps { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .rollsteps li { display: grid; grid-template-columns: minmax(0, 1fr) 5em; align-items: center; gap: var(--s-2); }
+  .rollsteps li + li::before { content: none; }
+  .rollsteps span { min-height: 0; margin: 0; }
+}

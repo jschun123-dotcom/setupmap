@@ -1,0 +1,36 @@
+[project]
+name = "fogmap"
+version = "0.11.1"
+description = "안개지도: 조사 순서와 기록 검사, 지도와 셋업 만들기"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+setupmap = "fogmap.__main__:main"
+setupmap-steps = "fogmap.steps:main"
+setupmap-mcp = "fogmap.tools_server:main"
+# 옛 이름(이슈 #671). 이미 넣은 곳과 적어 둔 명령이 깨지지 않게 남김
+fogmap = "fogmap.__main__:main"
+fogmap-steps = "fogmap.steps:main"
+fogmap-mcp = "fogmap.tools_server:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fogmap"
+module-root = ""
+# 설치 파일은 로그인 없이 누구나 받는다. 도구를 부르는 데 쓰지 않는 것(채점, 판정 모델 학습, 다른 조사 기록 읽기 등)은 넣지 않는다.
+# 들어가도 되는 것의 목록은 service/scripts/install_files.py 에 있고, 어긋나면 tests/test_install_files.py 가 실패한다
+wheel-exclude = [
+  "fogmap/autonomy.py", "fogmap/buildlog.py", "fogmap/compare.py", "fogmap/convert_sf.py", "fogmap/db.py", "fogmap/directive.py",
+  "fogmap/embed.py", "fogmap/flow.py", "fogmap/graded.py", "fogmap/health.py", "fogmap/jobcmd.py", "fogmap/judge_*.py", "fogmap/judge_*.md", "fogmap/kept.py",
+  "fogmap/kor_judge.py", "fogmap/labels.py", "fogmap/licenses.py", "fogmap/mcp_*.py", "fogmap/measures.py", "fogmap/project.py", "fogmap/public_*.py", "fogmap/recipe.toml",
+  "fogmap/scoreboard.py", "fogmap/spdx_ids.json", "fogmap/stoprule.py", "fogmap/tree.py", "fogmap/up.py", "fogmap/up_k8s.py",
+  "fogmap/convert/__main__.py", "fogmap/convert/claude.py", "fogmap/convert/codex.py", "fogmap/convert/scout.py", "fogmap/convert/skills.py",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]

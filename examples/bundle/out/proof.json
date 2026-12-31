@@ -1,0 +1,183 @@
+{
+ "bundle": "예시 관측 자료 묶음",
+ "version": 1,
+ "project": "예시 프로젝트(지어낸 기록)",
+ "run": "example-bundle",
+ "record_file": "record.jsonl",
+ "proof_counted_at": "2026-12-16T09:00:00+09:00",
+ "count": {
+  "flow": {
+   "candidates": 4,
+   "numbered": 4,
+   "stages": {
+    "1": {
+     "reached": 4,
+     "pass": 3,
+     "drop": 1,
+     "drop_reasons": {
+      "2019년 뒤로 판 없음": 1
+     }
+    }
+   },
+   "rescued": 0,
+   "rescued_from_drop": 0,
+   "rescued_new": 0,
+   "assigned": 0,
+   "read": 3,
+   "judged": 3,
+   "useful": 2,
+   "judge_values": {
+    "A": 2,
+    "0": 1
+   },
+   "read_failed": {},
+   "read_not_judged": 0
+  },
+  "three": {
+   "seen": {
+    "read": 3,
+    "in_scope": 3,
+    "rate": 1.0,
+    "not_read": {},
+    "scope_stage": 1,
+    "undecided": 0,
+    "recorded_stages_in_scope": [
+     1
+    ],
+    "in_scope_means": "거르기 1단계까지 통과했거나 되살린 항목",
+    "known_unseen": {
+     "W": 1
+    },
+    "with_known_unseen": {
+     "read": 3,
+     "known_unseen": 1,
+     "denom": 4,
+     "rate": 0.75
+    }
+   },
+   "overlap": {
+    "W": {
+     "entries": 2,
+     "found": 1,
+     "rate": 0.5,
+     "subsets": {}
+    }
+   },
+   "unexplored": {
+    "count": 1,
+    "names": [
+     "학회 발표 자료"
+    ]
+   }
+  },
+  "missed": {
+   "route_a": 4,
+   "route_b": 0,
+   "common": 0,
+   "status": "not_estimable",
+   "why": "다른 도구의 조사 이력과 맞춰 본 기록이 없음(한 경로만 있음)",
+   "missing": null,
+   "low": null,
+   "high": null
+  },
+  "pass_rate_by_source": {
+   "A": {
+    "items": 4,
+    "pass": 3,
+    "rate": 0.75,
+    "seed": false
+   }
+  },
+  "has_seed_sources": false,
+  "not_reproduced": null,
+  "samples": {
+   "checked": 0,
+   "wrong_drop": 0,
+   "not_opened": 0
+  },
+  "human": {},
+  "not_human": {},
+  "stops": [
+   "목록 끝까지 봄"
+  ],
+  "picks": {
+   "count": 2,
+   "items": [
+    {
+     "item": 1,
+     "name": "관측 자료 받는 스크립트",
+     "reason": "공식 기관 자료를 바로 받음"
+    },
+    {
+     "item": 2,
+     "name": "자료 검색 MCP 서버",
+     "reason": "에이전트가 자료를 검색할 수 있음"
+    }
+   ]
+  },
+  "scope_changes": [],
+  "pick_slots": {
+   "count": 2,
+   "by_slot": {
+    "data": 0,
+    "method": 0,
+    "tool": 0,
+    "metric": 0
+   },
+   "no_slot": 2,
+   "unpicked": 0,
+   "by_item": [
+    {
+     "item": 1,
+     "slot": null,
+     "by": "human:tester"
+    },
+    {
+     "item": 2,
+     "slot": null,
+     "by": "human:tester"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "component_no": 1,
+   "name": "관측 자료 받는 스크립트",
+   "kind": "tool",
+   "picked": {
+    "seq": 18,
+    "item": 1,
+    "item_name": "관측 자료 받는 스크립트",
+    "reason": "공식 기관 자료를 바로 받음",
+    "by": "human:tester",
+    "at": "2026-12-16",
+    "source": "https://example.org/tools"
+   }
+  },
+  {
+   "component_no": 2,
+   "name": "자료 검색 MCP 서버",
+   "kind": "tool",
+   "picked": {
+    "seq": 19,
+    "item": 2,
+    "item_name": "자료 검색 MCP 서버",
+    "reason": "에이전트가 자료를 검색할 수 있음",
+    "by": "human:tester",
+    "at": "2026-12-16",
+    "source": "https://example.org/tools"
+   }
+  },
+  {
+   "component_no": 3,
+   "name": "출처 기록 스킬",
+   "kind": "general_skill"
+  },
+  {
+   "component_no": 4,
+   "name": "예시 분야 부품",
+   "kind": "domain_pack"
+  }
+ ]
+}

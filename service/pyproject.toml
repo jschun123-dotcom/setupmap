@@ -1,0 +1,31 @@
+[project]
+name = "fogmap-web"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.24.0",
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.120",
+    "httpx>=0.28",
+    "mcp>=2.4",
+    "packaging>=26",
+    "pydantic>=2.12",
+    "pymysql>=1.2.4",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "uvicorn>=0.38",
+]
+
+[dependency-groups]
+dev = [
+    "jsonschema>=4.25",
+    "pytest>=9.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "fogmap_web"
+module-root = "backend/src"

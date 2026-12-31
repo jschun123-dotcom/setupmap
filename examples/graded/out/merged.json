@@ -1,0 +1,123 @@
+{
+ "judges": [
+  "claude",
+  "codex"
+ ],
+ "companies": [
+  "anthropic",
+  "openai"
+ ],
+ "pairs": [
+  {
+   "id": "g1",
+   "judges": {
+    "claude": {
+     "original_A": "worse",
+     "original_B": "better"
+    },
+    "codex": {
+     "original_A": "worse",
+     "original_B": "better"
+    }
+   },
+   "merged": {
+    "original_A": "worse",
+    "original_B": "better"
+   },
+   "without_alive": {
+    "original_A": "similar",
+    "original_B": "similar"
+   },
+   "split": false,
+   "measured_tested": "A=B"
+  },
+  {
+   "id": "g2",
+   "judges": {
+    "claude": {
+     "original_A": "similar",
+     "original_B": "similar"
+    },
+    "codex": {
+     "original_A": "similar",
+     "original_B": "similar"
+    }
+   },
+   "merged": {
+    "original_A": "similar",
+    "original_B": "similar"
+   },
+   "without_alive": {
+    "original_A": "similar",
+    "original_B": "similar"
+   },
+   "split": false
+  },
+  {
+   "id": "g3",
+   "judges": {
+    "claude": {
+     "original_A": "worse",
+     "original_B": "better"
+    },
+    "codex": {
+     "original_A": "similar",
+     "original_B": "similar"
+    }
+   },
+   "merged": {
+    "original_A": "worse",
+    "original_B": "similar"
+   },
+   "without_alive": {
+    "original_A": "similar",
+    "original_B": "worse"
+   },
+   "split": true
+  },
+  {
+   "id": "g4",
+   "judges": {
+    "claude": {
+     "original_A": "unrelated",
+     "original_B": "unrelated"
+    },
+    "codex": {
+     "original_A": "better",
+     "original_B": "worse"
+    }
+   },
+   "merged": {
+    "original_A": "unrelated",
+    "original_B": "unrelated"
+   },
+   "without_alive": {
+    "original_A": "unrelated",
+    "original_B": "unrelated"
+   },
+   "split": true
+  },
+  {
+   "id": "g5",
+   "judges": {
+    "claude": {
+     "original_A": "worse",
+     "original_B": "better"
+    },
+    "codex": {
+     "original_A": "worse",
+     "original_B": "better"
+    }
+   },
+   "merged": {
+    "original_A": "worse",
+    "original_B": "better"
+   },
+   "without_alive": {
+    "original_A": "worse",
+    "original_B": "better"
+   },
+   "split": false
+  }
+ ]
+}

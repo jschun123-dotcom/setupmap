@@ -1,0 +1,59 @@
+/* 셋업 지도(이슈 #593, #690). 찾을 것 하나가 한 칸, 여섯 칸씩 세 구역. 구역은 왼쪽 띠와 옅은 면, 상태는 칸의 테두리와 글로 가른다 */
+.zone { border-left: 4px solid var(--zone); background: var(--zone-2nd); border-radius: 6px; padding: var(--s-2) var(--s-3) var(--s-3); }
+.zone-1 { --zone: var(--zone-1); --zone-2nd: var(--zone-1-2); } .zone-2 { --zone: var(--zone-2); --zone-2nd: var(--zone-2-2); } .zone-3 { --zone: var(--zone-3); --zone-2nd: var(--zone-3-2); }
+.isles-box { margin: var(--s-4) 0; }
+.isles-top { display: flex; gap: var(--s-2) var(--s-5); flex-wrap: wrap; align-items: baseline; margin-bottom: var(--s-3); }
+.isles-top b { font-size: var(--t-l); }
+.isles-legend { display: flex; flex-wrap: wrap; gap: 0 var(--s-4); list-style: none; margin: 0; padding: 0; font-size: var(--t-xs); color: var(--ink-2); }
+.isles-legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--edge); border-radius: var(--r-badge); }
+.isles-legend .won { border: 3px solid var(--won); } .isles-legend .going { border-top: 4px solid var(--going); } .isles-legend .left { border: 1px dashed var(--left); }
+
+.isles { display: grid; gap: var(--s-4); }
+.isles h3 { margin: 0 0 var(--s-1); font-size: var(--t-s); font-weight: 400; color: var(--ink-2); }
+.isles-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-1); }
+.isle {
+  font: inherit; font-size: var(--t-m); line-height: 1.35; text-align: left; width: 100%; min-height: 100px; padding: 10px 12px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--edge); border-radius: var(--r-chip);
+  background: var(--paper); color: var(--ink); transition: background-color .35s, color .35s, border-color .35s;
+}
+button.isle { cursor: pointer; }
+.isle em { font-style: normal; font-size: var(--t-xs); }
+.isle .won { margin-top: auto; max-width: 100%; font-weight: 700; font-size: var(--t-xs); }
+.isle.is-thin, .isle.is-searching { border-top: 3px solid var(--going); }
+.isle.is-unseen { background: transparent; border: 1px dashed var(--left); color: var(--ink-2); }
+.isle.is-won { border: 2px solid var(--won); }
+button.isle:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.isle[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.isle:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* 기다림 화면의 옆에 두는 작은 판 */
+.isles.small { gap: var(--s-3); margin-bottom: var(--s-4); }
+.isles.small .isles-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.isles.small .isle { min-height: 58px; padding: 6px 8px; font-size: var(--t-xs); }
+
+.isles-stand.with-panel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s-4); align-items: start; }
+.isles-panel { background: var(--paper); border-top: 4px solid var(--won); padding: var(--s-3) var(--s-4) var(--s-5); }
+.isles-panel .bar { display: flex; justify-content: space-between; align-items: center; }
+.isles-panel h3 { margin: var(--s-2) 0; font-size: var(--t-l); outline: none; }
+.isles-items { list-style: none; margin: var(--s-3) 0; padding: 0; }
+.isles-items > li { border-top: 1px solid var(--mist); padding: var(--s-3) 0; }
+.isles-items > li.on { border-top: 3px solid var(--won); }
+.isles-items .name { display: flex; justify-content: space-between; gap: var(--s-2); align-items: baseline; }
+.isles-items .tag { flex: none; font-size: var(--t-xs); font-weight: 700; padding: 1px 8px; border-radius: var(--r-chip); background: var(--mist-2); color: var(--ink-2); }
+.isles-items .on .tag { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 2px var(--won); }
+.isles-items .reason, .isles-blocked, .isles-missed { background: var(--fog); border-radius: var(--r-btn); padding: var(--s-2) var(--s-3); margin: var(--s-2) 0; font-size: var(--t-s); }
+.isles-items .reason b { display: block; color: var(--ink-2); }
+.isles-missed p { margin: var(--s-1) 0 0; }
+.isles-blocked ul { margin: 0; padding-left: 1.2em; }
+.isles-text > summary { cursor: pointer; font-weight: 700; margin: var(--s-4) 0; }
+
+@media (max-width: 960px) {
+  /* 판은 아래에서 올라온다. 누른 칸이 그 뒤에 가리지 않게 판의 높이만큼 비운다 */
+  .isle { scroll-margin: 80px 0 62vh; }
+  .isles-stand.with-panel { display: block; margin-bottom: 50vh; }
+  .isles-panel { position: fixed; z-index: 12; left: 0; right: 0; bottom: 0; max-height: 58vh; overflow-y: auto; box-shadow: 0 -6px 22px rgb(0 0 0 / .35); }
+}
+@media (max-width: 720px) {
+  .isles:not(.small) .isles-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .isles:not(.small) .isle { min-height: 78px; }
+}
+@media (prefers-reduced-motion: reduce) { .isle { transition: none; } }

@@ -1,0 +1,22 @@
+{"seq": 1, "run": "example-bundle", "step": "scope", "result": "written", "by": "human:tester", "source": "https://example.org/tools", "at": "2026-12-16", "plan": {"purpose": "예시: 관측 자료를 받아 보는 도구 고르기(지어낸 기록, 실제 웹 글 없음)", "sources": ["도구 목록 A"], "verify_lists": ["W"], "stop_rule": "목록 끝까지 봄", "unexplored": ["학회 발표 자료"]}}
+{"seq": 2, "run": "example-bundle", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 1, "name": "관측 자료 받는 스크립트", "from": ["A"]}
+{"seq": 3, "run": "example-bundle", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 2, "name": "자료 검색 MCP 서버", "from": ["A"]}
+{"seq": 4, "run": "example-bundle", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 3, "name": "그림 그리는 앱", "from": ["A"]}
+{"seq": 5, "run": "example-bundle", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 4, "name": "옛 변환기", "from": ["A"]}
+{"seq": 6, "run": "example-bundle", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 1, "stage": 1}
+{"seq": 7, "run": "example-bundle", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 2, "stage": 1}
+{"seq": 8, "run": "example-bundle", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 3, "stage": 1}
+{"seq": 9, "run": "example-bundle", "step": "filter", "result": "drop", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "item": 4, "stage": 1, "reason": "2019년 뒤로 판 없음"}
+{"seq": 10, "run": "example-bundle", "step": "crosscheck", "result": "found", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "list": "W", "entry": "관측 자료 받는 스크립트", "entry_id": "W1", "item": 1}
+{"seq": 11, "run": "example-bundle", "step": "crosscheck", "result": "missing", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "list": "W", "entry": "다른 도구", "entry_id": "W2"}
+{"seq": 12, "run": "example-bundle", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/observatory/fetch", "at": "2026-12-16", "item": 1}
+{"seq": 13, "run": "example-bundle", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/community/search-mcp", "at": "2026-12-16", "item": 2}
+{"seq": 14, "run": "example-bundle", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/draw-app", "at": "2026-12-16", "item": 3}
+{"seq": 15, "run": "example-bundle", "step": "judge", "result": "A", "by": "ai:model-x(1)", "source": "https://example.org/tools", "at": "2026-12-16", "item": 1, "useful": true}
+{"seq": 16, "run": "example-bundle", "step": "judge", "result": "A", "by": "ai:model-x(1)", "source": "https://example.org/tools", "at": "2026-12-16", "item": 2, "useful": true}
+{"seq": 17, "run": "example-bundle", "step": "judge", "result": "0", "by": "ai:model-x(1)", "source": "https://example.org/tools", "at": "2026-12-16", "item": 3, "useful": false}
+{"seq": 18, "run": "example-bundle", "step": "pick", "result": "picked", "by": "human:tester", "source": "https://example.org/tools", "at": "2026-12-16", "item": 1, "reason": "공식 기관 자료를 바로 받음"}
+{"seq": 19, "run": "example-bundle", "step": "pick", "result": "picked", "by": "human:tester", "source": "https://example.org/tools", "at": "2026-12-16", "item": 2, "reason": "에이전트가 자료를 검색할 수 있음"}
+{"seq": 20, "run": "example-bundle", "step": "target", "result": "confirmed", "by": "human:tester", "source": "https://ghcr.io/v2/example/obs-fetch/tags/list", "at": "2026-12-16", "item": 1, "target": "ghcr.io/example/obs-fetch", "note": "묶음에 담을 때 설치 대상 확인(지어낸 예)"}
+{"seq": 21, "run": "example-bundle", "step": "target", "result": "confirmed", "by": "human:tester", "source": "https://ghcr.io/v2/example/search-mcp/tags/list", "at": "2026-12-16", "item": 2, "target": "ghcr.io/example/search-mcp", "note": "묶음에 담을 때 설치 대상 확인(지어낸 예)"}
+{"seq": 22, "run": "example-bundle", "step": "stop", "result": "stopped", "by": "rule:test", "source": "https://example.org/tools", "at": "2026-12-16", "reason": "목록 끝까지 봄"}

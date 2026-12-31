@@ -1,0 +1,171 @@
+{
+ "format": 6,
+ "bundle": "r 셋업",
+ "version": 1,
+ "project": "r",
+ "run": "r",
+ "record_file": "record.jsonl",
+ "no_example": "시험이라 예제 없음",
+ "resolved": "꾸러미 판들이 함께 풀리는 것을 확인함(이 PC 의 파이썬 3.12, 윈도 기준, 딸려 오는 것까지 1개). 깔아 보지는 않음",
+ "proof_counted_at": "2026-12-28T09:00:00+00:00",
+ "count": {
+  "flow": {
+   "candidates": 3,
+   "numbered": 4,
+   "stages": {
+    "1": {
+     "reached": 4,
+     "pass": 3,
+     "drop": 1,
+     "drop_reasons": {
+      "식당 예약 도구": 1
+     }
+    }
+   },
+   "rescued": 1,
+   "rescued_from_drop": 0,
+   "rescued_new": 1,
+   "assigned": 0,
+   "read": 2,
+   "judged": 2,
+   "useful": 2,
+   "judge_values": {
+    "쓸모 있음": 2
+   },
+   "read_failed": {},
+   "read_not_judged": 0
+  },
+  "three": {
+   "seen": {
+    "read": 2,
+    "in_scope": 3,
+    "rate": 0.667,
+    "not_read": {
+     "가입해야 볼 수 있음": 1
+    },
+    "scope_stage": 1,
+    "undecided": 0,
+    "recorded_stages_in_scope": [
+     1
+    ],
+    "in_scope_means": "거르기 1단계까지 통과했거나 되살린 항목",
+    "known_unseen": {},
+    "with_known_unseen": {
+     "read": 2,
+     "known_unseen": 0,
+     "denom": 3,
+     "rate": 0.667
+    }
+   },
+   "overlap": {
+    "요리 자료 모음": {
+     "entries": 2,
+     "found": 1,
+     "rate": 0.5,
+     "subsets": {}
+    }
+   },
+   "unexplored": {
+    "count": 0,
+    "names": []
+   }
+  },
+  "missed": {
+   "route_a": 3,
+   "route_b": 0,
+   "common": 0,
+   "status": "not_estimable",
+   "why": "다른 도구의 조사 이력과 맞춰 본 기록이 없음(한 경로만 있음)",
+   "missing": null,
+   "low": null,
+   "high": null
+  },
+  "pass_rate_by_source": {
+   "요리법 목록": {
+    "items": 2,
+    "pass": 1,
+    "rate": 0.5,
+    "seed": false
+   },
+   "웹 검색": {
+    "items": 1,
+    "pass": 1,
+    "rate": 1.0,
+    "seed": false
+   }
+  },
+  "has_seed_sources": false,
+  "not_reproduced": null,
+  "samples": {
+   "checked": 1,
+   "wrong_drop": 0,
+   "not_opened": 0
+  },
+  "human": {
+   "scope-ok": 1
+  },
+  "not_human": {},
+  "stops": [
+   "새 것이 없음"
+  ],
+  "picks": {
+   "count": 1,
+   "items": [
+    {
+     "item": 1,
+     "name": "a",
+     "reason": "첫째: 바로 씀"
+    }
+   ]
+  },
+  "scope_changes": [],
+  "pick_slots": {
+   "count": 1,
+   "by_slot": {
+    "practice": 0,
+    "method": 0,
+    "principle": 0,
+    "data": 1,
+    "tool": 0,
+    "model": 0,
+    "skill": 0,
+    "infra": 0,
+    "platform": 0,
+    "outside": 0,
+    "settings": 0,
+    "kept_at": 0,
+    "metric": 0,
+    "service": 0,
+    "license": 0,
+    "concept": 0,
+    "architecture": 0,
+    "standard": 0
+   },
+   "no_slot": 0,
+   "unpicked": 1,
+   "by_item": [
+    {
+     "item": 1,
+     "slot": "data",
+     "by": "ai:시험"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "component_no": 1,
+   "name": "a",
+   "kind": "tool",
+   "picked": {
+    "seq": 19,
+    "item": 1,
+    "item_name": "a",
+    "reason": "첫째: 바로 씀",
+    "by": "ai:시험",
+    "at": "2026-12-28T09:00:00+00:00",
+    "source": "https://r.example.org/a"
+   }
+  }
+ ]
+}

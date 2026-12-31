@@ -1,0 +1,509 @@
+# 웹서비스(service/)의 검사와 배포. 저장소 뿌리의 .gitlab-ci.yml 이 불러온다 (I-04, research R-14)
+#
+#   web-check → web-build → web-smoke → web-deploy      수동: rollback
+#   web-check → base-build            범용 셋업 이미지(결정 066). 배포하지 않고 서버에 지어 두기만 한다
+#   judge-validate → judge-build → judge-smoke → judge-record → judge-release(10분 뒤 저절로, 장애 연습만 수동)
+#
+# 도는 때
+#   web-check           service/ 가 바뀐 병합 요청과 기본 브랜치 push
+#   web-build 부터 뒤    기본 브랜치에서 deploy/web/VERSION 이 바뀐 push 에만. 판 번호는 배포 담당만 올린다
+#   base-build          기본 브랜치에서 deploy/base/VERSION 이 바뀐 push 에만
+#   judge-*             기본 브랜치에서 judge/VERSION 이 바뀐 push, 또는 R5_FAULT 를 준 수동 파이프라인(장애 연습)
+#                       웹의 [다시 학습]이 부른 것(trigger)은 judge-release 만 빼고, [배포]가 부른 것은 judge-release 만 돈다
+#   judge-table         기본 브랜치에서 JUDGE_TABLE 을 준 수동 파이프라인. 학습 데이터의 표만 만들어 웹에 올린다(#636). 학습도 배포도 하지 않음
+#   engine-*            기본 브랜치에서 deploy/web/engines.txt 가 바뀐 push, 또는 ENGINE_EVAL=1 을 준 수동 파이프라인.
+#                       조사 엔진 새 판의 채점. 언어 모델 값이 들어 engine-eval 은 사람이 누르고, 누르지 않아도 배포를 막지 않는다
+#   rollback            기본 브랜치에서 ROLLBACK=web 이나 ROLLBACK=judge 를 준 수동 파이프라인
+#   token-check         기본 브랜치에서 CHECK=token 을 준 수동 파이프라인. 읽기만 한다
+# 모든 작업에 needs 를 적는다. 그래서 뿌리의 check·bundle-up 이 늦거나 실패해도 기다리지 않는다
+# 작업을 interruptible 로 하지 않는다. 뒤 push 가 앞의 배포 파이프라인을 취소하면 그 판이 올라가지 않는다
+#
+# 러너는 클러스터와 같은 도커를 쓴다(수업 키트 cicd-kit/champ 와 같은 방식). 지은 이미지를 올릴 창고가 없고,
+# 파드가 그 이름을 바로 쓴다. 그래서 docker-in-docker 서비스를 붙이면 안 된다(이미지가 거기 갇힘)
+
+.web-release-rules:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - service/deploy/web/VERSION
+
+.web-docker:
+  image: docker:29.10.2-cli
+  interruptible: false
+  variables:
+    BACK: my-namespace/fogmap-web
+    FRONT: my-namespace/fogmap-web-front
+
+# 서버를 바꾸는 작업의 공통. kubectl 은 받아 둔 것을 쓰되 해시를 늘 확인한다
+.web-server:
+  image: python:3.12-slim
+  stage: deploy
+  interruptible: false
+  resource_group: my-namespace-deploy
+  timeout: 20m
+  variables:
+    KUBECTL_VERSION: v1.36.5
+    KUBECTL_SHA256_ARM64: 88fc1aca8fd0c1b44fe379f67c39bd6858bdfc50241dc55775f84d0f5b31da3a
+    KUBECTL_SHA256_AMD64: 33bc88a24c3b09cf55bfd59e6ca977881b61fc3f25ab65bc80c65b430248648e
+    DEPLOY_OUT: $CI_PROJECT_DIR/web-deploy
+    FOGMAP_MLFLOW_URI: http://host.docker.internal:5000
+  cache:
+    key: kubectl-$KUBECTL_VERSION
+    paths: [.kubectl/]
+  before_script:
+    - |
+      python3 -I - <<'PY'
+      import hashlib, os, pathlib, platform, sys, urllib.request
+      arch = {"aarch64": "arm64", "x86_64": "amd64"}[platform.machine()]
+      want = os.environ[f"KUBECTL_SHA256_{arch.upper()}"]
+      path = pathlib.Path(".kubectl/kubectl")
+      if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != want:
+          url = f"https://dl.k8s.io/release/{os.environ['KUBECTL_VERSION']}/bin/linux/{arch}/kubectl"
+          data = urllib.request.urlopen(url, timeout=120).read()
+          if hashlib.sha256(data).hexdigest() != want:
+              sys.exit("받은 kubectl 의 해시가 다름")
+          path.parent.mkdir(exist_ok=True)
+          path.write_bytes(data)
+      path.chmod(0o755)
+      PY
+    - export PATH="$CI_PROJECT_DIR/.kubectl:$PATH"
+  artifacts:
+    when: always
+    paths: [web-deploy/]
+    expire_in: 90 days
+
+web-check:
+  stage: test
+  image: node:22-slim
+  needs: []
+  interruptible: false
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: &service-files
+        - .gitlab-ci.yml
+        - service/**/*
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: *service-files
+  variables:
+    # 시험이 engines.txt 의 옛 커밋을 git archive 로 꺼내야 해서 얕은 복제를 끔
+    GIT_DEPTH: "0"
+  before_script:
+    # libgomp1: 판정 모델의 시험이 LightGBM 을 바로 부름. 학습 이미지는 이것 없이 돎(judge/train.py 의 with_openmp).
+    # nginx-light: 접속 기록에 지도 링크의 열쇠가 없는지 실제로 띄워 봄(test_access_log.py)
+    # 꾸러미를 바꾸면 scripts/pretest.sh 도 같게(시험이 견줌)
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl git libgomp1 make nginx-light python3 python3-venv
+    - python3 -m venv /opt/uv
+    - /opt/uv/bin/pip install --quiet uv==0.13.7
+    - export PATH="/opt/uv/bin:$PATH"
+  script:
+    - bash service/scripts/check.sh
+    - bash service/scripts/secret_scan.sh repo
+
+web-build:
+  extends: [.web-docker, .web-release-rules]
+  stage: test
+  needs: [web-check]
+  timeout: 30m
+  # 하나씩만 짓는다. 같은 판 번호의 두 파이프라인이 함께 지으면 뒤엣것이 이름을 가져가 시험하지 않은 이미지가 나간다
+  resource_group: web-build
+  variables:
+    # engines.txt 의 옛 커밋을 git archive 로 꺼내야 해서 얕은 복제를 끔
+    GIT_DEPTH: "0"
+  before_script:
+    - apk add --no-cache bash python3
+  script:
+    - |
+      set -euo pipefail
+      version=$(tr -d '[:space:]' < service/deploy/web/VERSION)
+      echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION 은 1.2.3 꼴이어야 함"; exit 1; }
+
+      # 같은 번호를 다른 커밋이 이미 썼으면 멈춘다. 같은 커밋이면 이 작업을 다시 돌린 것이라 지은 것을 그대로 쓴다
+      made=0
+      for image in "$BACK:$version" "$FRONT:$version"; do
+        if docker image inspect "$image" >/dev/null 2>&1; then
+          by=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")
+          [ "$by" = "$CI_COMMIT_SHA" ] || { echo "$image 가 이미 있음(커밋 $by). VERSION 을 올려야 함"; exit 1; }
+          made=$((made + 1))
+        fi
+      done
+
+      # 기본 이미지: 없으면 여기서 받고, 어느 것으로 지었는지 남긴다(FR-117)
+      for base in python:3.12-slim node:22-slim nginx:1.30.7-alpine; do
+        docker image inspect "$base" >/dev/null 2>&1 || docker pull "$base"
+        docker image inspect --format "$base {{.Id}} {{json .RepoDigests}}" "$base" | tee -a web-images.txt
+      done
+
+      # 첫 빌드에서 한 번만: 다음에 옮겨 갈 이미지를 러너가 받을 수 있는지 봄(결정 059). 실패해도 넘어감
+      next=nginx/nginx-unprivileged:1.30-alpine
+      if [ -z "$(docker images -q "$BACK")" ]; then
+        if timeout 120 docker pull -q "$next"; then echo "$next 받을 수 있음" | tee -a web-images.txt
+        else echo "$next 받을 수 없음" | tee -a web-images.txt; fi
+      fi
+
+      if [ "$made" -eq 2 ]; then
+        for image in "$BACK" "$FRONT"; do docker tag "$image:$version" "$image:build-$CI_PIPELINE_ID"; done
+      else
+        engines=$(mktemp -d)
+        while read -r commit || [ -n "$commit" ]; do
+          [ -n "$commit" ] || continue
+          mkdir "$engines/$commit"
+          git archive "$commit" fogmap | tar -x -C "$engines/$commit"
+        done < service/deploy/web/engines.txt
+
+        # 커밋된 파일만 넘긴다. 최종 이름은 비밀값 검사를 통과한 뒤에만 붙인다
+        build() { # 이미지 파일 [더 줄 것...]
+          image=$1; file=$2; shift 2
+          git archive HEAD:service | docker build -t "$image:build-$CI_PIPELINE_ID" -f "deploy/web/$file" \
+            --build-arg VERSION="$version" --build-arg COMMIT="$CI_COMMIT_SHA" "$@" -
+        }
+        build "$BACK" Dockerfile --build-context engines="$engines"
+        # 설치 파일(결정 075)은 이 커밋의 도구 코드로 짓는다. 저장소의 나머지(조사 기록, 평가 자료)는 빌드에 넘기지 않는다
+        engine=$(mktemp -d)
+        git archive HEAD pyproject.toml fogmap plugin plugin-map | tar -x -C "$engine"
+        build "$FRONT" front.Dockerfile --build-context engine="$engine"
+      fi
+      # 이미 지어 둔 것도 다시 검사한다
+      for image in "$BACK" "$FRONT"; do bash service/scripts/secret_scan.sh image "$image:build-$CI_PIPELINE_ID"; done
+      for image in "$BACK" "$FRONT"; do docker tag "$image:build-$CI_PIPELINE_ID" "$image:$version"; done
+
+      for image in "$BACK:$version" "$FRONT:$version"; do
+        docker image inspect --format "$image {{.Id}} {{.Size}}" "$image" | tee -a web-images.txt
+        [ "$(docker image inspect --format '{{.Size}}' "$image")" -le 1000000000 ] || { echo "$image 가 1GB 를 넘음"; exit 1; }
+      done
+  after_script:
+    - docker image rm "$BACK:build-$CI_PIPELINE_ID" "$FRONT:build-$CI_PIPELINE_ID" >/dev/null 2>&1 || true
+  artifacts:
+    when: always
+    paths: [web-images.txt]
+    expire_in: 90 days
+
+# 지은 이미지 둘을 파드처럼(같은 네트워크, 같은 사용자, 읽기 전용) 띄워 실제로 부른다. 호스트 포트는 열지 않는다
+web-smoke:
+  extends: [.web-docker, .web-release-rules]
+  stage: test
+  needs: [web-build]
+  timeout: 10m
+  script:
+    - |
+      set -euo pipefail
+      version=$(tr -d '[:space:]' < service/deploy/web/VERSION)
+      smoke=$(cat service/tests/deploy/web_smoke.py)
+      box() { # 이름 도커인자... : deployment.yaml 의 securityContext 와 같은 조건
+        name="web-smoke-$CI_JOB_ID-$1"; shift
+        docker run -d --name "$name" --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges "$@" >/dev/null
+      }
+      at() { echo "web-smoke-$CI_JOB_ID-$1"; }
+
+      # 이 작업 안에서만 쓰는 DB. 팀 DB(MariaDB 12.1)와 같은 판이고, 비밀번호는 여기서 만들어 버린다
+      FOGMAP_DB_PASSWORD=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
+      export FOGMAP_DB_PASSWORD MARIADB_PASSWORD="$FOGMAP_DB_PASSWORD"
+      # 비어 있으면 api 가 뜨지 않는다. 방의 Secret 대신 여기서 만들어 버리는 값
+      FOGMAP_SESSION_SECRET=$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')
+      export FOGMAP_SESSION_SECRET
+      docker run -d --name "$(at db)" -e MARIADB_RANDOM_ROOT_PASSWORD=1 -e MARIADB_DATABASE=smoke \
+        -e MARIADB_USER=smoke -e MARIADB_PASSWORD mariadb:12.1 >/dev/null
+      n=0
+      until docker exec "$(at db)" healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1; do
+        n=$((n + 1)); [ "$n" -lt 60 ] || { echo "시험용 DB 가 뜨지 않음"; exit 1; }
+        sleep 1
+      done
+      pod() { # 이름 도커인자... : 파드처럼 한 네트워크를 쓰고 DB 접속값을 받는다
+        name=$1; shift
+        box "$name" --network "container:$(at db)" -e FOGMAP_DB_HOST=127.0.0.1 -e FOGMAP_DB_PORT=3306 \
+          -e FOGMAP_DB_USER=smoke -e FOGMAP_DB_PASSWORD -e FOGMAP_DB_NAME=smoke -e FOGMAP_SESSION_SECRET "$@"
+      }
+
+      # 먼저 도는 컨테이너(db-apply)와 같은 명령. 파드가 뜰 때마다 도므로 두 번 돌려도 되어야 한다
+      for n in 1 2; do
+        pod "apply-$n" -e FOGMAP_SEED_DEMO=1 "$BACK:$version" python db/apply.py mariadb
+        code=$(docker wait "$(at "apply-$n")")
+        [ "$code" = 0 ] || { docker logs "$(at "apply-$n")"; echo "DB 적용 $n 번째 실패"; exit 1; }
+      done
+
+      pod api "$BACK:$version"
+      box front --network "container:$(at db)" "$FRONT:$version"
+      docker exec "$(at api)" python -c "$smoke" check "$version" "$CI_COMMIT_SHA"
+
+      # 관리자가 아닌 사용자로 도는지: 새로 연 셸이 아니라 1번 프로세스를 본다
+      for want in front:101 api:1000; do
+        uid=$(docker exec "$(at "${want%%:*}")" awk '/^Uid:/ {print $2}' /proc/1/status)
+        echo "${want%%:*} 사용자 $uid"
+        [ "$uid" = "${want##*:}" ] || { echo "${want%%:*} 는 ${want##*:} 이어야 함"; exit 1; }
+      done
+
+      # worker 가 살아 있음을 적고, 종료 신호를 받으면 60초 안에 스스로 끝나는지
+      pod worker --tmpfs /beat -e FOGMAP_WORKER_BEAT_PATH=/beat/worker "$BACK:$version" python -m fogmap_web.worker
+      n=0
+      until docker exec "$(at worker)" test -s /beat/worker; do
+        n=$((n + 1)); [ "$n" -lt 30 ] || { echo "worker 가 살아 있음을 적지 않음"; exit 1; }
+        sleep 1
+      done
+      docker stop -t 60 "$(at worker)" >/dev/null
+      code=$(docker inspect --format '{{.State.ExitCode}}' "$(at worker)")
+      [ "$code" = 0 ] || { echo "worker 끝 코드 $code"; exit 1; }
+      echo "worker 살아 있음 표시와 종료 확인"
+
+      # 이미지에 든 조사 엔진을 모두 불러와 본다
+      while read -r commit || [ -n "$commit" ]; do
+        [ -n "$commit" ] || continue
+        docker exec -e PYTHONPATH="/app/engines/$commit" "$(at api)" \
+          python -c 'import fogmap.record, fogmap.check, fogmap.count; print("엔진", fogmap.__path__[0])' < /dev/null
+      done < service/deploy/web/engines.txt
+
+      # 이어지는 응답이 모이지 않고 1초 간격으로 오는지
+      box slow "$BACK:$version" python -c "$smoke" serve
+      box slow-front --network "container:$(at slow)" "$FRONT:$version"
+      docker exec "$(at slow)" python -c "$smoke" stream
+  # 실패해도 돈다. DB 는 스스로 만든 관리자 비밀번호를 로그에 적으므로 그 줄은 빼고 보인다
+  after_script:
+    - for n in db apply-1 apply-2 api front worker slow slow-front; do echo "== $n"; docker logs --tail 40 "web-smoke-$CI_JOB_ID-$n" 2>&1 | grep -vi 'password' || true; done
+    - for n in front api worker apply-1 apply-2 db slow-front slow; do docker rm -f -v "web-smoke-$CI_JOB_ID-$n" >/dev/null 2>&1 || true; done
+
+# 범용 셋업 이미지. 지은 것을 체험 파드처럼(읽기 전용, 같은 사용자, 네트워크 없이) 띄워 다 불러와지는지 본 뒤에만 이름을 붙인다
+base-build:
+  extends: .web-docker
+  stage: test
+  needs: [web-check]
+  timeout: 30m
+  resource_group: base-build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes:
+        - service/deploy/base/VERSION
+  variables:
+    BASE: my-namespace/fogmap-base
+  before_script:
+    - apk add --no-cache bash python3
+  script:
+    - |
+      set -euo pipefail
+      version=$(tr -d '[:space:]' < service/deploy/base/VERSION)
+      echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "VERSION 은 1.2.3 꼴이어야 함"; exit 1; }
+      made="$BASE:build-$CI_PIPELINE_ID"
+
+      # 같은 번호를 다른 커밋이 이미 썼으면 멈춘다. 같은 커밋이면 이 작업을 다시 돌린 것이라 지은 것을 다시 본다
+      if docker image inspect "$BASE:$version" >/dev/null 2>&1; then
+        by=$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$BASE:$version")
+        [ "$by" = "$CI_COMMIT_SHA" ] || { echo "$BASE:$version 가 이미 있음(커밋 $by). VERSION 을 올려야 함"; exit 1; }
+        docker tag "$BASE:$version" "$made"
+      else
+        docker image inspect python:3.12-slim >/dev/null 2>&1 || docker pull python:3.12-slim
+        git archive HEAD:service | docker build -t "$made" -f deploy/base/Dockerfile \
+          --build-arg VERSION="$version" --build-arg COMMIT="$CI_COMMIT_SHA" -
+      fi
+      docker image inspect --format 'python:3.12-slim {{.Id}} {{json .RepoDigests}}' python:3.12-slim | tee base-images.txt
+
+      box() { docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges "$made" "$@"; }
+      uid=$(box id -u); [ "$uid" = 1000 ] || { echo "사용자 $uid. 1000 이어야 함"; exit 1; }
+      box | tee -a base-images.txt
+      box python -c 'import numpy, scipy, pandas, tqdm, yaml, PIL, requests, matplotlib.pyplot, jinja2, fastapi, uvicorn, pytest; print("모두 불러옴")'
+      bash service/scripts/secret_scan.sh image "$made"
+      docker image inspect --format "$BASE:$version {{.Id}} {{.Size}}" "$made" | tee -a base-images.txt
+      [ "$(docker image inspect --format '{{.Size}}' "$made")" -le 1000000000 ] || { echo "1GB 를 넘음"; exit 1; }
+      docker tag "$made" "$BASE:$version"
+  after_script:
+    - docker image rm "$BASE:build-$CI_PIPELINE_ID" >/dev/null 2>&1 || true
+  artifacts:
+    when: always
+    paths: [base-images.txt]
+    expire_in: 90 days
+
+web-deploy:
+  extends: [.web-server, .web-release-rules]
+  needs: [web-smoke]
+  script:
+    - bash service/scripts/web_deploy.sh deploy
+
+rollback:
+  extends: .web-server
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ROLLBACK == "web"
+      when: manual
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ROLLBACK == "judge"
+      when: manual
+  script:
+    - bash service/scripts/rollback.sh
+
+# 판정 모델 사슬. 하는 일은 scripts/judge_ci.py 에 있고 여기는 순서와 조건만 적는다
+.judge-docker:
+  extends: .web-docker
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: &judge-version
+        - service/judge/VERSION
+    # 웹의 [다시 학습]이 부른 것(#582, 결정 151). 배포(judge-release)는 하지 않는다
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_DATA =~ /^[0-9a-f]{8}$/ && $JUDGE_NEXT =~ /^[0-9]+\.[0-9]+\.[0-9]+$/
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "ready_fail"
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "first_try_500"
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "predict_500"
+  variables:
+    GIT_DEPTH: "0" # 현행 판의 커밋과 견주려면 옛 커밋이 있어야 함
+    JUDGE_OUT: $CI_PROJECT_DIR/judge-out
+    FOGMAP_MLFLOW_URI: http://host.docker.internal:5000
+  before_script:
+    - apk add --no-cache bash python3
+  artifacts:
+    when: always
+    paths: [judge-out/]
+    expire_in: 90 days
+
+judge-validate:
+  extends: .judge-docker
+  # 시험과 저장소 비밀값 검사는 web-check 가 한다. 장애 연습 파이프라인에는 없다
+  needs:
+    - job: web-check
+      optional: true
+  timeout: 15m
+  script:
+    - python3 service/scripts/judge_ci.py validate
+
+judge-build:
+  extends: .judge-docker
+  needs: [judge-validate]
+  timeout: 60m
+  resource_group: judge-build
+  script:
+    - python3 service/scripts/judge_ci.py build
+
+judge-table:
+  extends: .judge-docker
+  needs: []
+  timeout: 30m
+  resource_group: judge-build
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_TABLE =~ /^(base|[0-9a-f]{8})$/
+  script:
+    - python3 service/scripts/judge_ci.py table
+
+judge-smoke:
+  extends: .judge-docker
+  needs: [judge-build]
+  timeout: 15m
+  script:
+    - python3 service/scripts/judge_ci.py smoke
+
+# 앞에서 무엇이 실패했든 돌아서 떨어진 판도 남긴다
+judge-record:
+  image: python:3.12-slim
+  stage: test
+  interruptible: false
+  needs: [judge-validate, judge-build, judge-smoke]
+  timeout: 10m
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: *judge-version
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_DATA =~ /^[0-9a-f]{8}$/ && $JUDGE_NEXT =~ /^[0-9]+\.[0-9]+\.[0-9]+$/
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "ready_fail"
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "first_try_500"
+      when: always
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "predict_500"
+      when: always
+  variables:
+    JUDGE_OUT: $CI_PROJECT_DIR/judge-out
+  script:
+    - python3 service/scripts/judge_ci.py record
+  artifacts:
+    when: always
+    paths: [judge-out/]
+    expire_in: 90 days
+
+# 관문을 통과한 판은 10분 뒤 저절로 시작한다(결정 068). 시작하면 관문 보고서와 화면의 멈춤·보류·승인 대기를 다시 읽고,
+# 하나라도 걸리면 올리지 않고 끝낸다. 기다리는 시간은 웹의 운영 설정(ops.promote_wait_minutes)이 정한다. GitLab 의 start_in 은
+# 변수를 받지 않아 그 가장 짧은 값(10분)만 적었고, 설정이 더 길면 작업이 그만큼 더 기다린다(그래서 timeout 이 길다).
+# 바로 올리려면 화면의 [승격 진행] 뒤 이 작업의 시계를 끄고(Unschedule) 누른다. 잠금 하나 안에서 승격·배포·확인을 끝낸다
+judge-release:
+  extends: .web-server
+  needs:
+    - job: judge-smoke
+      optional: true
+    - job: judge-record
+      optional: true
+  timeout: 80m
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: *judge-version
+      when: delayed
+      start_in: 10 minutes
+    # 웹의 [배포]가 부른 것. 이 작업만 돌고, 학습의 산출물 대신 웹의 기록을 받는다
+    - if: $CI_PIPELINE_SOURCE == "trigger" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $JUDGE_DEPLOY =~ /^[0-9]+\.[0-9]+\.[0-9]+$/
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "ready_fail"
+      when: manual
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "first_try_500"
+      when: manual
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $R5_FAULT == "predict_500"
+      when: manual
+  variables:
+    JUDGE_OUT: $CI_PROJECT_DIR/judge-out
+  script:
+    - python3 service/scripts/judge_ci.py release
+
+# 조사 엔진 새 판의 채점(결정 067). 하는 일은 scripts/engine_eval.py, 준비할 변수는 eval/README.md
+.engine-eval:
+  stage: test
+  image: python:3.12-slim
+  interruptible: false
+  variables:
+    ENGINE_OUT: $CI_PROJECT_DIR/engine-out
+  artifacts:
+    when: always
+    # 꺼낸 엔진 파일은 빼고 결과만
+    paths: [engine-out/*.json]
+    expire_in: 90 days
+
+engine-eval:
+  extends: .engine-eval
+  needs:
+    - job: web-check
+      optional: true
+  timeout: 3h
+  resource_group: engine-eval
+  variables:
+    GIT_DEPTH: "0" # 두 판의 커밋에서 fogmap 을 꺼낸다
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: &engine-list
+        - service/deploy/web/engines.txt
+      when: manual
+      allow_failure: true
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ENGINE_EVAL == "1"
+      when: manual
+      allow_failure: true
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates git
+    - pip install --quiet uv==0.13.7
+    - cd service
+    - uv sync --frozen --no-dev
+  script:
+    - uv run --no-sync python scripts/engine_eval.py plan
+    - uv run --no-sync python scripts/engine_eval.py run
+    - uv run --no-sync python scripts/engine_eval.py score
+
+# 점수만 보낸다. 웹이 관문을 판정하고, 통과하면 기다리는 시간 뒤 저절로 올린다
+engine-report:
+  extends: .engine-eval
+  needs: [engine-eval]
+  timeout: 10m
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      changes: *engine-list
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ENGINE_EVAL == "1"
+  script:
+    - python3 service/scripts/engine_eval.py report
+
+# CI 토큰이 되는지 GET 하나로 본다. 서버를 바꾸지 않고 배포 작업과 이어지지 않는다
+token-check:
+  stage: test
+  image: python:3.12-slim
+  needs: []
+  interruptible: false
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CHECK == "token"
+  script:
+    - python3 service/scripts/pipeline_api.py current

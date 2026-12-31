@@ -1,0 +1,133 @@
+# 웹 앞의 문(결정 083). 학교 통로는 kubectl port-forward 라 처음 고른 파드 하나에 묶이고, 그 파드가 꺼질 때 요청 하나를 잃어야 옮겨 간다(#258).
+# 그래서 판을 바꿔도 꺼지지 않는 이 파드에 통로를 묶고, 여기서 fogmap-web 의 준비된 파드로 넘긴다.
+# 웹의 판과 상관없는 파일이다. 배포마다 apply 하지만 내용이 같으면 파드는 그대로다.
+# 바꾸면 이 파드가 바뀌는 순간 한 번 끊길 수 있다. 사람이 쓰지 않는 때에 올린다. 설정을 바꿀 때는 ConfigMap 이름 끝의 숫자를 올린다
+# (같은 이름으로 내용만 바꾸면 immutable 이라 거절되고 배포가 아무것도 바꾸기 전에 멈춘다)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fogmap-door-1
+  namespace: my-namespace
+  labels:
+    app: fogmap-door
+immutable: true
+data:
+  nginx.conf: |
+    worker_processes 1;
+    pid /tmp/nginx.pid;
+    error_log /dev/stderr warn;
+
+    events {
+        worker_connections 1024;
+    }
+
+    http {
+        access_log off;
+        server_tokens off;
+
+        # 앞의 중계는 연결을 다시 쓰고 POST 는 다시 보내지 않는다. 쉬는 연결을 이쪽에서 먼저 닫으면 막 보낸 POST 를 잃으므로 오래 열어 둔다.
+        # 중계는 Keep-Alive 안내를 따르지 않는다(node 의 Agent 에 timeout 이 없음)
+        keepalive_timeout 3600s;
+
+        client_body_temp_path /tmp/client_temp;
+        proxy_temp_path /tmp/proxy_temp;
+        fastcgi_temp_path /tmp/fastcgi_temp;
+        uwsgi_temp_path /tmp/uwsgi_temp;
+        scgi_temp_path /tmp/scgi_temp;
+
+        # front(nginx.conf)와 같은 값
+        client_max_body_size 1m;
+
+        server {
+            listen 8080;
+
+            # 이 파드가 살아 있는지만. 웹이 죽어도 문은 열려 있어야 통로가 다른 데로 가지 않는다
+            location = /door/health {
+                default_type text/plain;
+                return 200 "ok\n";
+            }
+
+            location / {
+                # Service 이름. 주소(ClusterIP)는 뜰 때 한 번 찾고, 어느 파드로 갈지는 연결마다 쿠버네티스가 고른다
+                proxy_pass http://fogmap-web;
+                proxy_http_version 1.1;
+                # 요청마다 새 연결. nginx 1.29.7 부터 연결을 다시 쓰는 것이 기본이라, 이 줄이 없으면 꺼지는 파드의 연결을 쥐고 있게 된다
+                proxy_set_header Connection close;
+                proxy_set_header Host $http_host;
+                proxy_next_upstream off;
+                proxy_buffering off;
+                proxy_read_timeout 3600s;
+                # 배포가 도메인의 요청이 이 문을 지나는지 확인하는 표지
+                add_header X-Fogmap-Door 1 always;
+            }
+        }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fogmap-door
+  namespace: my-namespace
+  labels:
+    app: fogmap-door
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: fogmap-door
+  template:
+    metadata:
+      labels:
+        app: fogmap-door
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: door
+          # 화면 이미지(front.Dockerfile)의 바탕과 같은 판. web-build 가 받아 둔다
+          image: nginx:1.30.7-alpine
+          imagePullPolicy: IfNotPresent
+          command: ["nginx", "-c", "/etc/door/nginx.conf", "-g", "daemon off;"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /door/health
+              port: 8080
+            periodSeconds: 3
+            timeoutSeconds: 3
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 64Mi}
+          securityContext:
+            runAsUser: 101
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/door
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: conf
+          configMap:
+            name: fogmap-door-1
+        - name: tmp
+          emptyDir: {}

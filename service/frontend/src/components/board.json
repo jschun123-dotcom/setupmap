@@ -1,0 +1,267 @@
+{
+ "record_sha256": "edc9e7c091ddf5b380b90c7c4b9669a663d4f91576f676f5d96a7d89eb8ce264",
+ "slots": [
+  {
+   "slot": "일하는 방식",
+   "items": [
+    {
+     "name": "작게 만들고 완료 조건을 하나씩 실측해 확인하는 차례(애자일 반복)",
+     "reason": "90분 안에 완료 조건을 하나씩 실측하며 작게 만듬",
+     "quoted": false
+    }
+   ],
+   "lost": [
+    {
+     "name": "NASA 시스템 공학 안내서(요구에서 검증까지)",
+     "reason": "하드웨어 임무용 다단계 절차라 90분짜리 개인 웹에는 맞지 않음",
+     "read": false
+    }
+   ]
+  },
+  {
+   "slot": "알고리즘·모델·연구 방법",
+   "items": [
+    {
+     "name": "SGP4 궤도 계산(궤도 요소에서 위치)",
+     "reason": "궤도 요소 하나로 아무 시각의 위치를 브라우저에서 계산해 서버가 잠깐 멈춰도 '지금'이 계속 맞음",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "다른 분야의 같은 원리·비AI 해결책",
+   "items": [],
+   "lost": [
+    {
+     "name": "위치 API 를 몇 초마다 그대로 받아 찍기",
+     "reason": "매번 받아 찍으면 서비스가 멈출 때 표시도 멈추고, 기준과 같은 값이 돼 확인이 뜻이 없어짐",
+     "read": true
+    }
+   ],
+   "closed": "필요 없음: 궤도 계산 자체가 AI 아닌 정해진 물리식이고, 더 단순한 대안(위치 API 받아 찍기)은 조사해 버린 이유를 적음"
+  },
+  {
+   "slot": "데이터",
+   "items": [
+    {
+     "name": "CelesTrak GP 궤도 요소(ISS, OMM JSON)",
+     "reason": "키 없이 받는 원 출처이고 CORS 가 허용됨",
+     "quoted": true
+    },
+    {
+     "name": "NASA Blue Marble 지구 사진(three-globe 예제 그림)",
+     "reason": "지구 표면 그림. 폴더에 담아 바깥 요청 없이 보임",
+     "quoted": true
+    }
+   ],
+   "lost": [
+    {
+     "name": "tle.ivanstanojevic.me TLE API",
+     "reason": "열어 보니 기준 시각이 오늘보다 몇 일 뒤(2027-01-02)인 예측 구간 요소를 줘 지금 위치용으로 믿기 어려움",
+     "read": true
+    }
+   ]
+  },
+  {
+   "slot": "라이브러리",
+   "items": [
+    {
+     "name": "satellite.js",
+     "reason": "OMM 을 읽어 SGP4 와 위도·경도 변환까지 함",
+     "quoted": true
+    },
+    {
+     "name": "globe.gl",
+     "reason": "3D 지구, 돌려 보기, 점·경로 표시를 적은 코드로 함",
+     "quoted": true
+    }
+   ],
+   "lost": [
+    {
+     "name": "CesiumJS",
+     "reason": "빠른 시작 안내가 ion 계정과 토큰을 먼저 요구해 '가입 없이'에 어긋날 위험이 있고 덫치가 큼",
+     "read": true
+    },
+    {
+     "name": "ootk",
+     "reason": "AGPL 라이선스라 가져다 쓰는 조건이 무겁고 필요한 기능보다 큼",
+     "read": true
+    }
+   ]
+  },
+  {
+   "slot": "사전학습 모델",
+   "items": [],
+   "lost": [
+    {
+     "name": "사전학습 모델(궤도 예측에 학습 모델)",
+     "reason": "궤도 위치는 물리식으로 정해져 학습 모델이 필요한 자리가 없음",
+     "read": false
+    }
+   ],
+   "closed": "필요 없음: 위치는 SGP4 식으로 계산돼 학습 모델이 쓰일 곳이 없음"
+  },
+  {
+   "slot": "스킬·MCP",
+   "items": [],
+   "lost": [
+    {
+     "name": "MCP 등록소의 연결 도구",
+     "reason": "만든 웹은 AI 를 부르지 않아 연결 도구가 쓰일 곳이 없음",
+     "read": false
+    }
+   ],
+   "closed": "필요 없음: 완성된 웹은 AI 나 MCP 를 부르지 않음"
+  },
+  {
+   "slot": "인프라",
+   "items": [
+    {
+     "name": "Python http.server(로컬 정적 서버)",
+     "reason": "이 PC 에 이미 있는 Python 명령 하나로 띄움",
+     "quoted": true
+    }
+   ],
+   "lost": [
+    {
+     "name": "GitHub Pages",
+     "reason": "올리려면 GitHub 계정과 저장소가 필요해 '새로 가입' 제약에 걸릴 수 있음",
+     "read": false
+    }
+   ]
+  },
+  {
+   "slot": "도는 바탕",
+   "items": [],
+   "lost": [
+    {
+     "name": "노트북의 최신 브라우저(WebGL)와 이 PC 의 Python",
+     "reason": "이 PC 의 판은 직접 확인(Python 3.14, Node 26)했고 브라우저 WebGL 문서 페이지에서 고를 근거로 읽을 문장이 없음",
+     "read": false
+    }
+   ],
+   "closed": "필요 없음: 따로 고를 부품이 아니라 이 노트북의 브라우저(WebGL)와 이미 깔린 Python 3.14 명령으로 확인함"
+  },
+  {
+   "slot": "바깥 서비스",
+   "items": [
+    {
+     "name": "wheretheiss.at API(기준 위치·대체 TLE)",
+     "reason": "따로 구현된 기준 위치이자 CelesTrak 이 안 될 때의 TLE 대체 출처",
+     "quoted": true
+    },
+    {
+     "name": "JPL Horizons API(NASA 의 ISS 궤적)",
+     "reason": "검증할 때만 쓰는 NASA 의 두 번째 기준",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "설정과 비밀값의 이름",
+   "items": [
+    {
+     "name": "설정과 비밀값의 이름(키 없는 설계)",
+     "reason": "키·비밀값이 없는 설계를 유지. 환경 변수 없음",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "남겨 둘 곳",
+   "items": [
+    {
+     "name": "브라우저 localStorage(받은 궤도 요소 보관)",
+     "reason": "받은 궤도 요소만 브라우저에 보관하고 디스크에는 아무것도 안 씁",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "평가지표·기준선",
+   "items": [
+    {
+     "name": "기준 위치와의 대권 거리(km), 한계 500 km",
+     "reason": "기준 위치와의 거리 km 로 재고 500 km 미만이면 통과",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "비슷한 서비스·선례",
+   "items": [
+    {
+     "name": "binaryfunt/iss-tracker(WorldWind 3D)",
+     "reason": "같은 목적의 공개 선례로 견줌. 코드는 가져오지 않음",
+     "quoted": true
+    }
+   ],
+   "lost": [
+    {
+     "name": "NASA Spot the Station",
+     "reason": "설치하는 앱이라 조건에 어긋남",
+     "read": true
+    },
+    {
+     "name": "ISSview(ISS 에서 내려다보는 웹 시뮬레이션)",
+     "reason": "‘binaryfunt/iss-tracker’ 대신 선례로만 봄. 보는 방식(ISS 시점)이 달라 가져올 것이 없음",
+     "read": true
+    }
+   ]
+  },
+  {
+   "slot": "라이선스·비용·보안",
+   "items": [
+    {
+     "name": "CelesTrak 사용 정책(2시간에 한 번)",
+     "reason": "받는 간격 2시간을 코드에서 지킴",
+     "quoted": true
+    },
+    {
+     "name": "MIT 라이선스(globe.gl·satellite.js)",
+     "reason": "라이브러리를 폴더에 담아 쓰고 라이선스 글을 함께 둠",
+     "quoted": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "꼭 알아야 할 개념",
+   "items": [
+    {
+     "name": "궤도 요소의 기준 시각과 오차 누적(TLE/OMM epoch)",
+     "reason": "화면과 안내 글의 쉬운 설명에 참고",
+     "quoted": false
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "아키텍처",
+   "items": [
+    {
+     "name": "빌드 없는 정적 파일 구조(라이브러리를 폴더에 담기)",
+     "reason": "빌드 없이 전역 변수형 파일을 폴더에 담아 script 로 부름",
+     "quoted": true
+    }
+   ],
+   "lost": []
+  },
+  {
+   "slot": "표준과 파일 형식",
+   "items": [
+    {
+     "name": "OMM(CCSDS 궤도 자료 형식) JSON",
+     "reason": "OMM 을 써서 TLE 번호 자리 문제를 피함",
+     "quoted": true
+    }
+   ],
+   "lost": []
+  }
+ ]
+}

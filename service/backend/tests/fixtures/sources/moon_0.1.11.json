@@ -1,0 +1,536 @@
+{
+ "want": "달 새 충돌구 탐지 서비스",
+ "searches": [
+  {
+   "site": "openalex.org",
+   "label": "진행 방법론·표준",
+   "text": "LRO 이미지 분석 기법"
+  },
+  {
+   "site": "openalex.org",
+   "label": "진행 방법론·표준",
+   "text": "LRO 기반 충돌구 탐지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "진행 방법론·표준",
+   "text": "efficiency"
+  },
+  {
+   "site": "openalex.org",
+   "label": "진행 방법론·표준",
+   "text": "lunar crater detection ML algorithms"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "달 표면 변화 감지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "루나 표면 변화 감지 방법론"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "달 표면 충돌구 탐지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "루나 표면 변화 감지 AI 기술"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "달 표면 변화 감지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "알고리즘·모델·연구 방법",
+   "text": "루나 표면 변형 감지 신기술 탐색"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "비지도 이미지 분석 기법"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "비지도 학습을 통한 달 표면 변화 감지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "통계적 이상치 탐지 기법"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "루나 표면 변화 감지 통계 기법"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "자연 패턴 기반 충돌 감지 알고리즘"
+  },
+  {
+   "site": "openalex.org",
+   "label": "다른 분야의 같은 원리·비AI 해결책",
+   "text": "자연 지형 변화 감지 기법 탐색"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "데이터",
+   "text": "Lunar Sheets Data"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "데이터",
+   "text": "Lunar Sheets"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "데이터",
+   "text": "Sheets"
+  },
+  {
+   "site": "github.com",
+   "label": "데이터",
+   "text": "Lunar Sheets Data"
+  },
+  {
+   "site": "github.com",
+   "label": "데이터",
+   "text": "Lunar Sheets"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "데이터",
+   "text": "MPC"
+  },
+  {
+   "site": "github.com",
+   "label": "데이터",
+   "text": "MPC"
+  },
+  {
+   "site": "github.com",
+   "label": "라이브러리",
+   "text": "LRO"
+  },
+  {
+   "site": "github.com",
+   "label": "라이브러리",
+   "text": "Lunar Explorer"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "사전학습 모델",
+   "text": "Prithvi"
+  },
+  {
+   "site": "github.com",
+   "label": "사전학습 모델",
+   "text": "Prithvi"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "사전학습 모델",
+   "text": "Hugging Face"
+  },
+  {
+   "site": "github.com",
+   "label": "사전학습 모델",
+   "text": "Hugging Face"
+  },
+  {
+   "site": "huggingface.co",
+   "label": "사전학습 모델",
+   "text": "MediaPipe"
+  },
+  {
+   "site": "github.com",
+   "label": "사전학습 모델",
+   "text": "MediaPipe"
+  },
+  {
+   "site": "github.com",
+   "label": "스킬·MCP",
+   "text": "Lunar Impact Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "스킬·MCP",
+   "text": "Lunar Impact Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "스킬·MCP",
+   "text": "Lunar Impact Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "인프라",
+   "text": "Lunar Impact Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "인프라",
+   "text": "MCT"
+  },
+  {
+   "site": "openalex.org",
+   "label": "평가지표·기준선",
+   "text": "달 표면 변화 감지 정확도"
+  },
+  {
+   "site": "openalex.org",
+   "label": "평가지표·기준선",
+   "text": "달 표면 변화 감지 알고리즘 성능 평가 지표"
+  },
+  {
+   "site": "openalex.org",
+   "label": "평가지표·기준선",
+   "text": "LRO 데이터 API 지표 분석"
+  },
+  {
+   "site": "openalex.org",
+   "label": "평가지표·기준선",
+   "text": "LRO 기반 충돌구 감지 모델 성능 지표"
+  },
+  {
+   "site": "github.com",
+   "label": "비슷한 서비스·선례",
+   "text": "Moon Orbital Image"
+  },
+  {
+   "site": "github.com",
+   "label": "비슷한 서비스·선례",
+   "text": "Lunar Impact Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "비슷한 서비스·선례",
+   "text": "Lunar Changes Satellite"
+  },
+  {
+   "site": "github.com",
+   "label": "비슷한 서비스·선례",
+   "text": "Lunar Impact Orbital"
+  },
+  {
+   "site": "github.com",
+   "label": "라이선스·비용·보안",
+   "text": "Moon Crater License"
+  },
+  {
+   "site": "github.com",
+   "label": "라이선스·비용·보안",
+   "text": "Moon Crater"
+  },
+  {
+   "site": "github.com",
+   "label": "라이선스·비용·보안",
+   "text": "Moon Crater Licensing"
+  },
+  {
+   "site": "github.com",
+   "label": "라이선스·비용·보안",
+   "text": "Moon Crater"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "real-time"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "methods for detecting new lunar craters using orbital imagery analysis"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "notification"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "methods for identifying new lunar impact craters"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "detecting identifying"
+  },
+  {
+   "site": "openalex.org",
+   "label": "꼭 알아야 할 개념",
+   "text": "fundamental image analysis techniques for lunar surface monitoring"
+  }
+ ],
+ "read": [
+  {
+   "name": "Non-Destructive Estimation of Strawberry Fruit Weight Using Time-Series Images and Growth Data with Deep Learning",
+   "slot": "평가지표·기준선",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "LU60645GT and MA132843GT catalogues of Lunar and Martian impact craters developed using a Crater Shape-based interpolati",
+   "slot": "꼭 알아야 할 개념",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Scaling impact melting and crater dimensions: Implications for the lunar cratering record",
+   "slot": "꼭 알아야 할 개념",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "Recognition of landslides in lunar impact craters",
+   "slot": "꼭 알아야 할 개념",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Thickness of impact crater ejecta on the lunar surface",
+   "slot": "꼭 알아야 할 개념",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Lunar",
+   "slot": "데이터",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "lunar-bias-logger",
+   "slot": "데이터",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Geographic Distribution Analysis of Lunar In-situ Resource and Topography to Construct Lunar Base",
+   "slot": "진행 방법론·표준",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Lunar impact crater identification and age estimation with Chang’E data by deep and transfer learning",
+   "slot": "진행 방법론·표준",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Machine Learning Driven Detection of 1 Billion+ Lunar Impact Craters in Permanently Shadowed Regions Using ShadowCam Dat",
+   "slot": "진행 방법론·표준",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "Automated Lunar Crater Detection using YOLOv8 on Chandrayaan-2 Imagery",
+   "slot": "진행 방법론·표준",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "DTP: A Protocol Where Digital IP Becomes Matter",
+   "slot": "알고리즘·모델·연구 방법",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "인공지능 시대의 공공정책 아틀라스",
+   "slot": "알고리즘·모델·연구 방법",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "기계 체현과 모달리티: 피지컬 AI 시대의 다중감각 지능",
+   "slot": "알고리즘·모델·연구 방법",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "A method for concrete crack detection using U-Net based image inpainting technique",
+   "slot": "다른 분야의 같은 원리·비AI 해결책",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Comparison and Analysis of Subject Classification for Domestic Research Data",
+   "slot": "다른 분야의 같은 원리·비AI 해결책",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Acoustic Emission-Based Anomaly Detection and Statistical Analysis for Predicting Failures in Cast Resin Transformers",
+   "slot": "다른 분야의 같은 원리·비AI 해결책",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Statistically Weighted Real-Time Burst Calibration for Monopulse Radar",
+   "slot": "다른 분야의 같은 원리·비AI 해결책",
+   "site": "openalex.org",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "eclipse-explorer",
+   "slot": "라이브러리",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Crater-Explorer",
+   "slot": "라이브러리",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "Lunar-Trek",
+   "slot": "라이브러리",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "agents-course",
+   "slot": "사전학습 모델",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "huggingface.js",
+   "slot": "사전학습 모델",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "course",
+   "slot": "사전학습 모델",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "notebooks",
+   "slot": "사전학습 모델",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Crater_Detection",
+   "slot": "스킬·MCP",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "Crater2Impactor",
+   "slot": "스킬·MCP",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Full-Scale-Detection-and-Chronological-Analysis-of-Lunar-Impact-Craters",
+   "slot": "스킬·MCP",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "lunar-crater-detection",
+   "slot": "스킬·MCP",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "Thesis-FPGA-Project",
+   "slot": "비슷한 서비스·선례",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "Planet-Model",
+   "slot": "비슷한 서비스·선례",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "solar-lunar-tidal-impact",
+   "slot": "비슷한 서비스·선례",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "MediaCreationTool.bat",
+   "slot": "인프라",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "mct",
+   "slot": "인프라",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "DeepMoon",
+   "slot": "라이선스·비용·보안",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "selected"
+  },
+  {
+   "name": "planet-muluna",
+   "slot": "라이선스·비용·보안",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  },
+  {
+   "name": "moon-surface",
+   "slot": "라이선스·비용·보안",
+   "site": "github.com",
+   "kind": "search",
+   "outcome": "not_selected"
+  }
+ ]
+}

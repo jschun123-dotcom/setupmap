@@ -1,0 +1,9 @@
+# 위성 원격 측정 이상 탐지 기준선 묶음 v1 (조사 기록 e2e-202). python -m fogmap.bundle build 로 만듦
+# 비밀값은 여기 쓰지 않음. .env.example을 .env로 복사해 값을 채움
+services:
+  python-runtime:
+    image: "python:3.12.16-slim"
+    command: ["python", "-m", "http.server", "8000"]
+    labels:
+      fogmap.component: "파이썬 실행 바탕 이미지"
+      fogmap.pick: "e2e-202#555"

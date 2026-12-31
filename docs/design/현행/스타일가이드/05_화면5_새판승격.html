@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 판 승격 · 안개지도</title>
+<style>
+/* 안개지도 스타일 가이드 공통 스타일
+   바깥 인터넷 없이 열리도록 글꼴은 시스템 글꼴만 쓴다. */
+
+:root {
+  /* 색: 이름은 화면에서 맡는 일 */
+  --fog: #edf0f2;        /* 바탕. 안개 낀 하늘처럼 차가운 회색 */
+  --paper: #ffffff;      /* 판 */
+  --ink: #18212b;        /* 진한 글 */
+  --ink-2: #3c4651;      /* 보조 글 */
+  --haze: #6b7682;       /* 연한 글. 흰 판 위 대비 4.8:1 */
+  --mist: #c9d0d6;       /* 연한 테두리·띠 */
+  --mist-2: #dde2e6;     /* 더 연한 면 */
+  --pine: #0e5a4a;       /* 고른 것, 확인됨 */
+  --pine-2: #e3efeb;     /* 고른 것의 옅은 면 */
+  --indigo: #34449c;     /* 추론 */
+  --rust: #a2441c;       /* 미확인, 막힘 */
+  --rust-2: #f6e7df;
+  --violet: #66399b;     /* 모델 기억 */
+  --amber: #7d5300;      /* 갱신 제안 */
+  --amber-2: #fbf0d3;
+  --slate: #56616c;      /* 잠김 */
+  --slate-2: #e4e8ec;
+  --focus: #1f6feb;
+
+  /* 글자 크기: 15 기준, 1.2배 안팎 */
+  --t-xs: 12px;
+  --t-s: 13px;
+  --t-m: 15px;
+  --t-l: 18px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+  --t-3xl: 36px;
+
+  /* 간격: 4의 배수 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* 모서리: 위계마다 다름. 판 6, 칩 3, 버튼 4, 배지 2 */
+  --r-panel: 6px; --r-btn: 4px; --r-chip: 3px; --r-badge: 2px;
+
+  --font: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fog); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-m); line-height: 1.6;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: var(--pine); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 머리 띠 ---------- */
+.top {
+  background: var(--ink); color: #fff; display: flex; align-items: center;
+  gap: var(--s-5); padding: 0 var(--s-5); min-height: 52px; flex-wrap: wrap;
+}
+.top .brand { font-weight: 700; font-size: var(--t-l); letter-spacing: -0.01em; color: #fff; text-decoration: none; }
+.top .brand small { font-weight: 400; color: #a9b4bf; font-size: var(--t-s); margin-left: var(--s-2); }
+.top nav { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.top nav a { color: #c8d1d9; text-decoration: none; font-size: var(--t-s); padding: 14px 0; border-bottom: 2px solid transparent; }
+.top nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-8); }
+@media (max-width: 640px) { .wrap { padding: var(--s-4) var(--s-3) var(--s-7); } h1 { font-size: var(--t-xl); } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: start; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+h1 { font-size: var(--t-2xl); line-height: 1.3; margin: 0 0 var(--s-2); letter-spacing: -0.02em; }
+h2 { font-size: var(--t-xl); line-height: 1.35; margin: var(--s-7) 0 var(--s-2); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-l); line-height: 1.4; margin: var(--s-5) 0 var(--s-2); }
+p { margin: 0 0 var(--s-3); max-width: 72ch; }
+.lead { color: var(--ink-2); font-size: var(--t-l); max-width: 64ch; }
+.hint { color: var(--haze); font-size: var(--t-s); }
+.ask { color: var(--ink-2); font-size: var(--t-m); margin-bottom: var(--s-1); }
+
+.panel { background: var(--paper); border-radius: var(--r-panel); padding: var(--s-5); border: 1px solid var(--mist-2); }
+.rule { border: 0; border-top: 2px solid var(--ink); margin: var(--s-5) 0 var(--s-4); }
+
+/* ---------- 진행 레일 ---------- */
+.rail { display: flex; gap: 2px; margin: 0 0 var(--s-5); padding: 0; list-style: none; flex-wrap: wrap; }
+.rail li { flex: 1 1 120px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); background: var(--mist-2); color: var(--haze); position: relative; }
+.rail li b { display: block; font-size: var(--t-xs); font-weight: 400; }
+.rail li.done { background: var(--pine-2); color: var(--pine); }
+.rail li.now { background: var(--ink); color: #fff; font-weight: 700; }
+.rail li.now b { color: #c8d1d9; }
+.rail li.blocked { background: var(--rust-2); color: var(--rust); box-shadow: inset 0 -3px 0 var(--rust); }
+.rail li.optional { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--mist); }
+.rail li a { color: inherit; text-decoration: none; }
+
+/* ---------- 판 표시 ---------- */
+.ver { display: inline-flex; gap: var(--s-2); align-items: center; font-size: var(--t-s); color: var(--ink-2); flex-wrap: wrap; }
+.ver .chip { border: 1px solid var(--mist); background: var(--paper); border-radius: var(--r-chip); padding: 1px 8px; }
+.ver .chip.strong { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.ver .chip.update { border-color: var(--amber); background: var(--amber-2); color: var(--amber); }
+
+/* ---------- 근거 배지 넷: 색만이 아니라 테두리 꼴로도 구분 ---------- */
+.b {
+  display: inline-flex; align-items: center; gap: 3px; font-size: var(--t-xs); line-height: 1;
+  padding: 3px 6px 3px 5px; border-radius: var(--r-badge); white-space: nowrap; font-weight: 700;
+  vertical-align: 2px; cursor: default; border: 1.5px solid currentColor; background: var(--paper);
+}
+button.b { cursor: pointer; font-family: inherit; }
+.b::before { content: ""; width: 7px; height: 7px; display: inline-block; }
+.b-ok { color: #fff; background: var(--pine); border-color: var(--pine); }
+.b-ok::before { background: #fff; border-radius: 50%; }
+.b-inf { color: var(--indigo); border-style: dashed; }
+.b-inf::before { border: 1.5px solid var(--indigo); border-radius: 50%; width: 5px; height: 5px; }
+.b-unv { color: var(--rust); background: repeating-linear-gradient(-45deg, var(--paper) 0 3px, var(--rust-2) 3px 6px); }
+.b-unv::before { content: "?"; width: auto; height: auto; font-size: 10px; }
+.b-mem { color: var(--violet); border-style: dotted; border-width: 2px; }
+.b-mem::before { content: "◇"; width: auto; height: auto; font-size: 9px; }
+
+/* ---------- 진하게·연하게 ---------- */
+.is-chosen { color: var(--ink); }
+.is-faded { color: var(--haze); }
+
+/* ---------- 후보 카드 ---------- */
+.cand { border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); position: relative; }
+.cand .name { font-weight: 700; font-size: var(--t-m); line-height: 1.4; display: block; }
+.cand .desc { font-size: var(--t-s); margin: 2px 0 var(--s-2); }
+.cand .why { font-size: var(--t-s); }
+.cand .why b { font-weight: 700; margin-right: 4px; }
+.cand .meta { display: flex; gap: var(--s-1); flex-wrap: wrap; margin-top: var(--s-2); align-items: center; }
+.cand.chosen { background: var(--pine); color: #fff; }
+.cand.chosen .desc, .cand.chosen .why { color: #d5e7e1; }
+.cand.chosen .b-ok { background: #fff; color: var(--pine); border-color: #fff; }
+.cand.chosen .b-ok::before { background: var(--pine); }
+.cand.faded { background: var(--paper); color: var(--haze); border: 1px solid var(--mist); }
+.cand.faded .name { font-weight: 400; color: var(--ink-2); }
+.cand.dropped { background: transparent; color: var(--haze); border: 1px dashed var(--mist); }
+.cand.dropped .name { font-weight: 400; text-decoration: line-through; text-decoration-color: var(--mist); text-decoration-thickness: 2px; }
+.cand.unverified { background: transparent; color: var(--haze); border: 1px dashed var(--rust); }
+.cand.unverified .name { font-weight: 400; }
+.cand .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  font: inherit; font-size: var(--t-s); font-weight: 700; border-radius: var(--r-btn);
+  padding: 7px 14px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; line-height: 1.3;
+}
+.btn:hover { background: var(--mist-2); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2c3744; }
+.btn.go { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.go:hover { background: #0b4a3d; }
+.btn.quiet { border-color: var(--mist); color: var(--ink-2); font-weight: 400; }
+.btn.small { padding: 3px 9px; font-size: var(--t-xs); }
+.cand.chosen .btn.quiet { color: #fff; border-color: #6fa597; background: transparent; }
+.btn[aria-disabled="true"], .btn:disabled {
+  background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); cursor: not-allowed;
+}
+.btn[aria-disabled="true"]::before, .btn:disabled.locked::before { content: "잠김"; font-size: 10px; border: 1px solid var(--slate); border-radius: 2px; padding: 0 3px; font-weight: 400; }
+.lockwhy { font-size: var(--t-s); color: var(--slate); margin-top: var(--s-1); }
+
+/* ---------- 막힘 상자: 닫기 없음, 해제할 때까지 남음 ---------- */
+.wall { border: 2px solid var(--rust); background: var(--rust-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.wall .head { font-weight: 700; color: var(--rust); margin-bottom: var(--s-1); }
+.wall dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.wall dt { color: var(--rust); }
+.wall dd { margin: 0; }
+.wall.row { border-width: 1px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+
+/* ---------- 숫자 셋 ---------- */
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--mist); border-radius: var(--r-panel); overflow: hidden; margin: var(--s-4) 0; }
+.tally > div { background: var(--paper); padding: var(--s-3) var(--s-4); }
+.tally .k { font-size: var(--t-s); color: var(--ink-2); }
+.tally .v { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tally .v small { font-size: var(--t-s); font-weight: 400; color: var(--haze); }
+.tally .x { font-size: var(--t-xs); color: var(--haze); }
+@media (max-width: 640px) { .tally { grid-template-columns: 1fr; } }
+
+/* ---------- 못 본 곳 ---------- */
+.unseen { list-style: none; padding: 0; margin: var(--s-2) 0; }
+.unseen li { padding: var(--s-2) 0 var(--s-2) var(--s-5); border-bottom: 1px solid var(--mist-2); position: relative; font-size: var(--t-s); }
+.unseen li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 12px; background: repeating-linear-gradient(-45deg, var(--mist) 0 2px, transparent 2px 5px); border: 1px solid var(--mist); }
+.unseen .r { color: var(--haze); }
+
+/* ---------- 순서도 상자 ---------- */
+.flow { display: grid; grid-template-columns: 1fr 260px; gap: var(--s-2) var(--s-5); margin: var(--s-4) 0; }
+.flow .stage { background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); cursor: pointer; text-align: left; font: inherit; width: 100%; }
+.flow .stage:hover { background: var(--pine-2); }
+.flow .stage[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.flow .stage .n { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--s-2); }
+.flow .stage .src { font-size: var(--t-xs); color: var(--haze); display: block; }
+.flow .stage[aria-expanded="true"] .src { color: #c8d1d9; }
+.flow .out { border: 1px dashed var(--mist); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); color: var(--haze); background: transparent; }
+.flow .out b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.flow .out ul { margin: 4px 0 0; padding-left: 16px; }
+.flow .arrow { grid-column: 1; height: 18px; position: relative; }
+.flow .arrow::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 4px; border-left: 2px solid var(--ink); }
+.flow .arrow::after { content: ""; position: absolute; left: 28px; bottom: 0; border: 5px solid transparent; border-top-color: var(--ink); }
+.flow .chosen-stage { border-color: var(--pine); background: var(--pine); color: #fff; }
+.flow .chosen-stage .src { color: #d5e7e1; }
+@media (max-width: 720px) { .flow { grid-template-columns: 1fr; } }
+
+/* ---------- 서가 ---------- */
+.shelf { border-top: 2px solid var(--ink); padding: var(--s-4) 0 var(--s-5); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-4); }
+.shelf .label h3 { margin: 0 0 var(--s-1); font-size: var(--t-m); }
+.shelf .label p { font-size: var(--t-s); color: var(--ink-2); margin: 0; }
+.shelf .label .count { font-size: var(--t-xs); color: var(--haze); }
+.shelf .front { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--s-2); }
+.shelf .back { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.shelf .back .hint { width: 100%; }
+.spine {
+  font: inherit; font-size: var(--t-s); color: var(--haze); background: var(--paper); border: 1px solid var(--mist);
+  border-radius: var(--r-chip); padding: 2px 8px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+}
+.spine:hover { color: var(--ink); border-color: var(--ink-2); }
+.spine.read::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.spine.unread::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--mist); }
+.spine.out::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+.spine.brought { color: var(--pine); border-color: var(--pine); font-weight: 700; }
+@media (max-width: 720px) { .shelf { grid-template-columns: 1fr; } }
+
+.legend { display: flex; gap: var(--s-4); flex-wrap: wrap; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-2) 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 12px; height: 12px; display: inline-block; }
+.sw.chosen { background: var(--pine); }
+.sw.read { border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.sw.unread { border: 1.5px solid var(--mist); background: var(--paper); }
+.sw.out { border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+
+/* ---------- 출처 경로 서랍 ---------- */
+.drawer { position: sticky; top: var(--s-4); background: var(--paper); border-top: 4px solid var(--ink); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: var(--s-4) var(--s-5); }
+.drawer .state { font-size: var(--t-xs); display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+.drawer h3 { margin: var(--s-1) 0 var(--s-1); font-size: var(--t-l); }
+.drawer .k { font-size: var(--t-xs); color: var(--haze); margin-top: var(--s-3); }
+.path { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+.path li { position: relative; padding: 0 0 var(--s-3) var(--s-5); font-size: var(--t-s); }
+.path li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.path li::after { content: ""; position: absolute; left: 8px; top: 16px; bottom: -2px; border-left: 1.5px solid var(--ink); }
+.path li:last-child::after { display: none; }
+.path li .lvl { display: block; font-size: var(--t-xs); color: var(--haze); }
+.path li.gap::before { background: var(--paper); border: 1.5px dashed var(--rust); }
+.path li.gap::after { border-left-style: dashed; border-left-color: var(--rust); }
+.path li.gap { color: var(--rust); }
+.path li.end { font-weight: 700; }
+
+/* ---------- 셋업 부품 표 ---------- */
+.parts { width: 100%; border-collapse: collapse; background: var(--paper); font-size: var(--t-s); }
+.parts th { text-align: left; font-weight: 400; color: var(--haze); font-size: var(--t-xs); padding: var(--s-2) var(--s-3); border-bottom: 2px solid var(--ink); }
+.parts td { padding: var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+.parts td.part b { display: block; font-size: var(--t-m); }
+.parts tr.fail td { background: var(--rust-2); }
+.parts tr.out td { color: var(--haze); }
+.ck { display: inline-flex; gap: 5px; align-items: center; font-weight: 700; font-size: var(--t-xs); }
+.ck.pass { color: var(--pine); }
+.ck.pass::before { content: "✓"; }
+.ck.fail { color: var(--rust); }
+.ck.fail::before { content: "✕"; }
+.ck.none { color: var(--haze); font-weight: 400; }
+.reuse { font-size: var(--t-xs); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 0 6px; color: var(--ink-2); white-space: nowrap; }
+.reuse.new { border-style: dashed; }
+@media (max-width: 720px) {
+  .parts thead { display: none; }
+  .parts tr { display: block; border-bottom: 2px solid var(--mist); }
+  .parts td { display: block; border: 0; padding: 4px var(--s-3); }
+}
+
+/* ---------- 받는 방법(띄우기) ---------- */
+.launch { background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-panel); padding: var(--s-4) var(--s-5); }
+.launch .row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.launch.ready { border: 2px solid var(--pine); }
+
+/* ---------- 갱신 제안 ---------- */
+.update { background: var(--paper); border-left: 4px solid var(--amber); border-radius: 0 var(--r-panel) var(--r-panel) 0; padding: var(--s-4) var(--s-5); }
+.update .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: var(--amber); background: var(--amber-2); border-radius: var(--r-chip); padding: 1px 8px; }
+.update h3 { margin: var(--s-2) 0; }
+.update dl { display: grid; grid-template-columns: 130px 1fr; gap: var(--s-2) var(--s-4); font-size: var(--t-s); margin: 0 0 var(--s-4); }
+.update dt { color: var(--haze); }
+.update dd { margin: 0; }
+.diff { font-variant-numeric: tabular-nums; }
+.diff del { color: var(--haze); }
+.diff ins { text-decoration: none; font-weight: 700; color: var(--ink); }
+
+/* ---------- 표(일반) ---------- */
+table.plain { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+table.plain th, table.plain td { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+table.plain th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+.scroll { overflow-x: auto; }
+
+/* ---------- 입력 ---------- */
+textarea, input[type="text"] {
+  font: inherit; width: 100%; border: 1.5px solid var(--ink-2); border-radius: var(--r-btn); padding: var(--s-3);
+  background: var(--paper); color: var(--ink); resize: vertical;
+}
+label.f { display: block; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-3) 0 var(--s-1); }
+
+/* 손잡이(방법론 무게) */
+.knob { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 2px; align-items: stretch; font-size: var(--t-s); margin: var(--s-2) 0; }
+.knob .lab { font-weight: 700; padding: var(--s-2) 0; }
+.knob label { display: block; background: var(--mist-2); padding: var(--s-2); cursor: pointer; color: var(--ink-2); }
+.knob input { position: absolute; opacity: 0; }
+.knob input:checked + label { background: var(--ink); color: #fff; font-weight: 700; }
+.knob input:focus-visible + label { outline: 3px solid var(--focus); }
+.knob label .rec { font-size: var(--t-xs); display: block; color: inherit; opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- 2판(이슈 #133) ---------- */
+
+/* 막힘 상자 변형: 누가 풀 수 있나에 따라 다음 할 일이 달라짐 */
+.wall .who { font-size: var(--t-s); }
+.wall .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.wall.system { border-style: dashed; }            /* 시스템이 푸는 막힘: 사람이 누를 단추 없음 */
+.wall.item { border-width: 1px; border-left-width: 4px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); margin: var(--s-2) 0 0; }
+.wall .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--rust); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+
+/* 막힘이 아닌 보류: 결정을 기다리는 기능. 녹 대신 잿빛, 점선 */
+.hold { border: 1.5px dashed var(--slate); background: var(--slate-2); color: var(--ink-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+.hold b { color: var(--ink); }
+
+/* 숫자 셋 세 상태: 값 / 셀 수 없음 / 자료 없음. 0이나 빈칸으로 채우지 않음 */
+.tally .v.cant, .tally .v.nodata { font-size: var(--t-l); font-weight: 700; }
+.tally .v.cant { color: var(--rust); }
+.tally .v.nodata { color: var(--slate); }
+.tally .state { display: inline-block; font-size: var(--t-xs); border: 1px solid currentColor; border-radius: var(--r-badge); padding: 0 5px; margin-left: 6px; vertical-align: 3px; font-weight: 700; }
+
+/* 진행 레일: 스스로 정한 칸(사람이 건너뜀)과 칸 안 작은 수 */
+.rail li.auto { background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); }
+.rail li .sub { display: block; font-size: var(--t-xs); font-weight: 400; }
+
+/* 탭(같은 화면을 나눠 보기) */
+.viewtabs { display: flex; gap: 0; border-bottom: 2px solid var(--ink); margin: var(--s-4) 0 var(--s-2); flex-wrap: wrap; }
+.viewtabs a { text-decoration: none; color: var(--ink-2); padding: var(--s-2) var(--s-4); border-bottom: 4px solid transparent; margin-bottom: -2px; font-size: var(--t-m); }
+.viewtabs a[aria-current="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+
+/* 상태 글자 배지(판 상태 등) */
+.stt { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 2px 7px; border: 1.5px solid currentColor; white-space: nowrap; }
+.stt.ok { color: var(--pine); }
+.stt.wait { color: var(--amber); background: var(--amber-2); }
+.stt.stop { color: var(--rust); background: var(--rust-2); }
+.stt.held { color: var(--slate); background: var(--slate-2); border-style: dashed; }  /* 보류: 아직 모름, 풀릴 수 있음(.hold 상자와 같은 잿빛 점선) */
+.stt.paused { color: var(--slate); background: transparent; }  /* 멈춤: 운영자가 끝낸 결정(잿빛 실선, 바탕 없음) */
+.stt.live { color: #fff; background: var(--pine); border-color: var(--pine); }
+
+/* 견주는 표: 좋아짐·나빠짐을 화살표 글자로도 */
+.cmp td.up::after { content: " 나아짐"; font-size: var(--t-xs); color: var(--pine); font-weight: 700; }
+.cmp td.down::after { content: " 나빠짐"; font-size: var(--t-xs); color: var(--rust); font-weight: 700; }
+.cmp td.same::after { content: " 같음"; font-size: var(--t-xs); color: var(--haze); }
+.cmp td.nobase { color: var(--slate); }
+
+/* 겹친 서가 칸: 조사됨 / 빈 곳 / 볼 수 없음 */
+.grid-org { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+.grid-org th, .grid-org td { border: 1px solid var(--mist-2); padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+.grid-org th { font-weight: 700; background: var(--fog); }
+.grid-org td.done { background: var(--pine-2); color: var(--pine); font-weight: 700; }
+.grid-org td.gap { background: repeating-linear-gradient(-45deg, var(--paper) 0 4px, var(--mist-2) 4px 8px); color: var(--ink-2); }
+.grid-org td.hidden { background: var(--slate-2); color: var(--slate); }
+.grid-org tr.gaprow th { color: var(--rust); }
+
+/* ---------- 3판(이슈 #193): UI/UX 5판 반영 ---------- */
+
+/* 점선 짐작: 사람이 적지 않아 안개지도가 짐작으로 채운 값. 누르면 바꿈 */
+.guess { font: inherit; background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); border-radius: var(--r-chip); padding: 1px 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.guess::before { content: "짐작"; font-size: 10px; font-weight: 700; border: 1px dashed currentColor; border-radius: 2px; padding: 0 3px; }
+.guess:hover { background: var(--mist-2); }
+.guess.fixed { color: var(--ink); border-style: solid; border-color: var(--ink); }
+.guess.fixed::before { content: "고침"; border-style: solid; }
+
+/* 받는 칸: 세 줄(필수)과 선택 네 칸 */
+.intake { display: grid; gap: var(--s-2); }
+.intake .line { display: grid; grid-template-columns: 170px 1fr; gap: var(--s-3); align-items: start; }
+.intake .line label { font-size: var(--t-s); color: var(--ink-2); padding-top: var(--s-2); }
+.intake .line label small { display: block; color: var(--haze); font-size: var(--t-xs); }
+.intake details { background: var(--paper); border: 1px solid var(--mist-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); }
+@media (max-width: 640px) { .intake .line { grid-template-columns: 1fr; } }
+
+/* 되묻기 카드: 범위가 크게 바뀌고 짐작하기 어려운 것만, 한 번에 다섯까지, 추천 답 */
+.clarify { background: var(--paper); border: 1.5px solid var(--indigo); border-left-width: 4px; border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-2) 0; }
+.clarify .q { font-weight: 700; }
+.clarify .n { font-size: var(--t-xs); color: var(--indigo); font-weight: 700; margin-right: 6px; }
+.clarify .imp { font-size: var(--t-xs); color: var(--ink-2); margin: 2px 0 var(--s-2); }
+.clarify .opts { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.clarify .opts button { font: inherit; font-size: var(--t-s); background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-btn); padding: 3px 10px; cursor: pointer; color: var(--ink-2); }
+.clarify .opts button.rec { border-color: var(--indigo); color: var(--indigo); font-weight: 700; }
+.clarify .opts button.rec::after { content: " 추천"; font-size: 10px; font-weight: 400; }
+.clarify .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.clarify.done { border-color: var(--mist); opacity: .75; }
+
+/* 여섯 칸 띠: 흐름 단계 여섯(목표 → 자료 → 방법 → 만들기 → 검증 → 내놓기), 칸마다 볼 곳(색)과 안 볼 곳(흐림) */
+.band6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: var(--s-3) 0; }
+.band6 .cell { background: var(--paper); border-top: 4px solid var(--ink); padding: var(--s-2) var(--s-2) var(--s-3); font-size: var(--t-xs); min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; line-height: 1.45; }
+.band6 .cell > b { display: block; font-size: var(--t-s); margin-bottom: var(--s-1); }
+.band6 .cell > b small { font-weight: 400; color: var(--haze); margin-left: 4px; }
+.band6 .site { display: block; border-left: 3px solid var(--pine); padding: 2px 0 2px 6px; margin: 4px 0; color: var(--ink); }
+.band6 .site a { font-weight: 700; }
+.band6 .site .what, .band6 .site .why { display: block; color: var(--ink-2); }
+.band6 .site .why::before { content: "이유 "; color: var(--haze); }
+.band6 .site.skip { border-left: 3px dashed var(--mist); color: var(--haze); }
+.band6 .site.skip a, .band6 .site.skip .what, .band6 .site.skip .why { color: var(--haze); font-weight: 400; }
+.band6 .site.guessed { border-left-style: dashed; border-left-color: var(--indigo); }
+.band6 .cell[aria-pressed="true"] { border-top-color: var(--pine); box-shadow: inset 0 0 0 2px var(--pine); }
+.band6 .term { border-bottom: 1px dotted var(--ink-2); cursor: help; }
+@media (max-width: 960px) { .band6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .band6 { grid-template-columns: 1fr; } }
+
+/* 사람 개입 횟수: 묻거나 확인받은 횟수. 판마다 줄어야 할 수 */
+.askcount { display: inline-flex; gap: var(--s-2); align-items: baseline; font-size: var(--t-s); color: var(--ink-2); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 2px 10px; background: var(--paper); }
+.askcount b { font-size: var(--t-l); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 사유별 숫자 상자: 빠진 것을 정해진 사유 목록으로, 사유마다 수 */
+.reasons { list-style: none; padding: 0; margin: 4px 0 0; }
+.reasons li { display: flex; justify-content: space-between; gap: var(--s-3); border-bottom: 1px dotted var(--mist); padding: 1px 0; }
+.reasons li .c { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); }
+
+/* 범위 숫자: 한 숫자 대신 구간. 한계 문구는 접지 않음 */
+.range { display: block; }
+.range .bar { display: block; position: relative; height: 10px; background: var(--mist-2); border-radius: 5px; margin: 6px 0 2px; }
+.range .bar i { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--indigo) 0 3px, #8c97d6 3px 6px); border-radius: 5px; }
+.range .bar em { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--ink); }
+.range .ends { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--haze); font-variant-numeric: tabular-nums; }
+.tally.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .tally.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tally.four { grid-template-columns: 1fr; } }
+
+/* 체험 실행: 버튼 하나로 먼저 띄움. 시간·자원이 정해져 있어 남은 시간을 늘 보임 */
+.btn.trial { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.trial:hover { background: #0b4a3d; }
+.btn.trial[aria-disabled="true"] { background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); }
+.left { display: inline-flex; gap: 6px; align-items: center; font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--pine); border: 1.5px solid var(--pine); border-radius: var(--r-chip); padding: 2px 8px; background: var(--paper); }
+.left::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
+.left.low { color: var(--amber); border-color: var(--amber); background: var(--amber-2); }
+.left.low::before { background: var(--amber); }
+.left.off { color: var(--slate); border-color: var(--slate); border-style: dashed; }
+.left.off::before { background: transparent; border: 1.5px solid var(--slate); }
+
+/* 승인 대기 상자: 되돌릴 수 없는 일. 막힘이 아니라 운영자 결정을 기다림 */
+.approve { border: 2px solid var(--amber); background: var(--amber-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.approve .head { font-weight: 700; color: var(--amber); margin-bottom: var(--s-1); }
+.approve .head .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--amber); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+.approve dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.approve dt { color: var(--amber); }
+.approve dd { margin: 0; }
+.approve .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+/* 자동 되돌림 상자: 시스템이 이미 한 일. 닫기 없음 */
+.rolled { border: 2px dashed var(--rust); background: var(--paper); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0; font-size: var(--t-s); }
+.rolled .head { font-weight: 700; color: var(--rust); }
+
+/* 건강도: 칸별 점수(0~10)와 재지 못한 칸. 점수 하나로 묶지 않음 */
+.health { display: inline-flex; gap: 2px; align-items: stretch; font-size: var(--t-xs); vertical-align: middle; }
+.health span { border: 1px solid var(--mist); padding: 0 5px; background: var(--paper); color: var(--ink-2); white-space: nowrap; }
+.health span b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.health span.lo b { color: var(--rust); }
+.health span.na { border-style: dashed; color: var(--slate); }
+
+/* 세 색 등급: 꼭 필요 · 추천 · 있으면 좋음. 색과 글자 둘 다 */
+.tier { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 1px 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.tier.must { color: #fff; background: var(--pine); border-color: var(--pine); }
+.tier.rec { color: var(--pine); background: var(--pine-2); }
+.tier.nice { color: var(--ink-2); border-style: dashed; background: var(--paper); }
+
+/* 출처 구절 펼치기: 문장마다 어느 쪽의 어느 구절에서 왔나 */
+.quote { font-size: var(--t-xs); color: var(--ink-2); border-left: 3px solid var(--pine); background: var(--pine-2); padding: 4px 8px; margin: 4px 0 0; }
+.quote cite { display: block; font-style: normal; color: var(--haze); }
+button.srcq { font: inherit; font-size: var(--t-xs); background: none; border: 0; color: var(--pine); cursor: pointer; padding: 0 2px; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 레이더 보기: 고리 넷(쓰기·시험·살펴보기·미룸)과 칸(자리) */
+.radar { width: 100%; max-width: 520px; aspect-ratio: 1; display: block; }
+.radar text { font-family: var(--font); }
+.nextver { display: inline-block; font-size: var(--t-xs); color: var(--slate); border: 1.5px dashed var(--slate); border-radius: var(--r-badge); padding: 0 6px; margin-left: 6px; font-weight: 700; vertical-align: 2px; }
+
+</style>
+<style>
+  .now-ver { display: flex; gap: var(--s-4); align-items: center; flex-wrap: wrap; background: var(--paper); border: 1px solid var(--mist-2); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-4) 0; }
+  .now-ver b { font-size: var(--t-l); }
+  .alerts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+  table.plain tr.sel td { background: var(--pine-2); }
+  table.plain td .acts { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+  .gate-list { list-style: none; padding: 0; margin: var(--s-2) 0; font-size: var(--t-s); }
+  .gate-list li { padding: 4px 0; border-bottom: 1px dotted var(--mist); display: flex; justify-content: space-between; gap: var(--s-3); }
+  .example { font-size: var(--t-xs); color: var(--haze); border: 1px dashed var(--mist); padding: 2px 8px; border-radius: var(--r-chip); display: inline-block; }
+  .gate-hold { margin: var(--s-4) 0; padding: var(--s-4); }
+  .gate-hold dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); }
+  .gate-hold dt { color: var(--slate); }
+  .gate-hold dd { margin: 0; }
+  .gate-hold .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html">셋업</a>
+    <a href="화면5_새판승격.html" aria-current="page">새 판 승격</a>
+    <a href="화면6_조직서가.html">조직 서가</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>새 판 승격</h1>
+  <p class="lead">관문을 다 넘은 판만 스스로 올라가고, 못 넘은 판은 올리지 않습니다. 조사 엔진과 판정 모델의 새 판을 같은 시험으로 잽니다. 재지 못한 관문이 있는 판은 승격을 보류하고, 잴 수 있게 되면 재서 정합니다. 되돌릴 수 없는 일이 든 판은 관문을 다 넘어도 스스로 올라가지 않고 운영자가 정합니다. 못 넘은 관문과 재지 못한 관문은 운영자도 풀 수 없습니다. 운영자는 올라간 판도 멈추거나 되돌릴 수 있습니다.</p>
+  <span class="example">이 화면의 판 이름과 숫자, 묻지 않은 실수 기준(1)은 모양을 보이려는 예시입니다</span>
+
+  <div class="now-ver">
+    <span>지금 쓰는 판</span><b>조사 엔진 일곱째 판</b>
+    <span class="alerts">
+      <span class="stt wait">승격 알림 1</span>
+      <span class="stt wait" id="waitTag"></span>
+    </span>
+  </div>
+
+  <p class="hint">승격 알림: 새 판이 채점되면 이 목록에 들어오고 알림이 옵니다. 되돌릴 수 없는 일이 든 판은 승인 대기로 남습니다.</p>
+
+  <h2>새 판</h2>
+  <div class="scroll">
+  <table class="plain" id="list">
+    <tr><th>판</th><th>종류</th><th>관문</th><th>상태</th><th></th></tr>
+  </table>
+  </div>
+
+  <h2 id="cmpTitle">채점표 견주기</h2>
+  <p class="hint">새 판을 새 세션·빈 폴더에서 도구 이름을 가린 채 다듬기용 과제로 잽니다. 시험용 과제는 마지막에 한 번만 엽니다.</p>
+  <div class="scroll"><table class="plain cmp" id="cmp"></table></div>
+
+  <h3>관문</h3>
+  <ul class="gate-list" id="gates"></ul>
+
+  <div id="walls"></div>
+
+  <h2>결정 기록</h2>
+  <table class="plain" id="log">
+    <tr><th>때</th><th>판</th><th>결정</th><th>누가</th></tr>
+    <tr><td>12-15 09:05</td><td>조사 엔진 여섯째 판</td><td>올린 뒤 정답률이 떨어져 다섯째 판으로 스스로 되돌림</td><td>시스템</td></tr>
+    <tr><td>12-16 11:20</td><td>조사 엔진 일곱째 판</td><td>스스로 올라감(관문 모두 넘음)</td><td>시스템</td></tr>
+    <tr><td>12-17 14:10</td><td>조사 엔진 여덟째 판</td><td>승격 보류(관문 하나 재지 못함)</td><td>시스템</td></tr>
+    <tr><td>12-17 16:40</td><td>판정 모델 둘째 판</td><td>승격 멈춤, 사유 기록</td><td>시스템</td></tr>
+  </table>
+
+  <h2>올린 뒤 지켜보기</h2>
+  <p>올린 판이 실제 조사에서 어떻게 도는지 볼 지표는 <b>자료 없음</b>입니다. 정해지면 이 자리에 붙습니다.</p>
+  <div class="rolled"><div class="head">이전 판으로 스스로 되돌렸습니다</div>여섯째 판을 올린 뒤 실제 조사에서 정답률이 기준 아래로 떨어져 다섯째 판으로 되돌렸습니다(12-15 09:05). 다음 판이 관문을 넘어야 다시 올라갑니다. 이 상자는 닫지 않고 결정 기록에 남습니다.</div>
+  <div style="display:flex;gap:var(--s-2);flex-wrap:wrap;align-items:center">
+    <button class="btn" type="button" id="pauseAll">승격 멈춤</button>
+    <button class="btn" type="button" id="rollback">이전 판으로 되돌리기</button>
+    <span class="hint">멈춤은 새 판이 스스로 올라가는 것을 멈추는 정상 선택이라 늘 누를 수 있습니다. 되돌리기는 지금 쓰는 판을 그 앞에 쓰던 판으로 바꿉니다. 둘 다 결정 기록에 남습니다.</span>
+  </div>
+  <div class="hold" style="margin-top:var(--s-3)"><b>무중단 배포는 올릴 곳이 정해지면</b> 새 판을 끊김 없이 바꾸는 대상은 안개지도 웹입니다. 올릴 곳을 아직 정하지 않아, 지금 승격은 판 등록까지이고 등록된 판을 다음 조사부터 씁니다.</div>
+</main>
+
+<script type="application/json" id="cards">
+{
+  "missMax": 1,
+  "order": ["v9", "v8", "m2"],
+  "cards": {
+    "v9": { "name": "아홉째 판", "kind": "조사 엔진", "title": "아홉째 판과 일곱째 판 견주기", "irreversible": true, "rows": [
+      ["범용 정답률", "62%", "64%", 1, "acc"], ["도메인 고유 정답률", "41%", "45%", 1, "acc"],
+      ["과정 여섯 칸 채움", "6 / 6", "6 / 6", 1, null], ["쓴 양(과제당 열어 본 쪽)", "38", "35", -1, null],
+      ["확인 요청 수(덜 묻기)", "3", "2", -1, "ask"], ["사람이 도운 경우와 견준 정답률", "-4%p", "+1%p", 1, "human"],
+      ["물어야 했는데 묻지 않은 실수", "1", "1", 0, "miss"], ["사람이 바로잡은 수", "2", "1", -1, null]] },
+    "v8": { "name": "여덟째 판", "kind": "조사 엔진", "title": "여덟째 판과 일곱째 판 견주기", "rows": [
+      ["범용 정답률", "62%", "63%", 1, "acc"], ["도메인 고유 정답률", "41%", "41%", 1, "acc"],
+      ["과정 여섯 칸 채움", "6 / 6", "6 / 6", 1, null], ["쓴 양(과제당 열어 본 쪽)", "38", "52", -1, null],
+      ["확인 요청 수(덜 묻기)", "3", "2", -1, "ask"], ["사람이 도운 경우와 견준 정답률", "-4%p", "0%p", 1, "human"],
+      ["물어야 했는데 묻지 않은 실수", "1", null, 0, "miss"], ["사람이 바로잡은 수", "2", "2", -1, null]] },
+    "m2": { "name": "둘째 판", "kind": "판정 모델", "title": "판정 모델 둘째 판과 첫째 판 견주기", "rows": [
+      ["쓸모 판정 맞힘", "71%", "74%", 1, "acc"], ["사람이 도운 경우와 견준 정답률", "-2%p", "-6%p", 1, "human"],
+      ["확인 요청 수(덜 묻기)", "5", "4", -1, "ask"], ["물어야 했는데 묻지 않은 실수", "2", "3", 0, "miss"]] }
+  }
+}
+</script>
+<script>
+// 관문 계산 시작
+// 관문 넘음 여부는 손으로 적지 않고 rows 값에서 계산한다. 줄: [이름, 지금 판 값, 새 판 값, 좋아짐 방향, 관문]
+// 관문 하나: true 넘음 / false 못 넘음 / null 재지 못함(값이나 기준이 없음)
+// 줄 셋째 칸: 못 넘었을 때 그 줄의 실제 값과 함께 쓰는 문장
+const GATES = [
+  ['acc', '정답률이 떨어지지 않음(새 판이 지금 판 이상)', ([k, a, b]) => `${k}이 떨어짐(${a}→${b})`],
+  ['ask', '덜 물음(확인 요청 수가 지금 판보다 적음)', ([, a, b]) => `덜 묻지 않음(확인 요청 수 ${a}→${b})`],
+  ['human', '사람이 도운 경우보다 정답률이 낮지 않음(새 판 값이 0%p 이상)', ([, , b]) => `사람이 도운 경우보다 정답률이 낮음(${b})`],
+  ['miss', '묻지 않은 실수가 기준 이하', ([, , b], m) => `묻지 않은 실수가 기준을 넘음(${b}, 기준 ${m})`],
+];
+const num = v => (v === null || v === undefined || v === '') ? null : parseFloat(String(v).replace('+', ''));
+function rowPass(g, [, a, b], missMax) {
+  const na = num(a), nb = num(b);
+  if (nb === null || Number.isNaN(nb)) return null;
+  if (g === 'human') return nb >= 0;
+  if (g === 'miss') return (missMax === null || missMax === undefined) ? null : nb <= missMax;
+  if (na === null || Number.isNaN(na)) return null;
+  return g === 'acc' ? nb >= na : nb < na;
+}
+function judge(card, missMax) {
+  const gates = {};
+  for (const [g] of GATES) {
+    const rows = card.rows.filter(r => r[4] === g);
+    if (!rows.length) { gates[g] = null; continue; }
+    const rs = rows.map(r => rowPass(g, r, missMax));
+    gates[g] = rs.includes(false) ? false : rs.includes(null) ? null : true;
+  }
+  const vals = Object.values(gates);
+  const reasons = [];
+  if (vals.includes(null)) reasons.push('unknown');
+  if (card.irreversible) reasons.push('irreversible');
+  const state = vals.includes(false) ? 'fail' : reasons.length ? 'hold' : 'auto';
+  return { gates, state, reasons };
+}
+// 못 넘은 관문을 실제 값과 함께: 못 넘은 줄마다 한 문장
+function failNotes(card, missMax) {
+  return GATES.flatMap(([g, , say]) => card.rows.filter(r => r[4] === g && rowPass(g, r, missMax) === false).map(r => say(r, missMax)));
+}
+// 운영자가 직접 올릴 수 있는 판: 관문을 모두 넘었는데 되돌릴 수 없는 일이 들어 스스로 올라가지 않은 판만.
+// 못 넘은 관문은 운영자도 풀 수 없고, 재지 못한 관문이 있으면 승격 보류(잴 수 있게 되면 재서 정함)
+const canApprove = j => j.state === 'hold' && !j.reasons.includes('unknown');
+// 목록 상태(결정 033): 못 넘은 관문 → 승격 멈춤, 재지 못한 관문 → 승격 보류(되돌릴 수 없는 일이 함께 들어도),
+// 관문을 다 넘고 되돌릴 수 없는 일만 → 운영자 결정 기다림, 나머지 → 올라감
+function listState(j) {
+  if (j.state === 'fail') return 'stop';
+  if (j.reasons.includes('unknown')) return 'held';
+  if (j.state === 'hold') return 'wait';
+  return 'live';
+}
+// 상태마다 글자 모양(class)과 이름
+const LIST_STATE = { stop: ['stop', '승격 멈춤'], held: ['held', '승격 보류'], wait: ['wait', '운영자 결정 기다림'], live: ['live', '올라감'] };
+// 관문 계산 끝
+
+const DATA = JSON.parse(document.getElementById('cards').textContent);
+const CARDS = DATA.cards;
+const unmeasured = j => GATES.filter(([g]) => j.gates[g] === null).map(([, n]) => n).join(', ');
+function renderList() {
+  const list = document.getElementById('list');
+  list.querySelectorAll('tr[data-row]').forEach(r => r.remove());
+  let waiting = 0, held = 0;
+  for (const key of DATA.order) {
+    const c = CARDS[key], j = judge(c, DATA.missMax);
+    const gate = j.state === 'fail' ? '<span class="ck fail">못 넘음</span>'
+      : Object.values(j.gates).includes(null) ? '<span class="ck none">관문 재지 못함</span>' : '<span class="ck pass">넘음</span>';
+    let st;
+    if (c.decision) st = `<span class="stt ${c.decision.stt}">${c.decision.label}</span><br><span class="hint">${c.decision.text}</span>`;
+    else {
+      const ls = listState(j), [cls, label] = LIST_STATE[ls];
+      if (ls === 'held') held++;
+      if (ls === 'wait') waiting++;
+      const hint = ls === 'stop' ? `못 넘은 관문: ${failNotes(c, DATA.missMax).join(', ')}`
+        : ls === 'held' ? '재지 못한 관문이 있음. 잴 수 있게 되면 재서 정함'
+        : ls === 'wait' ? '되돌릴 수 없는 일이 들어 있음. 스스로 올리지 않음' : '운영자가 멈추지 않아 스스로 올라감';
+      st = `<span class="stt ${cls}">${label}</span><br><span class="hint">${hint}</span>`;
+    }
+    list.insertAdjacentHTML('beforeend', `<tr data-row="${key}"><td><b>${c.name}</b></td><td>${c.kind}</td><td>${gate}</td><td>${st}</td><td><div class="acts"><button class="btn small" type="button" data-show="${key}">채점표 보기</button></div></td></tr>`);
+  }
+  document.getElementById('waitTag').textContent = `결정 기다림 ${waiting} · 승격 보류 ${held}`;
+}
+const cmp = document.getElementById('cmp');
+let current = null;
+function show(key) {
+  current = key;
+  const c = CARDS[key], j = judge(c, DATA.missMax);
+  document.getElementById('cmpTitle').textContent = c.title;
+  document.querySelectorAll('#list tr[data-row]').forEach(r => r.classList.toggle('sel', r.dataset.row === key));
+  cmp.innerHTML = '<tr><th>항목</th><th>지금 쓰는 판</th><th>새 판</th></tr>' + c.rows.map(([k, a, b, dir]) => {
+    if (b === null) return `<tr><td>${k}</td><td>${a ?? '자료 없음'}</td><td class="nobase">자료 없음</td></tr>`;
+    const na = parseFloat(String(a).replace('+', '')), nb = parseFloat(String(b).replace('+', ''));
+    let cls = 'same';
+    if (dir === 0) cls = 'nobase';
+    else if (nb !== na) cls = (nb - na) * dir > 0 ? 'up' : 'down';
+    return `<tr><td>${k}</td><td>${a}</td><td class="${cls}">${b}${dir === 0 && DATA.missMax === null ? ' <span class="hint">기준 자료 없음</span>' : ''}</td></tr>`;
+  }).join('');
+  document.getElementById('gates').innerHTML = GATES.map(([g, n]) =>
+    `<li><span>${n}</span>${j.gates[g] === true ? '<span class="ck pass">넘음</span>' : j.gates[g] === false ? '<span class="ck fail">못 넘음</span>' : '<span class="ck none">재지 못함(자료 없음)</span>'}</li>`).join('');
+  const w = document.getElementById('walls');
+  if (c.decision) w.innerHTML = `<p class="hint">이미 결정한 판입니다. ${c.decision.text} 결정 기록에 남았습니다.</p>`;
+  else if (j.state === 'fail') w.innerHTML = `
+    <div class="wall system">
+      <div class="head"><span class="tag">막힘</span>관문을 넘지 못해 이 판은 올릴 수 없습니다</div>
+      <dl><dt>무엇이</dt><dd>${failNotes(c, DATA.missMax).join(', ')}</dd>
+          <dt>누가 풀 수 있나</dt><dd>아무도 직접 풀지 않음. 관문을 넘는 다음 판을 다시 채점</dd>
+          <dt>잠긴 것</dt><dd>올리기</dd></dl>
+      <div class="acts"><button class="btn" type="button" aria-disabled="true">올리기</button></div>
+      <p class="lockwhy">관문을 넘지 못한 판은 운영자도 올릴 수 없습니다.</p>
+    </div>`;
+  else if (j.reasons.includes('unknown')) w.innerHTML = `
+    <div class="hold gate-hold" id="hold">
+      <b>재지 못한 관문이 있어 승격을 보류했습니다</b>
+      <dl><dt>무엇이</dt><dd>재지 못한 관문: ${unmeasured(j)}. 값이나 기준이 없어 넘었는지 못 넘었는지 모릅니다${j.reasons.includes('irreversible') ? '<br>이 판은 지난 조사 기록의 형식도 바꿉니다. 관문을 다 잰 뒤에도 운영자 승인이 있어야 올라갑니다' : ''}</dd>
+          <dt>누가 풀 수 있나</dt><dd>아무도 직접 풀지 않음. 잴 수 있게 되면 재서 관문 표 값으로 정함</dd>
+          <dt>왜 보류하나</dt><dd>재지 못한 관문은 못 넘은 것이 아니라 아직 모르는 것입니다. 모르는 채로 사람이 대신 정하지 않고, 잴 수 있을 때까지 기다립니다</dd>
+          <dt>잠긴 것</dt><dd>올리기</dd></dl>
+      <div class="acts">
+        <button class="btn" type="button" data-do="stop">멈춤</button>
+        <button class="btn" type="button" aria-disabled="true">올리기</button>
+      </div>
+      <p class="hint" style="margin:var(--s-2) 0 0">재지 못한 관문이 있는 판은 운영자도 올릴 수 없습니다. 멈추면 이 판을 버리고 지금 판을 그대로 씁니다.</p>
+    </div>`;
+  else if (j.state === 'hold') w.innerHTML = `
+    <div class="approve" id="hold">
+      <div class="head"><span class="tag">승인 대기</span>되돌릴 수 없는 일이 들어 있어 운영자 승인을 기다립니다</div>
+      <dl><dt>무엇이</dt><dd>이 판은 지난 조사 기록의 형식을 바꿉니다. 올린 뒤에는 옛 판으로 되돌려도 바뀐 기록은 그대로입니다</dd>
+          <dt>누가 정하나</dt><dd>운영자(나). 승인하면 올라가고, 거절하면 이 판을 버리고 지금 판을 그대로 씀</dd>
+          <dt>왜 운영자가 정하나</dt><dd>되돌릴 수 없는 일은 관문을 넘었어도 운영자 승인 없이 하지 않습니다</dd>
+          <dt>무엇을 보고 정하나</dt><dd>관문을 모두 넘었는지(위 채점표), 올린 뒤 되돌릴 수 없는 것이 무엇인지</dd>
+          <dt>기다리는 것</dt><dd>스스로 올라가기. 막힘이 아니라 결정을 기다리는 상태입니다</dd></dl>
+      <div class="acts">
+        ${canApprove(j) ? '<button class="btn primary" type="button" data-do="approve">승인</button>' : ''}
+        <button class="btn" type="button" data-do="reject">거절</button>
+        <button class="btn" type="button" aria-disabled="true">스스로 올라가게 두기</button>
+      </div>
+      <p class="lockwhy">되돌릴 수 없는 일이 든 판은 스스로 올라가지 않습니다.</p>
+    </div>`;
+  else w.innerHTML = '<p class="hint">이 판은 관문을 모두 넘어 운영자가 멈추지 않아 스스로 올라갔습니다. 기다린 시간의 기준은 자료 없음입니다.</p>';
+}
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-show]'); if (s) { show(s.dataset.show); return; }
+  const d = e.target.closest('[data-do]'); if (!d || !current) return;
+  const c = CARDS[current];
+  if (c.decision) return;  // 이미 결정한 판은 다시 결정하지 않음
+  if (d.dataset.do === 'approve' && !canApprove(judge(c, DATA.missMax))) return;  // 못 넘은 관문이 든 판은 올리지 않음
+  const DO = { approve: ['live', '올라감', '운영자가 승인해 올렸습니다.', '승인, 올림'],
+    reject: ['paused', '거절', '운영자가 거절했습니다. 지금 쓰는 판 그대로입니다.', '거절, 지금 판 그대로'],
+    stop: ['paused', '멈춤', '운영자가 멈췄습니다. 지금 쓰는 판 그대로입니다.', '멈춤, 지금 판 그대로'] }[d.dataset.do];
+  c.decision = { stt: DO[0], label: DO[1], text: DO[2] };
+  document.getElementById('log').insertAdjacentHTML('beforeend', `<tr><td>지금</td><td>${c.kind} ${c.name}</td><td>${DO[3]}</td><td>운영자</td></tr>`);
+  renderList();
+  show(current);
+});
+document.getElementById('pauseAll').addEventListener('click', e => {
+  const on = e.currentTarget.textContent === '승격 멈춤';
+  e.currentTarget.textContent = on ? '승격 다시 켜기' : '승격 멈춤';
+  document.getElementById('log').insertAdjacentHTML('beforeend', `<tr><td>지금</td><td>모든 새 판</td><td>${on ? '승격 멈춤' : '승격 다시 켬'}</td><td>운영자</td></tr>`);
+});
+document.getElementById('rollback').addEventListener('click', () => {
+  document.getElementById('log').insertAdjacentHTML('beforeend', '<tr><td>지금</td><td>조사 엔진 일곱째 판</td><td>운영자가 그 앞에 쓰던 다섯째 판으로 직접 되돌림</td><td>운영자</td></tr>');
+});
+renderList();
+show('v9');
+</script>
+</body>
+</html>

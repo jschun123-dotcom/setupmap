@@ -1,0 +1,247 @@
+# __VERSION__ 은 scripts/web_deploy.sh 가 deploy/web/VERSION 으로 채운다. 손으로 apply 하지 않는다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fogmap-web
+  namespace: my-namespace
+  labels:
+    app: fogmap-web
+  annotations:
+    kubernetes.io/change-cause: fogmap-web __VERSION__
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: fogmap-web
+  template:
+    metadata:
+      labels:
+        app: fogmap-web
+    spec:
+      # 토큰은 자동으로 붙이지 않고 아래에서 worker 에만 붙인다(결정 056). my-serviceaccount 는 방의 비밀값도 읽을 수 있다
+      serviceAccountName: my-serviceaccount
+      automountServiceAccountToken: false
+      # 켜 두면 같은 방 Service 이름으로 FOGMAP_..._PORT 같은 환경 변수가 끼어든다
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # 표·뷰·기준 자료 적용. 몇 번 돌려도 같고, 실패하면 새 파드가 뜨지 않아 옛 파드가 계속 받는다
+        - name: db-apply
+          image: my-namespace/fogmap-web:__VERSION__
+          imagePullPolicy: IfNotPresent
+          command: ["python", "db/apply.py", "mariadb"]
+          env:
+            # 비밀값은 사람이 만든 Secret 에서 읽는다. 배포 전에 my-db 의 열쇠 이름이 아래와 같은지 본다
+            - &db-host
+              name: FOGMAP_DB_HOST
+              valueFrom: {secretKeyRef: {name: my-db, key: FOGMAP_DB_HOST}}
+            - &db-port
+              name: FOGMAP_DB_PORT
+              valueFrom: {secretKeyRef: {name: my-db, key: FOGMAP_DB_PORT}}
+            - &db-user
+              name: FOGMAP_DB_USER
+              valueFrom: {secretKeyRef: {name: my-db, key: FOGMAP_DB_USER}}
+            - &db-password
+              name: FOGMAP_DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: my-db, key: FOGMAP_DB_PASSWORD}}
+            - &db-name
+              name: FOGMAP_DB_NAME
+              valueFrom: {secretKeyRef: {name: my-db, key: FOGMAP_DB_NAME}}
+            # 화면마다 보일 시연 자료. 한 번만 들어가고, 로그인 정보는 들어 있지 않다
+            - {name: FOGMAP_SEED_DEMO, value: "1"}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext: &locked
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+      containers:
+        - name: front
+          image: my-namespace/fogmap-web-front:__VERSION__
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+            - containerPort: 9102 # /metrics. 서비스에 묶지 않는다
+          # front 를 거쳐 api 까지 닿아야 준비된 것이다
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8080
+            periodSeconds: 3
+            timeoutSeconds: 3
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 128Mi}
+          securityContext:
+            runAsUser: 101
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: front-tmp
+              mountPath: /tmp
+        - name: api
+          image: my-namespace/fogmap-web:__VERSION__
+          imagePullPolicy: IfNotPresent
+          env:
+            - *db-host
+            - *db-port
+            - *db-user
+            - *db-password
+            - *db-name
+            # 로그인 비밀값이 없으면 뜨지 않는다. 떠도 아무도 로그인할 수 없다.
+            # 언어 모델 열쇠와 판정 토큰은 없어도 뜬다. 값이 필요한 기능이 비었는지 보고 거절한다(settings.py).
+            # 내용을 바꿀 때는 이름 끝 숫자를 올린 새 Secret 을 만든다. 그래야 되돌리기로 함께 돌아온다
+            - &session-secret
+              name: FOGMAP_SESSION_SECRET
+              valueFrom: {secretKeyRef: {name: fogmap-web-1, key: FOGMAP_SESSION_SECRET}}
+            - &llm-key
+              name: FOGMAP_LLM_API_KEY
+              valueFrom: {secretKeyRef: {name: fogmap-web-1, key: FOGMAP_LLM_API_KEY, optional: true}}
+            # 수업 Ollama 의 접속 키. Claude 키와 다른 열쇠다. 없으면 Ollama 만 거절한다
+            - &ollama-key
+              name: FOGMAP_OLLAMA_KEY
+              valueFrom: {secretKeyRef: {name: fogmap-web-1, key: FOGMAP_OLLAMA_KEY, optional: true}}
+            # 찾는 곳의 열쇠(결정 077). scripts/put-source-keys.sh 로 넣는다. 없어도 뜨고, 열쇠 없이 되는 만큼만 본다.
+            # GitHub 은 한 시간 60번에서 5,000번으로(공개 저장소 읽기만), 유럽 특허청은 둘 다 있을 때만 찾는다
+            - &github-token
+              name: FOGMAP_GITHUB_TOKEN
+              valueFrom: {secretKeyRef: {name: fogmap-source-keys, key: FOGMAP_GITHUB_TOKEN, optional: true}}
+            - &openalex-key
+              name: FOGMAP_OPENALEX_KEY
+              valueFrom: {secretKeyRef: {name: fogmap-source-keys, key: FOGMAP_OPENALEX_KEY, optional: true}}
+            - &epo-key
+              name: FOGMAP_EPO_KEY
+              valueFrom: {secretKeyRef: {name: fogmap-source-keys, key: FOGMAP_EPO_KEY, optional: true}}
+            - &epo-secret
+              name: FOGMAP_EPO_SECRET
+              valueFrom: {secretKeyRef: {name: fogmap-source-keys, key: FOGMAP_EPO_SECRET, optional: true}}
+            - &judge-token
+              name: FOGMAP_JUDGE_TOKEN
+              valueFrom: {secretKeyRef: {name: fogmap-judge-1, key: FOGMAP_JUDGE_TOKEN, optional: true}}
+            - &judge-url {name: FOGMAP_JUDGE_URL, value: "http://fogmap-judge"}
+            - &mlflow-uri {name: FOGMAP_MLFLOW_URI, value: "http://host.docker.internal:5000"}
+            - &namespace {name: FOGMAP_K8S_NAMESPACE, value: my-namespace}
+            # 웹의 조사는 수업 서버의 공개 모델(결정 069). 여럿이 쓰는 서버라 작은 모델만 쓴다(사람 12-22). 10GB 넘는 모델은
+            # 여기 적어도 부르지 않는다(integrations/llm/ollama.py). Claude 로 바꾸려면 claude 와 모델 이름
+            - &llm-provider {name: FOGMAP_LLM_PROVIDER, value: ollama}
+            - &llm-model {name: FOGMAP_LLM_MODEL, value: "exaone3.5:7.8b"}
+            - &llm-base-url {name: FOGMAP_LLM_BASE_URL, value: "https://ollama.example.com"}
+            # 단계마다 다른 모델을 쓸 때만 적는다. 비우면 위의 하나(적는 법은 deploy/README.md)
+            - &llm-tasks {name: FOGMAP_LLM_TASKS, value: ""}
+            # 나눠 묻기. 비우면 제공자의 처음 값(ollama 는 나눠, claude 는 한 번에)
+            - &llm-split {name: FOGMAP_LLM_SPLIT, value: ""}
+            # 체험이 만든 화면을 우리 웹을 거쳐 여는 길. 방에서 확인한 뒤에만 "on" (deploy/README.md 의 체험 화면 열기)
+            - &trial-view {name: FOGMAP_TRIAL_VIEW, value: ""}
+            - &worker-beat {name: FOGMAP_WORKER_BEAT_PATH, value: /beat/worker}
+          # front 보다 늦게 끝낸다. 먼저 닫히면 front 가 받아 둔 요청이 502 가 된다
+          # front 는 5초 기다린 뒤 8초까지 답하며 비운다(nginx.conf 의 keepalive_min_timeout)
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "14"]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext: *locked
+          volumeMounts:
+            - name: api-tmp
+              mountPath: /tmp
+            - name: beat
+              mountPath: /beat
+              readOnly: true
+        # 조사·만료·체험·판정 감시. 종료 신호를 받으면 새 일을 잡지 않고 50초 안에 마친다
+        - name: worker
+          image: my-namespace/fogmap-web:__VERSION__
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "fogmap_web.worker"]
+          env:
+            - *db-host
+            - *db-port
+            - *db-user
+            - *db-password
+            - *db-name
+            - *llm-key
+            - *ollama-key
+            - *github-token
+            - *openalex-key
+            - *epo-key
+            - *epo-secret
+            - *judge-token
+            - *judge-url
+            - *mlflow-uri
+            - *namespace
+            - *llm-provider
+            - *llm-model
+            - *llm-base-url
+            - *llm-tasks
+            - *llm-split
+            - *worker-beat
+            - *trial-view
+            # 운영자의 [다시 학습]과 [배포]를 GitLab 에 전하는 열쇠(결정 151). scripts/put-retrain-key.sh 로 넣는다. worker 에만 준다.
+            # 없어도 뜨고, 화면이 '열쇠가 등록되지 않음'을 알린다
+            - {name: FOGMAP_GITLAB_URL, value: "https://gitlab.example.com"}
+            - {name: FOGMAP_GITLAB_PROJECT, value: "1"} # 프로젝트 화면에 보이는 번호라 비밀값이 아님. Secret 에 같은 이름이 남아 있어도 읽지 않음(#620)
+            - name: FOGMAP_GITLAB_TRIGGER_TOKEN
+              valueFrom: {secretKeyRef: {name: fogmap-retrain-key, key: FOGMAP_GITLAB_TRIGGER_TOKEN, optional: true}}
+            # 작업자가 사용자와 같은 길로 30초마다 불러 가용률을 재는 주소(이슈 #662). 비우면 재지 않는다
+            - {name: FOGMAP_PUBLIC_URL, value: "https://setupmap.example.com"}
+            # 언어 모델이 쓴 예제 코드를 체험 파드에서 돌릴지. 체험 파드의 네트워크가 막힌 것을 확인한 뒤에만 "on"
+            - {name: FOGMAP_TRIAL_EXAMPLE, value: "on"}
+            # 비교 목록을 더 물어볼 다른 모델. "제공자:모델" 을 쉼표로. 비우면 조사를 한 AI 에게만
+            - {name: FOGMAP_LLM_COMPARE, value: ""}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+          securityContext: *locked
+          volumeMounts:
+            - name: worker-tmp
+              mountPath: /tmp
+            - name: beat
+              mountPath: /beat
+            - name: worker-token
+              mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+              readOnly: true
+      volumes:
+        - name: front-tmp
+          emptyDir: {}
+        - name: api-tmp
+          emptyDir: {}
+        - name: worker-tmp
+          emptyDir: {}
+        # worker 가 살아 있음을 적는 파일. api 는 읽기만 한다
+        - name: beat
+          emptyDir: {}
+        - name: worker-token
+          projected:
+            sources:
+              - serviceAccountToken:
+                  path: token
+                  expirationSeconds: 3600
+              - configMap:
+                  name: kube-root-ca.crt
+                  items:
+                    - key: ca.crt
+                      path: ca.crt
+              - downwardAPI:
+                  items:
+                    - path: namespace
+                      fieldRef:
+                        fieldPath: metadata.namespace

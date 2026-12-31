@@ -1,0 +1,12 @@
+# 방 안 주소만(http://fogmap-judge). 바깥 통로에 잇는 라벨을 달지 않는다.
+apiVersion: v1
+kind: Service
+metadata:
+  name: fogmap-judge
+  namespace: my-namespace
+spec:
+  type: ClusterIP
+  selector: {app: fogmap-judge}
+  ports:
+    - port: 80
+      targetPort: 8000

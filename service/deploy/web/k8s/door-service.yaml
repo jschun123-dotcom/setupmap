@@ -1,0 +1,15 @@
+# 통로 38080 는 tunnel: "on" 이 붙은 Service 로 이어진다. 이 방에서는 문에만 붙인다(결정 054, 083)
+apiVersion: v1
+kind: Service
+metadata:
+  name: fogmap-door
+  namespace: my-namespace
+  labels:
+    app: fogmap-door
+    tunnel: "on"
+spec:
+  selector:
+    app: fogmap-door
+  ports:
+    - port: 80
+      targetPort: 8080

@@ -1,0 +1,24 @@
+{
+  "slots": {"1": "데이터"},
+  "candidates": [
+    {"candidate_id": 1, "slot_id": 1, "first_scope_id": 1, "cand_name": "p", "origin": "search", "generality": "general", "item_key": "p", "created_at": "2026-12-01T01:00:00"},
+    {"candidate_id": 2, "slot_id": 1, "first_scope_id": 1, "cand_name": "q", "origin": "search", "generality": "general", "item_key": "q", "created_at": "2026-12-01T01:00:00"}
+  ],
+  "events": [
+    {"event_id": 1, "scope_id": 1, "candidate_id": 1, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 2, "scope_id": 1, "candidate_id": 2, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 3, "scope_id": 1, "candidate_id": 1, "event_kind": "open", "occurred_at": "2026-12-01T02:00:00", "reason": null}
+  ],
+  "other_tool_results": [
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "x"}
+  ],
+  "bundles": [
+    {
+      "version_no": 1,
+      "scope_id": 1,
+      "included_slots": [1],
+      "created_at": "2026-12-01T12:00:00",
+      "scope_items": []
+    }
+  ]
+}

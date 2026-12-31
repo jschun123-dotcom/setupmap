@@ -1,0 +1,136 @@
+{
+ "judge": "codex",
+ "company": "openai",
+ "verdicts": [
+  {
+   "id": "g1",
+   "related": true,
+   "cells": {
+    "does": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "terms": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "alive": {
+     "v": "A>B",
+     "why": "지어낸 예시 이유"
+    },
+    "fits": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "tested": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    }
+   }
+  },
+  {
+   "id": "g2",
+   "related": true,
+   "cells": {
+    "does": {
+     "v": "A>B",
+     "why": "지어낸 예시 이유"
+    },
+    "terms": {
+     "v": "A<B",
+     "why": "지어낸 예시 이유"
+    },
+    "alive": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "fits": {
+     "v": "A>B",
+     "why": "지어낸 예시 이유"
+    },
+    "tested": {
+     "v": "-",
+     "why": "지어낸 예시 이유"
+    }
+   }
+  },
+  {
+   "id": "g3",
+   "related": true,
+   "cells": {
+    "does": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "terms": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "alive": {
+     "v": "A>B",
+     "why": "지어낸 예시 이유"
+    },
+    "fits": {
+     "v": "A<B",
+     "why": "지어낸 예시 이유"
+    },
+    "tested": {
+     "v": "-",
+     "why": "지어낸 예시 이유"
+    }
+   }
+  },
+  {
+   "id": "g4",
+   "related": true,
+   "cells": {
+    "does": {
+     "v": "A<B",
+     "why": "지어낸 예시 이유"
+    },
+    "terms": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "alive": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "fits": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "tested": {
+     "v": "-",
+     "why": "지어낸 예시 이유"
+    }
+   }
+  },
+  {
+   "id": "g5",
+   "related": true,
+   "cells": {
+    "does": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "terms": {
+     "v": "A>B",
+     "why": "지어낸 예시 이유"
+    },
+    "alive": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "fits": {
+     "v": "A=B",
+     "why": "지어낸 예시 이유"
+    },
+    "tested": {
+     "v": "-",
+     "why": "지어낸 예시 이유"
+    }
+   }
+  }
+ ]
+}

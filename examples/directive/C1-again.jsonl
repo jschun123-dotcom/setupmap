@@ -1,0 +1,35 @@
+{"seq": 1, "run": "example-C1-again", "step": "directive", "result": "add-source", "value": "분류 C", "by": "human:tester", "source": "examples/directive/지시.json", "at": "2026-12-15", "reason": "분류 A·B에 없는 갈래가 있음"}
+{"seq": 2, "run": "example-C1-again", "step": "directive", "result": "add-query", "value": "예시 검색어", "by": "human:tester", "source": "examples/directive/지시.json", "at": "2026-12-15"}
+{"seq": 3, "run": "example-C1-again", "step": "directive", "result": "recheck", "value": "example-C1#2", "by": "human:tester", "source": "examples/directive/지시.json", "at": "2026-12-15", "reason": "버린 이유(글 없음)를 다시 봐 주세요"}
+{"seq": 4, "run": "example-C1-again", "step": "directive", "result": "drop-source", "value": "분류 B", "by": "human:tester", "source": "examples/directive/지시.json", "at": "2026-12-15", "reason": "주제 밖이 많았음"}
+{"seq": 5, "run": "example-C1-again", "step": "scope", "result": "written", "by": "human:tester", "source": "https://example.org/list", "at": "2026-12-15", "plan": {"purpose": "예시 목적(지어낸 기록, 실제 웹 글 없음)", "sources": ["분류 A", "분류 C"], "verify_lists": ["W"], "stop_rule": "새 것이 안 나오면", "unexplored": ["웹툰", "팟캐스트"], "scope_stage": 1, "seed_sources": ["A"], "queries": ["예시 검색어"], "recheck": ["example-C1#2"], "excluded_on_purpose": ["분류 B"]}}
+{"seq": 6, "run": "example-C1-again", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 1, "name": "a", "from": ["A"]}
+{"seq": 7, "run": "example-C1-again", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 2, "name": "b", "from": ["A"]}
+{"seq": 8, "run": "example-C1-again", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "name": "c", "from": ["B"]}
+{"seq": 9, "run": "example-C1-again", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 4, "name": "d", "from": ["B"]}
+{"seq": 10, "run": "example-C1-again", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 1, "stage": 1}
+{"seq": 11, "run": "example-C1-again", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 2, "stage": 1}
+{"seq": 12, "run": "example-C1-again", "step": "filter", "result": "drop", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "stage": 1, "reason": "주제 밖"}
+{"seq": 13, "run": "example-C1-again", "step": "filter", "result": "drop", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 4, "stage": 1, "reason": "주제 밖"}
+{"seq": 14, "run": "example-C1-again", "step": "sample", "result": "right-drop", "by": "human:tester", "source": "https://example.org/list", "at": "2026-12-15", "item": 4}
+{"seq": 15, "run": "example-C1-again", "step": "crosscheck", "result": "missing", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "list": "W", "entry": "e", "entry_id": "W1", "subsets": ["영상"]}
+{"seq": 16, "run": "example-C1-again", "step": "crosscheck", "result": "found", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "list": "W", "entry": "a", "entry_id": "W2", "item": 1, "subsets": ["영상"]}
+{"seq": 17, "run": "example-C1-again", "step": "crosscheck", "result": "missing", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "list": "W", "entry": "x", "entry_id": "W3", "subsets": ["책"]}
+{"seq": 18, "run": "example-C1-again", "step": "rescue", "result": "rescued", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "reason": "W와 대조해 잘못 버린 것"}
+{"seq": 19, "run": "example-C1-again", "step": "rescue", "result": "rescued", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 5, "name": "e", "list": "W", "entry_id": "W1", "reason": "W에만 있음"}
+{"seq": 20, "run": "example-C1-again", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 1, "stage": 2}
+{"seq": 21, "run": "example-C1-again", "step": "filter", "result": "drop", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 2, "stage": 2, "reason": "글 없음"}
+{"seq": 22, "run": "example-C1-again", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "stage": 2}
+{"seq": 23, "run": "example-C1-again", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 5, "stage": 2}
+{"seq": 24, "run": "example-C1-again", "step": "assign", "result": "assigned", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 1, "worker": "r1"}
+{"seq": 25, "run": "example-C1-again", "step": "assign", "result": "assigned", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "worker": "r1"}
+{"seq": 26, "run": "example-C1-again", "step": "assign", "result": "assigned", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "item": 5, "worker": "r1"}
+{"seq": 27, "run": "example-C1-again", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 1}
+{"seq": 28, "run": "example-C1-again", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 3}
+{"seq": 29, "run": "example-C1-again", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 5}
+{"seq": 30, "run": "example-C1-again", "step": "judge", "result": "A", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 1, "useful": true}
+{"seq": 31, "run": "example-C1-again", "step": "judge", "result": "0", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 3, "useful": false}
+{"seq": 32, "run": "example-C1-again", "step": "judge", "result": "0", "by": "ai:model-x(1)", "source": "https://example.org/list", "at": "2026-12-15", "item": 5, "useful": false}
+{"seq": 33, "run": "example-C1-again", "step": "judge", "result": "B", "by": "human:tester", "source": "https://example.org/list", "at": "2026-12-15", "item": 5, "useful": true}
+{"seq": 34, "run": "example-C1-again", "step": "human", "result": "also-this", "by": "human:tester", "source": "https://example.org/list", "at": "2026-12-15", "quote": "이것도 있잖아"}
+{"seq": 35, "run": "example-C1-again", "step": "stop", "result": "stopped", "by": "rule:test", "source": "https://example.org/list", "at": "2026-12-15", "reason": "새 것이 안 나옴"}

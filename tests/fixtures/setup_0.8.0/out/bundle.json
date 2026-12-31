@@ -1,0 +1,42 @@
+{
+ "format": 6,
+ "bundle": "r 셋업",
+ "version": 1,
+ "project": "r",
+ "run": "r",
+ "record_file": "record.jsonl",
+ "no_example": "시험이라 예제 없음",
+ "resolved": "꾸러미 판들이 함께 풀리는 것을 확인함(이 PC 의 파이썬 3.12, 윈도 기준, 딸려 오는 것까지 1개). 깔아 보지는 않음",
+ "status": "draft",
+ "status_note": "뜨는지 검사(G8)를 하지 않아 draft",
+ "created_at": "2026-12-28T09:00:00+00:00",
+ "proof": "proof.json",
+ "guide": "GUIDE.md",
+ "components": [
+  {
+   "component_no": 1,
+   "name": "a",
+   "kind": "tool",
+   "pick": {
+    "seq": 19,
+    "item": 1
+   },
+   "source": {
+    "url": "https://r.example.org/a",
+    "grade": "unverified"
+   },
+   "use": "재료로 요리를 찾음",
+   "form": "library",
+   "package": {
+    "registry": "pypi",
+    "name": "recipe-tool",
+    "version": "1.2.0",
+    "origin": {
+     "url": "https://pypi.org/pypi/recipe-tool/1.2.0/json",
+     "seen": "2026-12-28"
+    }
+   }
+  }
+ ],
+ "warnings": []
+}

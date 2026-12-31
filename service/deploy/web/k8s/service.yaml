@@ -1,0 +1,14 @@
+# 방 안에서만 닿는다. 밖에서는 통로 → 문(door.yaml) → 여기. 지우고 다시 만들면 주소가 바뀌어 문도 다시 띄워야 한다
+apiVersion: v1
+kind: Service
+metadata:
+  name: fogmap-web
+  namespace: my-namespace
+  labels:
+    app: fogmap-web
+spec:
+  selector:
+    app: fogmap-web
+  ports:
+    - port: 80
+      targetPort: 8080

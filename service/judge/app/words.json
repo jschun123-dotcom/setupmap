@@ -1,0 +1,136 @@
+{
+ "task": {
+  "나누기": [
+   "분류|종류를|종류로|종류별|나누고|나누어|가려내|구별|가려 보|가리고|알아맞|알아맞|판단|진단|맞는지",
+   "classif|recognition|identif|categor|damage assessment|interpretation|logistic regression|\\bsvm\\b|random forest|diagnos|grading|re-?identification|tagging|sentiment|verification|\\bner\\b|attribute|convnext|inception|bilstm|electra"
+  ],
+  "찾기": [
+   "찾아내|찾고|찾아|골라내|찾으|알아채|발견|골라|짚어|알아보",
+   "detect|retriev|search|locali[sz]|recogni[sz]|anomal|outlier|tracking|counting|matching|yolo|r-?cnn|retinanet|\\bssd\\b|\\bdetr\\b|lesion|region proposal|\\bfcos\\b|centernet|line detection|linking|re-?rank|grounding|screening"
+  ],
+  "표시": [
+   "모양대로|표시하고|표시를|칠하|테두리|경계|윤곽|지도로 그|오려|자리를",
+   "segment|mask|footprint|delineat|u-?net|land cover|crop type mapping|deeplab|segnet|pspnet|\\bsam\\b|superpixel|parsing|delineation|\\bcrf\\b"
+  ],
+  "예측": [
+   "예측|추정|알아내고|재고|어림|예상|짐작|미리 알|계산하|맞히|재서|구하고|알아내|앞으로|다음에|나이를|위험을",
+   "predict|forecast|regress|estimat|inference|posterior|bayesian|inversion|emulat|fitting|mcmc|monte carlo|gaussian process|normalizing flow|uncertainty|kalman|quantile|xgboost|odometry|depth|\\bpose\\b|prognos|survival|trajector|mortality|response prediction|tracing|epidemiolog|causal|counterfactual|docking|folding|alphafold|\\bpca\\b"
+  ],
+  "만들기": [
+   "만들어 내|그려 내|만들고|그려 주|만들어 보|만들어서|흉내|지어|새로운 .{0,8}만들|설계",
+   "generat|synthes|diffusion|gan\\b|adversarial|rendering|simulat|augmentation|translation|\\bnerf\\b|neural rendering|dataset generation|\\bmodel ?ling\\b|autoencoder|\\bdesign\\b|discovery|generative|seq2seq|\\bgpt|style transfer|text to speech|speech synthesis|patchgan|progan|pix2pix|wavenet|inflection"
+  ],
+  "되살리기": [
+   "되살|지우|잡음|채우|또렷|메우|바로잡|떼어 내|걷어|깨끗|고쳐|틀린 .{0,6}고치|빠르게 찍|적게 찍",
+   "denois|super-resolution|reconstruct|inpaint|deconvol|imputation|restor|removal|deblur|imaging|compress(ed|ive) sensing|calibrat|interpolat|cloud removal|enhancement|registration|aliasing|missing values|fusion|error correction|post-editing|motion compensation|artifact|integration"
+  ],
+  "묶기": [
+   "비슷한 것끼리|묶고|묶어|간추|정리하고|묶는|압축|줄여|가까운|닮은|대표",
+   "cluster|dimension|embedding|representation|unsupervised|compress|feature (selection|extraction)|self-supervised|contrastive|autoencoder|manifold|topological|disentangle|knowledge distillation|pruning|quantization|embedding|similarity|alignment|sentencepiece|roberta|xlm|m?bert\\b|variable selection|disentangl"
+  ],
+  "보기": [
+   "화면|눈으로|눌러|웹|보여 주|살펴|그림으로",
+   "visuali|plot|dashboard|interactive|chart|browser|widget|\\bui\\b|figure|corner|jupyter|notebook|image captioning"
+  ],
+  "정하기": [
+   "정하고|정해|계획|조종|움직이게|차례로|순서|나눠 맡|길을|몰|피하|운전|행동|전략",
+   "reinforcement|scheduling|planning|control|navigation|q-learning|\\bdqn\\b|\\bddpg\\b|autonomous|collision avoidance|optimi[sz]ation|autonomous|self-?driving|imitation|decision making|experience replay|dueling|\\bppo\\b|n-step|racing"
+  ],
+  "글 바꾸기": [
+   "번역|옮기|옮겨|요약|줄여 주|쉽게 풀|쉬운 말",
+   "\\bnmt\\b|machine translation|summari[sz]|simplification|paraphras|speech-?to-?text|\\bm?bart\\b"
+  ],
+  "답하기": [
+   "대답|답을|답하|물으면|물음|질문|이해",
+   "question answering|\\bqa\\b|triviaqa|reading comprehension|\\bmrc\\b|multiple-?choice|language understanding|reasoning|chatbot|response generation|\\brag\\b|fact checking|instruction|in-context|hallucination|inference"
+  ]
+ },
+ "data": {
+  "사진": [
+   "사진|영상|그림|카메라|찍은|찍는|화면|위성으로 본|사진|영상|카메라|찍은",
+   "image|vision|visual|video|pixel|photo|object detection|segment|u-?net|yolo|r-?cnn|resnet|convnext|efficientnet|mobilenet|vision transformer|swin|object detection|super-resolution|earth observation|satellite|remote sensing|land cover|cloud (removal|detection)|morpholog|opencv|pillow|scikit-image|imageio|tifffile|\\bnerf\\b|optical flow|building|facies|\\bgan\\b|pedestrian|lane|traffic sign|license plate|crowd|scene|vehicle detection|re-?identification|retinanet|fcos|centernet|\\bsam\\b|slide|x-?ray|\\bmri\\b|\\bct\\b|inception|face|landmark|superpixel|patchgan|region proposal|pillow|graphics"
+  ],
+  "시간 기록": [
+   "밝기 변화|밝기 기록|시간에 따|기록을|신호|파형|주기|흔들림|진동|지진|중력파|탄성파|시간에|흐름|날마다|움직임|맥박|뇌파|심장 소리|교통량|때마다",
+   "time[- ]series|temporal|sequence|signal|waveform|recurrent|light curve|audio|lstm|\\bgru\\b|gravitational wave|seismic|earthquake|obspy|flare|forecast|transient|event detection|segyio|wavelet|trajector|traffic (prediction|data)|motion prediction|\\beeg\\b|electroencephal|\\becg\\b|knowledge tracing|wavenet|causal convolution|activity recognition|future prediction"
+  ],
+  "스펙트럼": [
+   "스펙트럼|색깔별 빛|빛을 잘게|파장|빛의 성분|성분을",
+   "spectr|wavelength|redshift"
+  ],
+  "글": [
+   "글로|글을|언어 모델|대화|낱말|말로|문장|논문|이야기|질문|글|말|문장|낱말|언어|책|기사|대화",
+   "language|text|token|\\bnlp\\b|question|word|\\bbert\\b|\\bgpt|transformers|named entity|part-of-speech|retrieval|\\bnmt\\b|machine translation|summari[sz]|reading comprehension|\\bmrc\\b|grammatical|sentence|semantic (parsing|similarity)|cross-lingual|dependency parsing|entity|relation extraction|coreference|document|sentiment|paraphras|\\b\\w*bert|\\bxlm|\\bgpt|bart\\b|\\brag\\b|seq2seq|sentencepiece|triviaqa|chatbot|fact|negation|clinical knowledge|meaning representation|word|part-?of-?speech|\\bpos\\b|\\bner\\b|instruction|multiple-?choice|\\bqa\\b|response generation"
+  ],
+  "입체": [
+   "입체|자세를|높이|거리를 재|땅 모양|위치와 방향",
+   "\\b3d\\b|pose|depth|point cloud|mesh|stereo|geometry|slam|terrain|elevation|odometry|point set"
+  ],
+  "이어진 자료": [
+   "이어진|관계를|그물|이웃|이어 나르|관계|그물|연결|길 이음",
+   "\\bgraph\\b|network analysis|node|routing|\\bgcn\\b|graph (neural|conv|attention|learning|construction|transformer)|networkx|graphviz|pydot|knowledge graph|geometric"
+  ],
+  "확률": [
+   "가능성|불확실|확률|오차|확신|믿을 수 있는 범위",
+   "bayes|probabil|sampling|mcmc|monte carlo|posterior|uncertainty|density|gaussian process|variational|normalizing flow|emcee|corner|parameter estimation|conformal|prediction interval|stochastic"
+  ],
+  "하늘 자료": [
+   "별|은하|망원경|천체|행성|우주의|태양|달의|초신성|블랙홀|암흑물질",
+   "astro|telescope|galax|cosmolog|stellar|celestial|fits\\b|sky|photometr|redshift|lens|supernova|exoplanet|asteroid|solar|pulsar|spacecraft|cosmic"
+  ],
+  "표": [
+   "표로|목록|여러 값|자료표|설문|기록표|수치",
+   "tabular|pandas|csv|sql|database|xgboost|random forest|feature selection|tabnet|table|numpy|scipy|linear regression|logistic regression|variable selection|survival|missing values|stats"
+  ],
+  "소리": [
+   "소리|목소리|말소리|음악",
+   "speech|audio|speaker|voice|music|sound|torchaudio"
+  ],
+  "분자와 유전자": [
+   "단백질|유전자|세포|분자|약|유전|아미노산|디엔에이",
+   "drug|protein|molecul|gene\\b|genom|\\bdna\\b|\\brna\\b|peptide|splice|sequence alignment|biopython|cell|docking|alphafold|chemi|variant"
+  ],
+  "몸속 사진": [
+   "몸속|뇌|폐|환자|병원|암|종양|엑스레이|의사|진료|병을",
+   "medical|\\bmri\\b|\\bct\\b|x-?ray|lesion|cancer|tumou?r|covid|whole slide|anatom|diagnos|prognos|retinopathy|hippocamp|mitosis|surgical|clinical|patholog|mortality|survival"
+  ],
+  "길과 차": [
+   "자동차|차가|도로|운전|길에|보행자|신호등|교통|버스|택시",
+   "traffic|vehicle|driv(ing|er|able)|pedestrian|lane|carla|license plate|autonomous|parking|road"
+  ]
+ },
+ "result": {
+  "보기": [
+   "화면|그림으로|눈으로|한눈에|보여|살펴|웹|그려 보|들여다",
+   "visuali|plot|figure|dashboard|interactive|render|corner|interpretab|explainab|\\bcam\\b|feature importance"
+  ],
+  "값 예측": [
+   "예측|추정|어림|얼마나|값을|수치|미리|알아내|구하고|재고|앞으로|위험을|나이를|점수로",
+   "regress|predict|forecast|estimat|inference|inversion|fitting|emulat|prognos|survival|trajector|mortality|tracing|docking|folding|causal|counterfactual"
+  ],
+  "나누기": [
+   "분류|종류|가려|구별|나누|찾아내|알아맞|골라내|판단|진단|맞는지",
+   "classif|recogni|detect|identif|segment|anomal|diagnos|grading|re-?identification|tagging|sentiment|verification|\\bner\\b|lesion|lane|sam\\b"
+  ],
+  "목록": [
+   "목록|모아|정리해|간추|찾아 주|검색|짝지|견주|가까운",
+   "catalog|database|retriev|search|cluster|matching|query|similarity|re-?rank|alignment|linking|embedding|screening"
+  ],
+  "지도": [
+   "지도|길을|길 찾",
+   "\\bmap(s|ping)?\\b|cartograph|geospatial|land cover|basemap|navigation|\\broad\\b|drivable"
+  ],
+  "글": [
+   "번역|요약|문장으로|쉬운 말|대답|답을|글을 써|설명을 써",
+   "translation|\\bnmt\\b|summari[sz]|simplification|paraphras|answering|comprehension|\\bmrc\\b|caption|response generation|chatbot|\\bgpt|report generation|error correction|speech-?to-?text"
+  ],
+  "새로 만든 것": [
+   "만들어 내|지어|설계|새 약|그려 내",
+   "generat|design|synthes|\\bgan\\b|diffusion|drug discovery|style transfer|text to speech"
+  ],
+  "움직임": [
+   "몰|피하|움직이게|스스로 가",
+   "autonomous|self-?driving|control|planning|reinforcement|collision|imitation|q-learning|\\bppo\\b|\\bdqn\\b"
+  ]
+ }
+}

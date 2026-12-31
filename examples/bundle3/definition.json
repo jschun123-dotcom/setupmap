@@ -1,0 +1,199 @@
+{
+ "format": 3,
+ "bundle": "위성 원격 측정 이상 탐지 기준선 묶음",
+ "version": 1,
+ "project": "이슈 #206 첫 작업 예제 칸(#202 ESA-ADB 기준선을 형식 3으로)",
+ "run": "e2e-202",
+ "components": [
+  {
+   "name": "ESA-ADB 자료 일부 받기",
+   "kind": "tool",
+   "form": "data_script",
+   "pick": {
+    "seq": 548,
+    "item": 40
+   },
+   "source": {
+    "url": "https://zenodo.org/api/records/12528696",
+    "grade": "official"
+   },
+   "use": "미션 zip(약 4GB)을 통째로 받지 않고 HTTP 범위 요청으로 채널 파일(40~60MB)과 labels.csv·anomaly_types.csv만 꺼냄. 예제 esa_adb_baseline.py의 fetch()가 이 일을 함"
+  },
+  {
+   "name": "파이썬 실행 바탕 이미지",
+   "kind": "tool",
+   "form": "app",
+   "pick": {
+    "seq": 555,
+    "item": 160
+   },
+   "source": {
+    "url": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim",
+    "grade": "official"
+   },
+   "run": {
+    "service": "python-runtime",
+    "image": "python:3.12.16-slim",
+    "command": [
+     "python",
+     "-m",
+     "http.server",
+     "8000"
+    ],
+    "origin": {
+     "url": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim",
+     "seen": "2026-12-21"
+    }
+   },
+   "use": "띄우기 검사용으로 8000번에서 파일 목록을 내줌. 예제는 이 이미지 위에서 아래 세 라이브러리를 깔고 python esa_adb_baseline.py 로 돌림"
+  },
+  {
+   "name": "scikit-learn",
+   "kind": "tool",
+   "form": "library",
+   "pick": {
+    "seq": 552,
+    "item": 157
+   },
+   "source": {
+    "url": "https://pypi.org/pypi/scikit-learn/json",
+    "grade": "official"
+   },
+   "package": {
+    "registry": "pypi",
+    "name": "scikit-learn",
+    "version": "1.10.0",
+    "origin": {
+     "url": "https://pypi.org/pypi/scikit-learn/json",
+     "seen": "2026-12-21"
+    }
+   },
+   "use": "창 단위 IsolationForest(sklearn.ensemble.IsolationForest)"
+  },
+  {
+   "name": "pandas",
+   "kind": "tool",
+   "form": "library",
+   "pick": {
+    "seq": 553,
+    "item": 158
+   },
+   "source": {
+    "url": "https://pypi.org/pypi/pandas/json",
+    "grade": "official"
+   },
+   "package": {
+    "registry": "pypi",
+    "name": "pandas",
+    "version": "3.1.2",
+    "origin": {
+     "url": "https://pypi.org/pypi/pandas/json",
+     "seen": "2026-12-21"
+    }
+   },
+   "use": "채널 파일(pandas 피클) 열기, 30초 간격 다시 뽑기"
+  },
+  {
+   "name": "numpy",
+   "kind": "tool",
+   "form": "library",
+   "pick": {
+    "seq": 554,
+    "item": 159
+   },
+   "source": {
+    "url": "https://pypi.org/pypi/numpy/json",
+    "grade": "official"
+   },
+   "package": {
+    "registry": "pypi",
+    "name": "numpy",
+    "version": "2.5.5",
+    "origin": {
+     "url": "https://pypi.org/pypi/numpy/json",
+     "seen": "2026-12-21"
+    }
+   },
+   "use": "창 만들기, 분위수 임계"
+  },
+  {
+   "name": "조사 스킬",
+   "kind": "general_skill",
+   "repo_path": "skills/fogmap-research",
+   "source": {
+    "grade": "unverified"
+   },
+   "use": "files/skills/fogmap-research 를 에이전트 스킬 위치에 복사해 다음 조사(방법 바꾸기 등)에 씀"
+  }
+ ],
+ "example": {
+  "title": "위성 원격 측정 이상 탐지 기준선 점수 한 번 내기",
+  "dir": "example",
+  "files": [
+   "esa_adb_baseline.py",
+   "requirements.txt",
+   "README.md"
+  ],
+  "service": "python-runtime",
+  "packages": [
+   "scikit-learn",
+   "pandas",
+   "numpy"
+  ],
+  "command": [
+   "python",
+   "esa_adb_baseline.py",
+   "--mission",
+   "2",
+   "--channels",
+   "21",
+   "22",
+   "--out",
+   "./work"
+  ],
+  "data": [
+   {
+    "pick": {
+     "seq": 548,
+     "item": 40
+    },
+    "url": "https://zenodo.org/api/records/12528696/files/ESA-Mission2.zip/content",
+    "max_mb": 100
+   }
+  ],
+  "method": [
+   {
+    "seq": 551,
+    "item": 63
+   }
+  ],
+  "metric": [
+   {
+    "seq": 549,
+    "item": 42
+   },
+   {
+    "seq": 550,
+    "item": 62
+   }
+  ],
+  "expect": [
+   {
+    "key": "windowed_iforest.F0.5_e",
+    "min": 0.09,
+    "max": 0.12
+   },
+   {
+    "key": "all_anomaly_reference.F0.5_e",
+    "min": 0,
+    "max": 0
+   },
+   {
+    "key": "test_events",
+    "min": 314,
+    "max": 314
+   }
+  ],
+  "seconds": 1800
+ }
+}

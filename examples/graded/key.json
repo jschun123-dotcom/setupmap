@@ -1,0 +1,40 @@
+{
+ "note": "지어낸 예시 열쇠. 실제 열쇠는 총괄만 만듦",
+ "tasks": {
+  "가상-갑": {
+   "answer_total": 4,
+   "hit_strict": 1
+  },
+  "가상-을": {
+   "answer_total": 3,
+   "hit_strict": 0
+  }
+ },
+ "pairs": {
+  "g1": {
+   "task": "가상-갑",
+   "item": "i1",
+   "original": "B"
+  },
+  "g2": {
+   "task": "가상-갑",
+   "item": "i2",
+   "original": "A"
+  },
+  "g3": {
+   "task": "가상-갑",
+   "item": "i3",
+   "original": "B"
+  },
+  "g4": {
+   "task": "가상-을",
+   "item": "i1",
+   "original": "B"
+  },
+  "g5": {
+   "task": "가상-을",
+   "item": "i1",
+   "original": "A"
+  }
+ }
+}

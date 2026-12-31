@@ -1,0 +1,74 @@
+/* 드리프트 관제와 운영 메뉴(이슈 #635). 색은 tokens.css 의 이름만 쓴다 */
+.drift h1 { font-size: var(--t-3xl); margin-bottom: 0; }
+.drift h2 { font-size: var(--t-m); color: var(--ink-2); margin: 0 0 var(--s-3); }
+.drift .lead { font-size: var(--t-l); color: var(--ink-2); margin: var(--s-1) 0 var(--s-6); }
+.drift .panel { padding: var(--s-5); }
+main .drift .panel, main .drift .panel + .panel, main .drift .panel + section.panel { margin: 0; }
+.drift-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-4); margin-bottom: var(--s-4); }
+.drift-state .stt { font-size: var(--t-2xl); padding: var(--s-1) var(--s-4); }
+.drift-state .says { font-size: var(--t-l); margin: var(--s-4) 0; }
+.drift-state .psi { margin: 0; }
+.drift-state .psi b { font-size: var(--t-3xl); line-height: 1.2; margin-left: var(--s-2); }
+.drift .hint { margin: 0; }
+.drift-shares td, .drift-shares th { vertical-align: middle; }
+table.drift-shares td { padding: var(--s-3); width: 40%; }
+.drift-shares tbody th { white-space: nowrap; }
+.drift-bar { display: grid; grid-template-columns: minmax(0, 1fr) 5.5em; gap: var(--s-2); align-items: center; }
+.drift-bar i { display: block; height: 14px; border-radius: 0 var(--r-panel) var(--r-panel) 0; }
+.drift-bar.train i { background: var(--edge); }
+.drift-bar.recent i { background: var(--pine); }
+.drift-days { position: relative; height: 200px; margin: var(--s-5) 0 24px; border-bottom: 1px solid var(--edge); }
+.drift-days ol { list-style: none; margin: 0; padding: 0 4.5em 0 0; height: 100%; display: flex; }
+.drift-days li { flex: 1; position: relative; display: flex; justify-content: center; }
+.drift-days .plot { display: flex; align-items: flex-end; height: 100%; width: 24px; }
+.drift-days .plot i { position: relative; display: block; width: 100%; background: var(--pine); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+.drift-days .plot b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; white-space: nowrap; font-size: var(--t-s); background: var(--paper); padding: 0 3px; }
+.drift-days .date { position: absolute; top: 100%; font-size: var(--t-xs); color: var(--haze); white-space: nowrap; }
+.drift-days .line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--edge); }
+.drift-days .line span { position: absolute; right: 0; bottom: 2px; font-size: var(--t-xs); color: var(--haze); }
+.drift-signals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-4) 0 var(--s-5); }
+.drift-signals .big { font-size: var(--t-2xl); font-weight: 700; margin: 0; }
+main .drift > .panel, main .drift > .panel + section.panel { margin: 0 0 var(--s-4); }
+.drift .watch { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.drift .watch li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1) var(--s-3); align-items: center; padding: var(--s-3); border: 1px solid var(--mist); border-radius: var(--r-panel); }
+.drift .watch li.on { border-color: currentColor; }
+.drift .watch .big, .drift .watch .hint { grid-column: 1 / -1; }
+.drift .watch .big { font-size: var(--t-xl); font-weight: 700; }
+.drift .practice .acts { margin: 0 0 var(--s-2); }
+.drift .practice { padding-block: var(--s-4); }
+.drift .wall { margin-bottom: var(--s-4); }
+.drift .tag { margin-left: var(--s-2); font-weight: 400; font-size: var(--t-xs); color: var(--ink-2); border: 1px solid var(--mist); padding: 0 var(--s-1); }
+.curve { margin: 0; }
+.curve .plot { position: relative; height: 200px; margin: var(--s-3) 0 28px 40px; border-bottom: 1px solid var(--edge); touch-action: pan-y; }
+.curve svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.curve path { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.curve path.train { stroke: var(--edge); stroke-dasharray: 5 4; }
+.curve path.recent { stroke: var(--pine); }
+.curve path.under { fill: var(--pine); opacity: .1; }
+.curve .plot span { position: absolute; pointer-events: none; }
+.curve .plot i { position: absolute; font-style: normal; font-size: var(--t-s); color: var(--ink-2); white-space: nowrap; }
+.curve .grid { left: 0; right: 0; border-top: 1px solid var(--mist); }
+.curve .grid i { right: 100%; margin-right: var(--s-2); transform: translateY(-50%); }
+.curve .side { top: 0; bottom: 0; }
+.curve .side + .side { border-left: 1px dashed var(--mist); }
+.curve .side i { top: 100%; left: 50%; transform: translateX(-50%); margin-top: var(--s-1); }
+.curve .cross { top: 0; bottom: 0; border-left: 1px solid var(--edge); }
+.curve .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--paper); transform: translate(-50%, 50%); }
+.curve .dot.train { background: var(--edge); }
+.curve .dot.recent { background: var(--pine); }
+.curve figcaption { min-height: 1.6em; margin-top: var(--s-2); }
+.curve .keys { list-style: none; display: flex; gap: var(--s-4); margin: 0 0 var(--s-2); padding: 0; font-size: var(--t-s); color: var(--ink-2); }
+.curve .keys li::before { content: ''; display: inline-block; width: 22px; margin-right: var(--s-2); vertical-align: middle; border-top: 2px solid var(--pine); }
+.curve .keys li.train::before { border-top: 2px dashed var(--edge); }
+.drift details { margin-top: var(--s-6); color: var(--ink-2); font-size: var(--t-s); }
+.drift summary { cursor: pointer; }
+@media (max-width: 760px) {
+  .drift-grid, .drift-signals, .drift .watch { grid-template-columns: minmax(0, 1fr); }
+  .drift h1 { font-size: var(--t-2xl); }
+  .drift-bar { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+/* 운영 메뉴: 다섯 화면은 고리의 차례로, 나머지는 줄 끝에 */
+.loop b { font-weight: 700; margin-right: var(--s-1); }
+.subnav .rest { margin-left: auto; display: flex; flex-wrap: wrap; }
+.viewtabs .rest a { font-size: var(--t-s); padding-left: var(--s-2); padding-right: var(--s-2); }

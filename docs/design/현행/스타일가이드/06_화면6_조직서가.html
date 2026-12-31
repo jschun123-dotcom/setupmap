@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조직 서가 · 안개지도</title>
+<style>
+/* 안개지도 스타일 가이드 공통 스타일
+   바깥 인터넷 없이 열리도록 글꼴은 시스템 글꼴만 쓴다. */
+
+:root {
+  /* 색: 이름은 화면에서 맡는 일 */
+  --fog: #edf0f2;        /* 바탕. 안개 낀 하늘처럼 차가운 회색 */
+  --paper: #ffffff;      /* 판 */
+  --ink: #18212b;        /* 진한 글 */
+  --ink-2: #3c4651;      /* 보조 글 */
+  --haze: #6b7682;       /* 연한 글. 흰 판 위 대비 4.8:1 */
+  --mist: #c9d0d6;       /* 연한 테두리·띠 */
+  --mist-2: #dde2e6;     /* 더 연한 면 */
+  --pine: #0e5a4a;       /* 고른 것, 확인됨 */
+  --pine-2: #e3efeb;     /* 고른 것의 옅은 면 */
+  --indigo: #34449c;     /* 추론 */
+  --rust: #a2441c;       /* 미확인, 막힘 */
+  --rust-2: #f6e7df;
+  --violet: #66399b;     /* 모델 기억 */
+  --amber: #7d5300;      /* 갱신 제안 */
+  --amber-2: #fbf0d3;
+  --slate: #56616c;      /* 잠김 */
+  --slate-2: #e4e8ec;
+  --focus: #1f6feb;
+
+  /* 글자 크기: 15 기준, 1.2배 안팎 */
+  --t-xs: 12px;
+  --t-s: 13px;
+  --t-m: 15px;
+  --t-l: 18px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+  --t-3xl: 36px;
+
+  /* 간격: 4의 배수 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* 모서리: 위계마다 다름. 판 6, 칩 3, 버튼 4, 배지 2 */
+  --r-panel: 6px; --r-btn: 4px; --r-chip: 3px; --r-badge: 2px;
+
+  --font: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fog); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-m); line-height: 1.6;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: var(--pine); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 머리 띠 ---------- */
+.top {
+  background: var(--ink); color: #fff; display: flex; align-items: center;
+  gap: var(--s-5); padding: 0 var(--s-5); min-height: 52px; flex-wrap: wrap;
+}
+.top .brand { font-weight: 700; font-size: var(--t-l); letter-spacing: -0.01em; color: #fff; text-decoration: none; }
+.top .brand small { font-weight: 400; color: #a9b4bf; font-size: var(--t-s); margin-left: var(--s-2); }
+.top nav { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.top nav a { color: #c8d1d9; text-decoration: none; font-size: var(--t-s); padding: 14px 0; border-bottom: 2px solid transparent; }
+.top nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-8); }
+@media (max-width: 640px) { .wrap { padding: var(--s-4) var(--s-3) var(--s-7); } h1 { font-size: var(--t-xl); } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: start; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+h1 { font-size: var(--t-2xl); line-height: 1.3; margin: 0 0 var(--s-2); letter-spacing: -0.02em; }
+h2 { font-size: var(--t-xl); line-height: 1.35; margin: var(--s-7) 0 var(--s-2); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-l); line-height: 1.4; margin: var(--s-5) 0 var(--s-2); }
+p { margin: 0 0 var(--s-3); max-width: 72ch; }
+.lead { color: var(--ink-2); font-size: var(--t-l); max-width: 64ch; }
+.hint { color: var(--haze); font-size: var(--t-s); }
+.ask { color: var(--ink-2); font-size: var(--t-m); margin-bottom: var(--s-1); }
+
+.panel { background: var(--paper); border-radius: var(--r-panel); padding: var(--s-5); border: 1px solid var(--mist-2); }
+.rule { border: 0; border-top: 2px solid var(--ink); margin: var(--s-5) 0 var(--s-4); }
+
+/* ---------- 진행 레일 ---------- */
+.rail { display: flex; gap: 2px; margin: 0 0 var(--s-5); padding: 0; list-style: none; flex-wrap: wrap; }
+.rail li { flex: 1 1 120px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); background: var(--mist-2); color: var(--haze); position: relative; }
+.rail li b { display: block; font-size: var(--t-xs); font-weight: 400; }
+.rail li.done { background: var(--pine-2); color: var(--pine); }
+.rail li.now { background: var(--ink); color: #fff; font-weight: 700; }
+.rail li.now b { color: #c8d1d9; }
+.rail li.blocked { background: var(--rust-2); color: var(--rust); box-shadow: inset 0 -3px 0 var(--rust); }
+.rail li.optional { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--mist); }
+.rail li a { color: inherit; text-decoration: none; }
+
+/* ---------- 판 표시 ---------- */
+.ver { display: inline-flex; gap: var(--s-2); align-items: center; font-size: var(--t-s); color: var(--ink-2); flex-wrap: wrap; }
+.ver .chip { border: 1px solid var(--mist); background: var(--paper); border-radius: var(--r-chip); padding: 1px 8px; }
+.ver .chip.strong { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.ver .chip.update { border-color: var(--amber); background: var(--amber-2); color: var(--amber); }
+
+/* ---------- 근거 배지 넷: 색만이 아니라 테두리 꼴로도 구분 ---------- */
+.b {
+  display: inline-flex; align-items: center; gap: 3px; font-size: var(--t-xs); line-height: 1;
+  padding: 3px 6px 3px 5px; border-radius: var(--r-badge); white-space: nowrap; font-weight: 700;
+  vertical-align: 2px; cursor: default; border: 1.5px solid currentColor; background: var(--paper);
+}
+button.b { cursor: pointer; font-family: inherit; }
+.b::before { content: ""; width: 7px; height: 7px; display: inline-block; }
+.b-ok { color: #fff; background: var(--pine); border-color: var(--pine); }
+.b-ok::before { background: #fff; border-radius: 50%; }
+.b-inf { color: var(--indigo); border-style: dashed; }
+.b-inf::before { border: 1.5px solid var(--indigo); border-radius: 50%; width: 5px; height: 5px; }
+.b-unv { color: var(--rust); background: repeating-linear-gradient(-45deg, var(--paper) 0 3px, var(--rust-2) 3px 6px); }
+.b-unv::before { content: "?"; width: auto; height: auto; font-size: 10px; }
+.b-mem { color: var(--violet); border-style: dotted; border-width: 2px; }
+.b-mem::before { content: "◇"; width: auto; height: auto; font-size: 9px; }
+
+/* ---------- 진하게·연하게 ---------- */
+.is-chosen { color: var(--ink); }
+.is-faded { color: var(--haze); }
+
+/* ---------- 후보 카드 ---------- */
+.cand { border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); position: relative; }
+.cand .name { font-weight: 700; font-size: var(--t-m); line-height: 1.4; display: block; }
+.cand .desc { font-size: var(--t-s); margin: 2px 0 var(--s-2); }
+.cand .why { font-size: var(--t-s); }
+.cand .why b { font-weight: 700; margin-right: 4px; }
+.cand .meta { display: flex; gap: var(--s-1); flex-wrap: wrap; margin-top: var(--s-2); align-items: center; }
+.cand.chosen { background: var(--pine); color: #fff; }
+.cand.chosen .desc, .cand.chosen .why { color: #d5e7e1; }
+.cand.chosen .b-ok { background: #fff; color: var(--pine); border-color: #fff; }
+.cand.chosen .b-ok::before { background: var(--pine); }
+.cand.faded { background: var(--paper); color: var(--haze); border: 1px solid var(--mist); }
+.cand.faded .name { font-weight: 400; color: var(--ink-2); }
+.cand.dropped { background: transparent; color: var(--haze); border: 1px dashed var(--mist); }
+.cand.dropped .name { font-weight: 400; text-decoration: line-through; text-decoration-color: var(--mist); text-decoration-thickness: 2px; }
+.cand.unverified { background: transparent; color: var(--haze); border: 1px dashed var(--rust); }
+.cand.unverified .name { font-weight: 400; }
+.cand .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  font: inherit; font-size: var(--t-s); font-weight: 700; border-radius: var(--r-btn);
+  padding: 7px 14px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; line-height: 1.3;
+}
+.btn:hover { background: var(--mist-2); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2c3744; }
+.btn.go { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.go:hover { background: #0b4a3d; }
+.btn.quiet { border-color: var(--mist); color: var(--ink-2); font-weight: 400; }
+.btn.small { padding: 3px 9px; font-size: var(--t-xs); }
+.cand.chosen .btn.quiet { color: #fff; border-color: #6fa597; background: transparent; }
+.btn[aria-disabled="true"], .btn:disabled {
+  background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); cursor: not-allowed;
+}
+.btn[aria-disabled="true"]::before, .btn:disabled.locked::before { content: "잠김"; font-size: 10px; border: 1px solid var(--slate); border-radius: 2px; padding: 0 3px; font-weight: 400; }
+.lockwhy { font-size: var(--t-s); color: var(--slate); margin-top: var(--s-1); }
+
+/* ---------- 막힘 상자: 닫기 없음, 해제할 때까지 남음 ---------- */
+.wall { border: 2px solid var(--rust); background: var(--rust-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.wall .head { font-weight: 700; color: var(--rust); margin-bottom: var(--s-1); }
+.wall dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.wall dt { color: var(--rust); }
+.wall dd { margin: 0; }
+.wall.row { border-width: 1px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+
+/* ---------- 숫자 셋 ---------- */
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--mist); border-radius: var(--r-panel); overflow: hidden; margin: var(--s-4) 0; }
+.tally > div { background: var(--paper); padding: var(--s-3) var(--s-4); }
+.tally .k { font-size: var(--t-s); color: var(--ink-2); }
+.tally .v { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tally .v small { font-size: var(--t-s); font-weight: 400; color: var(--haze); }
+.tally .x { font-size: var(--t-xs); color: var(--haze); }
+@media (max-width: 640px) { .tally { grid-template-columns: 1fr; } }
+
+/* ---------- 못 본 곳 ---------- */
+.unseen { list-style: none; padding: 0; margin: var(--s-2) 0; }
+.unseen li { padding: var(--s-2) 0 var(--s-2) var(--s-5); border-bottom: 1px solid var(--mist-2); position: relative; font-size: var(--t-s); }
+.unseen li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 12px; background: repeating-linear-gradient(-45deg, var(--mist) 0 2px, transparent 2px 5px); border: 1px solid var(--mist); }
+.unseen .r { color: var(--haze); }
+
+/* ---------- 순서도 상자 ---------- */
+.flow { display: grid; grid-template-columns: 1fr 260px; gap: var(--s-2) var(--s-5); margin: var(--s-4) 0; }
+.flow .stage { background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); cursor: pointer; text-align: left; font: inherit; width: 100%; }
+.flow .stage:hover { background: var(--pine-2); }
+.flow .stage[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.flow .stage .n { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--s-2); }
+.flow .stage .src { font-size: var(--t-xs); color: var(--haze); display: block; }
+.flow .stage[aria-expanded="true"] .src { color: #c8d1d9; }
+.flow .out { border: 1px dashed var(--mist); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); color: var(--haze); background: transparent; }
+.flow .out b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.flow .out ul { margin: 4px 0 0; padding-left: 16px; }
+.flow .arrow { grid-column: 1; height: 18px; position: relative; }
+.flow .arrow::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 4px; border-left: 2px solid var(--ink); }
+.flow .arrow::after { content: ""; position: absolute; left: 28px; bottom: 0; border: 5px solid transparent; border-top-color: var(--ink); }
+.flow .chosen-stage { border-color: var(--pine); background: var(--pine); color: #fff; }
+.flow .chosen-stage .src { color: #d5e7e1; }
+@media (max-width: 720px) { .flow { grid-template-columns: 1fr; } }
+
+/* ---------- 서가 ---------- */
+.shelf { border-top: 2px solid var(--ink); padding: var(--s-4) 0 var(--s-5); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-4); }
+.shelf .label h3 { margin: 0 0 var(--s-1); font-size: var(--t-m); }
+.shelf .label p { font-size: var(--t-s); color: var(--ink-2); margin: 0; }
+.shelf .label .count { font-size: var(--t-xs); color: var(--haze); }
+.shelf .front { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--s-2); }
+.shelf .back { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.shelf .back .hint { width: 100%; }
+.spine {
+  font: inherit; font-size: var(--t-s); color: var(--haze); background: var(--paper); border: 1px solid var(--mist);
+  border-radius: var(--r-chip); padding: 2px 8px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+}
+.spine:hover { color: var(--ink); border-color: var(--ink-2); }
+.spine.read::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.spine.unread::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--mist); }
+.spine.out::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+.spine.brought { color: var(--pine); border-color: var(--pine); font-weight: 700; }
+@media (max-width: 720px) { .shelf { grid-template-columns: 1fr; } }
+
+.legend { display: flex; gap: var(--s-4); flex-wrap: wrap; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-2) 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 12px; height: 12px; display: inline-block; }
+.sw.chosen { background: var(--pine); }
+.sw.read { border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.sw.unread { border: 1.5px solid var(--mist); background: var(--paper); }
+.sw.out { border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+
+/* ---------- 출처 경로 서랍 ---------- */
+.drawer { position: sticky; top: var(--s-4); background: var(--paper); border-top: 4px solid var(--ink); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: var(--s-4) var(--s-5); }
+.drawer .state { font-size: var(--t-xs); display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+.drawer h3 { margin: var(--s-1) 0 var(--s-1); font-size: var(--t-l); }
+.drawer .k { font-size: var(--t-xs); color: var(--haze); margin-top: var(--s-3); }
+.path { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+.path li { position: relative; padding: 0 0 var(--s-3) var(--s-5); font-size: var(--t-s); }
+.path li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.path li::after { content: ""; position: absolute; left: 8px; top: 16px; bottom: -2px; border-left: 1.5px solid var(--ink); }
+.path li:last-child::after { display: none; }
+.path li .lvl { display: block; font-size: var(--t-xs); color: var(--haze); }
+.path li.gap::before { background: var(--paper); border: 1.5px dashed var(--rust); }
+.path li.gap::after { border-left-style: dashed; border-left-color: var(--rust); }
+.path li.gap { color: var(--rust); }
+.path li.end { font-weight: 700; }
+
+/* ---------- 셋업 부품 표 ---------- */
+.parts { width: 100%; border-collapse: collapse; background: var(--paper); font-size: var(--t-s); }
+.parts th { text-align: left; font-weight: 400; color: var(--haze); font-size: var(--t-xs); padding: var(--s-2) var(--s-3); border-bottom: 2px solid var(--ink); }
+.parts td { padding: var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+.parts td.part b { display: block; font-size: var(--t-m); }
+.parts tr.fail td { background: var(--rust-2); }
+.parts tr.out td { color: var(--haze); }
+.ck { display: inline-flex; gap: 5px; align-items: center; font-weight: 700; font-size: var(--t-xs); }
+.ck.pass { color: var(--pine); }
+.ck.pass::before { content: "✓"; }
+.ck.fail { color: var(--rust); }
+.ck.fail::before { content: "✕"; }
+.ck.none { color: var(--haze); font-weight: 400; }
+.reuse { font-size: var(--t-xs); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 0 6px; color: var(--ink-2); white-space: nowrap; }
+.reuse.new { border-style: dashed; }
+@media (max-width: 720px) {
+  .parts thead { display: none; }
+  .parts tr { display: block; border-bottom: 2px solid var(--mist); }
+  .parts td { display: block; border: 0; padding: 4px var(--s-3); }
+}
+
+/* ---------- 받는 방법(띄우기) ---------- */
+.launch { background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-panel); padding: var(--s-4) var(--s-5); }
+.launch .row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.launch.ready { border: 2px solid var(--pine); }
+
+/* ---------- 갱신 제안 ---------- */
+.update { background: var(--paper); border-left: 4px solid var(--amber); border-radius: 0 var(--r-panel) var(--r-panel) 0; padding: var(--s-4) var(--s-5); }
+.update .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: var(--amber); background: var(--amber-2); border-radius: var(--r-chip); padding: 1px 8px; }
+.update h3 { margin: var(--s-2) 0; }
+.update dl { display: grid; grid-template-columns: 130px 1fr; gap: var(--s-2) var(--s-4); font-size: var(--t-s); margin: 0 0 var(--s-4); }
+.update dt { color: var(--haze); }
+.update dd { margin: 0; }
+.diff { font-variant-numeric: tabular-nums; }
+.diff del { color: var(--haze); }
+.diff ins { text-decoration: none; font-weight: 700; color: var(--ink); }
+
+/* ---------- 표(일반) ---------- */
+table.plain { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+table.plain th, table.plain td { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+table.plain th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+.scroll { overflow-x: auto; }
+
+/* ---------- 입력 ---------- */
+textarea, input[type="text"] {
+  font: inherit; width: 100%; border: 1.5px solid var(--ink-2); border-radius: var(--r-btn); padding: var(--s-3);
+  background: var(--paper); color: var(--ink); resize: vertical;
+}
+label.f { display: block; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-3) 0 var(--s-1); }
+
+/* 손잡이(방법론 무게) */
+.knob { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 2px; align-items: stretch; font-size: var(--t-s); margin: var(--s-2) 0; }
+.knob .lab { font-weight: 700; padding: var(--s-2) 0; }
+.knob label { display: block; background: var(--mist-2); padding: var(--s-2); cursor: pointer; color: var(--ink-2); }
+.knob input { position: absolute; opacity: 0; }
+.knob input:checked + label { background: var(--ink); color: #fff; font-weight: 700; }
+.knob input:focus-visible + label { outline: 3px solid var(--focus); }
+.knob label .rec { font-size: var(--t-xs); display: block; color: inherit; opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- 2판(이슈 #133) ---------- */
+
+/* 막힘 상자 변형: 누가 풀 수 있나에 따라 다음 할 일이 달라짐 */
+.wall .who { font-size: var(--t-s); }
+.wall .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.wall.system { border-style: dashed; }            /* 시스템이 푸는 막힘: 사람이 누를 단추 없음 */
+.wall.item { border-width: 1px; border-left-width: 4px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); margin: var(--s-2) 0 0; }
+.wall .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--rust); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+
+/* 막힘이 아닌 보류: 결정을 기다리는 기능. 녹 대신 잿빛, 점선 */
+.hold { border: 1.5px dashed var(--slate); background: var(--slate-2); color: var(--ink-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+.hold b { color: var(--ink); }
+
+/* 숫자 셋 세 상태: 값 / 셀 수 없음 / 자료 없음. 0이나 빈칸으로 채우지 않음 */
+.tally .v.cant, .tally .v.nodata { font-size: var(--t-l); font-weight: 700; }
+.tally .v.cant { color: var(--rust); }
+.tally .v.nodata { color: var(--slate); }
+.tally .state { display: inline-block; font-size: var(--t-xs); border: 1px solid currentColor; border-radius: var(--r-badge); padding: 0 5px; margin-left: 6px; vertical-align: 3px; font-weight: 700; }
+
+/* 진행 레일: 스스로 정한 칸(사람이 건너뜀)과 칸 안 작은 수 */
+.rail li.auto { background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); }
+.rail li .sub { display: block; font-size: var(--t-xs); font-weight: 400; }
+
+/* 탭(같은 화면을 나눠 보기) */
+.viewtabs { display: flex; gap: 0; border-bottom: 2px solid var(--ink); margin: var(--s-4) 0 var(--s-2); flex-wrap: wrap; }
+.viewtabs a { text-decoration: none; color: var(--ink-2); padding: var(--s-2) var(--s-4); border-bottom: 4px solid transparent; margin-bottom: -2px; font-size: var(--t-m); }
+.viewtabs a[aria-current="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+
+/* 상태 글자 배지(판 상태 등) */
+.stt { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 2px 7px; border: 1.5px solid currentColor; white-space: nowrap; }
+.stt.ok { color: var(--pine); }
+.stt.wait { color: var(--amber); background: var(--amber-2); }
+.stt.stop { color: var(--rust); background: var(--rust-2); }
+.stt.held { color: var(--slate); background: var(--slate-2); border-style: dashed; }  /* 보류: 아직 모름, 풀릴 수 있음(.hold 상자와 같은 잿빛 점선) */
+.stt.paused { color: var(--slate); background: transparent; }  /* 멈춤: 운영자가 끝낸 결정(잿빛 실선, 바탕 없음) */
+.stt.live { color: #fff; background: var(--pine); border-color: var(--pine); }
+
+/* 견주는 표: 좋아짐·나빠짐을 화살표 글자로도 */
+.cmp td.up::after { content: " 나아짐"; font-size: var(--t-xs); color: var(--pine); font-weight: 700; }
+.cmp td.down::after { content: " 나빠짐"; font-size: var(--t-xs); color: var(--rust); font-weight: 700; }
+.cmp td.same::after { content: " 같음"; font-size: var(--t-xs); color: var(--haze); }
+.cmp td.nobase { color: var(--slate); }
+
+/* 겹친 서가 칸: 조사됨 / 빈 곳 / 볼 수 없음 */
+.grid-org { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+.grid-org th, .grid-org td { border: 1px solid var(--mist-2); padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+.grid-org th { font-weight: 700; background: var(--fog); }
+.grid-org td.done { background: var(--pine-2); color: var(--pine); font-weight: 700; }
+.grid-org td.gap { background: repeating-linear-gradient(-45deg, var(--paper) 0 4px, var(--mist-2) 4px 8px); color: var(--ink-2); }
+.grid-org td.hidden { background: var(--slate-2); color: var(--slate); }
+.grid-org tr.gaprow th { color: var(--rust); }
+
+/* ---------- 3판(이슈 #193): UI/UX 5판 반영 ---------- */
+
+/* 점선 짐작: 사람이 적지 않아 안개지도가 짐작으로 채운 값. 누르면 바꿈 */
+.guess { font: inherit; background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); border-radius: var(--r-chip); padding: 1px 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.guess::before { content: "짐작"; font-size: 10px; font-weight: 700; border: 1px dashed currentColor; border-radius: 2px; padding: 0 3px; }
+.guess:hover { background: var(--mist-2); }
+.guess.fixed { color: var(--ink); border-style: solid; border-color: var(--ink); }
+.guess.fixed::before { content: "고침"; border-style: solid; }
+
+/* 받는 칸: 세 줄(필수)과 선택 네 칸 */
+.intake { display: grid; gap: var(--s-2); }
+.intake .line { display: grid; grid-template-columns: 170px 1fr; gap: var(--s-3); align-items: start; }
+.intake .line label { font-size: var(--t-s); color: var(--ink-2); padding-top: var(--s-2); }
+.intake .line label small { display: block; color: var(--haze); font-size: var(--t-xs); }
+.intake details { background: var(--paper); border: 1px solid var(--mist-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); }
+@media (max-width: 640px) { .intake .line { grid-template-columns: 1fr; } }
+
+/* 되묻기 카드: 범위가 크게 바뀌고 짐작하기 어려운 것만, 한 번에 다섯까지, 추천 답 */
+.clarify { background: var(--paper); border: 1.5px solid var(--indigo); border-left-width: 4px; border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-2) 0; }
+.clarify .q { font-weight: 700; }
+.clarify .n { font-size: var(--t-xs); color: var(--indigo); font-weight: 700; margin-right: 6px; }
+.clarify .imp { font-size: var(--t-xs); color: var(--ink-2); margin: 2px 0 var(--s-2); }
+.clarify .opts { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.clarify .opts button { font: inherit; font-size: var(--t-s); background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-btn); padding: 3px 10px; cursor: pointer; color: var(--ink-2); }
+.clarify .opts button.rec { border-color: var(--indigo); color: var(--indigo); font-weight: 700; }
+.clarify .opts button.rec::after { content: " 추천"; font-size: 10px; font-weight: 400; }
+.clarify .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.clarify.done { border-color: var(--mist); opacity: .75; }
+
+/* 여섯 칸 띠: 흐름 단계 여섯(목표 → 자료 → 방법 → 만들기 → 검증 → 내놓기), 칸마다 볼 곳(색)과 안 볼 곳(흐림) */
+.band6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: var(--s-3) 0; }
+.band6 .cell { background: var(--paper); border-top: 4px solid var(--ink); padding: var(--s-2) var(--s-2) var(--s-3); font-size: var(--t-xs); min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; line-height: 1.45; }
+.band6 .cell > b { display: block; font-size: var(--t-s); margin-bottom: var(--s-1); }
+.band6 .cell > b small { font-weight: 400; color: var(--haze); margin-left: 4px; }
+.band6 .site { display: block; border-left: 3px solid var(--pine); padding: 2px 0 2px 6px; margin: 4px 0; color: var(--ink); }
+.band6 .site a { font-weight: 700; }
+.band6 .site .what, .band6 .site .why { display: block; color: var(--ink-2); }
+.band6 .site .why::before { content: "이유 "; color: var(--haze); }
+.band6 .site.skip { border-left: 3px dashed var(--mist); color: var(--haze); }
+.band6 .site.skip a, .band6 .site.skip .what, .band6 .site.skip .why { color: var(--haze); font-weight: 400; }
+.band6 .site.guessed { border-left-style: dashed; border-left-color: var(--indigo); }
+.band6 .cell[aria-pressed="true"] { border-top-color: var(--pine); box-shadow: inset 0 0 0 2px var(--pine); }
+.band6 .term { border-bottom: 1px dotted var(--ink-2); cursor: help; }
+@media (max-width: 960px) { .band6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .band6 { grid-template-columns: 1fr; } }
+
+/* 사람 개입 횟수: 묻거나 확인받은 횟수. 판마다 줄어야 할 수 */
+.askcount { display: inline-flex; gap: var(--s-2); align-items: baseline; font-size: var(--t-s); color: var(--ink-2); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 2px 10px; background: var(--paper); }
+.askcount b { font-size: var(--t-l); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 사유별 숫자 상자: 빠진 것을 정해진 사유 목록으로, 사유마다 수 */
+.reasons { list-style: none; padding: 0; margin: 4px 0 0; }
+.reasons li { display: flex; justify-content: space-between; gap: var(--s-3); border-bottom: 1px dotted var(--mist); padding: 1px 0; }
+.reasons li .c { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); }
+
+/* 범위 숫자: 한 숫자 대신 구간. 한계 문구는 접지 않음 */
+.range { display: block; }
+.range .bar { display: block; position: relative; height: 10px; background: var(--mist-2); border-radius: 5px; margin: 6px 0 2px; }
+.range .bar i { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--indigo) 0 3px, #8c97d6 3px 6px); border-radius: 5px; }
+.range .bar em { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--ink); }
+.range .ends { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--haze); font-variant-numeric: tabular-nums; }
+.tally.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .tally.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tally.four { grid-template-columns: 1fr; } }
+
+/* 체험 실행: 버튼 하나로 먼저 띄움. 시간·자원이 정해져 있어 남은 시간을 늘 보임 */
+.btn.trial { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.trial:hover { background: #0b4a3d; }
+.btn.trial[aria-disabled="true"] { background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); }
+.left { display: inline-flex; gap: 6px; align-items: center; font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--pine); border: 1.5px solid var(--pine); border-radius: var(--r-chip); padding: 2px 8px; background: var(--paper); }
+.left::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
+.left.low { color: var(--amber); border-color: var(--amber); background: var(--amber-2); }
+.left.low::before { background: var(--amber); }
+.left.off { color: var(--slate); border-color: var(--slate); border-style: dashed; }
+.left.off::before { background: transparent; border: 1.5px solid var(--slate); }
+
+/* 승인 대기 상자: 되돌릴 수 없는 일. 막힘이 아니라 운영자 결정을 기다림 */
+.approve { border: 2px solid var(--amber); background: var(--amber-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.approve .head { font-weight: 700; color: var(--amber); margin-bottom: var(--s-1); }
+.approve .head .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--amber); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+.approve dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.approve dt { color: var(--amber); }
+.approve dd { margin: 0; }
+.approve .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+/* 자동 되돌림 상자: 시스템이 이미 한 일. 닫기 없음 */
+.rolled { border: 2px dashed var(--rust); background: var(--paper); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0; font-size: var(--t-s); }
+.rolled .head { font-weight: 700; color: var(--rust); }
+
+/* 건강도: 칸별 점수(0~10)와 재지 못한 칸. 점수 하나로 묶지 않음 */
+.health { display: inline-flex; gap: 2px; align-items: stretch; font-size: var(--t-xs); vertical-align: middle; }
+.health span { border: 1px solid var(--mist); padding: 0 5px; background: var(--paper); color: var(--ink-2); white-space: nowrap; }
+.health span b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.health span.lo b { color: var(--rust); }
+.health span.na { border-style: dashed; color: var(--slate); }
+
+/* 세 색 등급: 꼭 필요 · 추천 · 있으면 좋음. 색과 글자 둘 다 */
+.tier { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 1px 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.tier.must { color: #fff; background: var(--pine); border-color: var(--pine); }
+.tier.rec { color: var(--pine); background: var(--pine-2); }
+.tier.nice { color: var(--ink-2); border-style: dashed; background: var(--paper); }
+
+/* 출처 구절 펼치기: 문장마다 어느 쪽의 어느 구절에서 왔나 */
+.quote { font-size: var(--t-xs); color: var(--ink-2); border-left: 3px solid var(--pine); background: var(--pine-2); padding: 4px 8px; margin: 4px 0 0; }
+.quote cite { display: block; font-style: normal; color: var(--haze); }
+button.srcq { font: inherit; font-size: var(--t-xs); background: none; border: 0; color: var(--pine); cursor: pointer; padding: 0 2px; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 레이더 보기: 고리 넷(쓰기·시험·살펴보기·미룸)과 칸(자리) */
+.radar { width: 100%; max-width: 520px; aspect-ratio: 1; display: block; }
+.radar text { font-family: var(--font); }
+.nextver { display: inline-block; font-size: var(--t-xs); color: var(--slate); border: 1.5px dashed var(--slate); border-radius: var(--r-badge); padding: 0 6px; margin-left: 6px; font-weight: 700; vertical-align: 2px; }
+
+</style>
+<style>
+  .grid-org td button { font: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: left; width: 100%; }
+  .grid-org td.sel { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .grid-org th small { display: block; font-weight: 400; color: var(--haze); font-size: var(--t-xs); }
+  .apart { background: var(--paper); border: 1px dashed var(--mist); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); font-size: var(--t-s); margin: var(--s-3) 0; }
+  .example { font-size: var(--t-xs); color: var(--haze); border: 1px dashed var(--mist); padding: 2px 8px; border-radius: var(--r-chip); display: inline-block; }
+  .partlist { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+  .partlist li { border-bottom: 1px solid var(--mist-2); padding: var(--s-2) 0; font-size: var(--t-s); }
+  .partlist li b { display: block; font-size: var(--t-m); }
+  body.view-admin .v-member, body.view-radar .v-member, body.view-member .v-admin, body.view-radar .v-admin, body.view-member .v-radar, body.view-admin .v-radar { display: none; }
+  .grid-org td.hidden button { cursor: default; }
+  .policy select { font: inherit; font-size: var(--t-s); padding: 2px 6px; border: 1.5px solid var(--ink-2); border-radius: var(--r-btn); background: var(--paper); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html">셋업</a>
+    <a href="화면5_새판승격.html">새 판 승격</a>
+    <a href="화면6_조직서가.html" aria-current="page">조직 서가</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="cols">
+    <section>
+      <nav class="viewtabs" aria-label="나눠 보기" id="viewtabs" style="margin-top:0">
+        <a href="#구성원" data-view="member">구성원 보기</a>
+        <a href="#관리자" data-view="admin">관리자 보기</a>
+        <a href="#레이더" data-view="radar">레이더 보기<span class="nextver">다음 판</span></a>
+      </nav>
+      <div class="v-member">
+      <h1>우리 조직은 어디까지 봤나</h1>
+      <p class="lead">같은 분류로 정리한 구성원들의 서가를 겹쳐 봅니다. 누가 어느 자리를 봤는지와 아무도 보지 않은 빈 곳이 함께 보입니다.</p>
+      <div class="ver"><span class="chip strong">분류: 조직 공통</span><span class="chip">겹친 서가 3</span><span class="chip">따로 둔 서가 1</span><span class="chip">가려진 서가 2</span><span class="chip">내 역할: 구성원</span></div>
+      <span class="example">구성원과 조사 이름은 모양을 보이려는 예시입니다. 우주정거장 칸만 실제 조사 기록입니다</span>
+
+      <h2>겹친 서가</h2>
+      <p class="hint">칸을 누르면 오른쪽에 그 자리에서 고른 것이 나옵니다. 빈 곳은 빗금으로 남기고 지우지 않습니다. 가려진 서가는 어느 자리를 다뤘는지만 보이고 안은 보이지 않습니다. 그래서 "빈 곳"과 "가려져 빈 것처럼 보이는 곳"을 나눕니다.</p>
+      <div class="scroll">
+      <table class="grid-org" id="grid"></table>
+      </div>
+      <div class="legend"><span><i class="sw chosen"></i>조사함</span><span><i class="sw out" style="border-color:var(--mist);background:repeating-linear-gradient(-45deg,transparent 0 2px,var(--mist) 2px 4px)"></i>빈 곳</span><span><i class="sw" style="background:var(--slate-2);border:1px solid var(--slate)"></i>가려짐</span></div>
+      <div style="display:flex;gap:var(--s-3);align-items:center;flex-wrap:wrap;margin-top:var(--s-3)">
+        <a class="btn go" href="화면1_구상과범위.html#빈곳" id="gapBtn">빈 곳만 조사 맡기기</a>
+        <span class="hint" id="gapText"></span>
+      </div>
+
+      <h2>따로 둔 서가</h2>
+      <div class="apart">최** 서가(행성 지도 만들기)는 다른 분류로 정리되어 겹치지 않았습니다. 막힘이 아니라 따로 보일 뿐입니다. <a href="#" onclick="return false">따로 열어 보기</a></div>
+
+      <h2>가려진 서가</h2>
+      <div class="wall" id="g7">
+        <div class="head"><span class="tag">막힘</span>볼 권한이 없는 서가가 있습니다</div>
+        <dl>
+          <dt>무엇이</dt><dd>다른 팀 구성원 정**의 서가는 열람 권한이 없습니다. 어느 자리를 다뤘는지만 보입니다</dd>
+          <dt>누가 풀 수 있나</dt><dd>조직 관리자</dd>
+          <dt>잠긴 것</dt><dd>가려진 서가 열기, 가려진 서가가 걸린 자리(위험 판정)의 조사 맡기기</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn primary" type="button" id="askOpen">열람 요청 보내기</button>
+          <span class="hint" id="askSent"></span>
+        </div>
+      </div>
+      </div>
+
+      <div class="v-admin">
+      <h1>조직 서가 정책</h1>
+      <p class="lead">누가 어떤 서가를 볼 수 있고, 얼마나 둘지 정합니다. 정책을 바꾸면 구성원 보기의 겹친 서가가 바로 바뀝니다.</p>
+      <div class="ver"><span class="chip strong">내 역할: 조직 관리자</span></div>
+      <h2>볼 수 있는 사람과 보관 기간</h2>
+      <div class="scroll"><table class="plain policy">
+        <tr><th>대상</th><th>볼 수 있는 사람</th><th>보관 기간</th></tr>
+        <tr><td>구성원 서가</td><td><select aria-label="구성원 서가를 볼 수 있는 사람"><option selected>조직 전체</option><option>같은 팀만</option><option>본인만</option></select></td><td><select aria-label="구성원 서가 보관 기간"><option selected>자료 없음, 정해 주세요</option><option>6개월</option><option>1년</option><option>3년</option></select></td></tr>
+        <tr><td>내 환경 카드</td><td><select aria-label="내 환경 카드를 볼 수 있는 사람"><option>조직 전체</option><option>같은 팀만</option><option selected>본인만</option></select></td><td><select aria-label="내 환경 카드 보관 기간"><option selected>자료 없음, 정해 주세요</option><option>6개월</option><option>1년</option></select></td></tr>
+      </table></div>
+      <p class="hint">보관 기간은 아직 정하지 않아 "자료 없음"입니다. 빈칸이나 회색 자리표시로 채우지 않습니다. 구성원 이름은 가려서 씁니다.</p>
+      <h2>열람 요청</h2>
+      <div class="scroll"><table class="plain" id="reqs">
+        <tr><th>요청한 사람</th><th>보려는 서가</th><th>처리</th></tr>
+        <tr><td>이**</td><td>정** 서가</td><td><button class="btn small primary" type="button" data-req="ok">허용</button> <button class="btn small" type="button" data-req="no">거절</button></td></tr>
+      </table></div>
+      <div style="display:flex;gap:var(--s-2);margin-top:var(--s-4)"><button class="btn primary" type="button" id="savePol">정책 저장</button><button class="btn" type="button">취소</button><span class="hint" id="polNote"></span></div>
+      </div>
+
+      <div class="v-radar">
+      <h1>조직 서가 레이더</h1>
+      <p class="lead">구성원들이 고른 것을 고리 넷에 놓아 한눈에 봅니다. 가운데일수록 조직이 이미 쓰는 것입니다. 점을 누르면 어느 서가의 어느 항목인지 나옵니다.</p>
+      <div class="ver"><span class="chip">고리: 쓰기 · 시험 · 살펴보기 · 조심</span><span class="nextver">다음 판</span></div>
+      <span class="example">이 보기는 다음 판에 넣을 선택 탭입니다. 점의 고리 자리는 모양을 보이려는 예시입니다</span>
+      <svg class="radar" style="max-width:620px;aspect-ratio:620/520" viewBox="0 0 620 520" role="img" aria-label="조직 서가 레이더" id="radar"></svg>
+      <div class="legend"><span>● 그대로</span><span>▲ 이번에 안쪽으로 옮김</span><span>◆ 새로 들어옴</span></div>
+      </div>
+    </section>
+
+    <aside class="v-member">
+      <div class="drawer" id="side"><p class="empty">칸을 누르면 그 자리에서 고른 것과 어디서 왔는지가 나옵니다.</p></div>
+    </aside>
+  </div>
+</main>
+
+<script>
+// 만들기.py가 만듦. 손으로 고치지 않음
+// 출처: 평가 실행 기록 eval/runs/iss/fogmap-v3/record.jsonl(우주정거장 과제, 다듬기용)의 사본.
+// 조사·스킬을 고치는 세션은 이 파일과 이 폴더를 열지 않는다(skills/fogmap-research/SKILL.md 준비 절).
+window.FOGMAP = {
+ "title": "우주정거장 3D 추적",
+ "ask": "국제우주정거장이 지금 어디 있는지 3D 지구 위에 보여 주는 웹을, 설치 없이",
+ "shelves": [
+  {
+   "name": "정거장 위치 자료",
+   "desc": "정거장이 어디 있는지 알려 주는 곳",
+   "items": [
+    1,
+    2,
+    28,
+    13,
+    3,
+    4,
+    5,
+    12,
+    11,
+    9,
+    10,
+    16,
+    30
+   ]
+  },
+  {
+   "name": "위치 계산하는 법",
+   "desc": "궤도 자료를 지금 위치로 바꾸는 방법과 도구",
+   "items": [
+    6,
+    14,
+    48,
+    50,
+    8,
+    15,
+    44
+   ]
+  },
+  {
+   "name": "3D 지구 그리기",
+   "desc": "화면에 둥근 지구를 그리는 부품과 사진",
+   "items": [
+    18,
+    38,
+    17,
+    41,
+    45,
+    20,
+    31,
+    21,
+    22,
+    19,
+    51,
+    39,
+    40
+   ]
+  },
+  {
+   "name": "따라 해 볼 예시",
+   "desc": "비슷한 것을 먼저 만든 사람들",
+   "items": [
+    32,
+    53,
+    24,
+    42,
+    25,
+    23,
+    29,
+    49,
+    26,
+    27
+   ]
+  },
+  {
+   "name": "맞는지 확인하기",
+   "desc": "보여 준 위치가 얼마나 정확한지 재는 법",
+   "items": [
+    7,
+    43,
+    52,
+    55,
+    36,
+    33,
+    34,
+    37,
+    54,
+    35
+   ]
+  },
+  {
+   "name": "세상에 올리기",
+   "desc": "누구나 열어 볼 수 있게 하는 데 필요한 것",
+   "items": [
+    47,
+    46
+   ]
+  }
+ ],
+ "items": {
+  "1": {
+   "name": "CelesTrak 궤도 자료",
+   "desc": "위성마다 지금 도는 길을 숫자로 적어 두 시간마다 새로 내주는 곳",
+   "why": "가입 없이 받을 수 있고, 한 번 받으면 앞뒤로 지나갈 길까지 계산할 수 있어서",
+   "group": null,
+   "status": "chosen",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "celestrak.org",
+   "foundUrl": "https://celestrak.org/NORAD/elements/",
+   "pageUrl": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "2": {
+   "name": "NASA 공식 정거장 위치표",
+   "desc": "NASA가 직접 낸 15일치 정거장 위치표",
+   "why": "우리가 계산한 위치가 맞는지 견줄 정답지로 쓰려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "nasa-public-data.s3.amazonaws.com",
+   "foundUrl": "https://nasa-public-data.s3.amazonaws.com/iss-coords",
+   "pageUrl": "https://nasa-public-data.s3.amazonaws.com/iss-coords/current/ISS_OEM/ISS.OEM_J2K_EPH.txt",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "28": {
+   "name": "지금 위치 알려 주는 곳(Where the ISS at)",
+   "desc": "부르면 정거장의 지금 위치를 바로 답해 주는 곳",
+   "why": "계산 결과와 견주고, 궤도 자료를 못 받을 때 대신 쓰려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "wheretheiss.at API documentation satellites 25544",
+   "queryPlain": "Where the ISS at 사용법",
+   "site": "wheretheiss.at",
+   "foundUrl": "https://wheretheiss.at/w/developer",
+   "pageUrl": "https://wheretheiss.at/w/developer",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "13": {
+   "name": "지금 위치 알려 주는 곳(Open Notify)",
+   "desc": "정거장의 지금 위치를 답해 주는 또 다른 곳",
+   "why": "주소가 열리지 않아 내용을 보지 못함",
+   "group": "열리지 않거나 글이 안 보임",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "ISS current location API JSON CORS",
+   "queryPlain": "정거장 지금 위치를 알려 주는 곳",
+   "site": "open-notify.org",
+   "foundUrl": "http://open-notify.org/Open-Notify-API/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "3": {
+   "name": "궤도 자료 다시 나눠 주는 곳",
+   "desc": "CelesTrak 자료를 받아 다시 내주는 개인 서비스",
+   "why": "원래 자료를 주는 CelesTrak을 바로 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "tle.ivanstanojevic.me",
+   "foundUrl": "https://tle.ivanstanojevic.me/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "4": {
+   "name": "N2YO 위성 위치",
+   "desc": "위성 위치를 알려 주는 서비스",
+   "why": "열쇠(개인 번호)가 있어야 하고, 웹 화면에 넣으면 남에게 드러나서",
+   "group": "가입이나 열쇠가 필요함",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "www.n2yo.com",
+   "foundUrl": "https://www.n2yo.com/api/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://www.n2yo.com/api/"
+  },
+  "5": {
+   "name": "Space-Track",
+   "desc": "미국이 내는 위성 궤도 자료 창고",
+   "why": "가입해야 하고 웹 화면에서 바로 받을 수 없어서",
+   "group": "가입이나 열쇠가 필요함",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "www.space-track.org",
+   "foundUrl": "https://www.space-track.org/documentation",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://www.space-track.org/documentation"
+  },
+  "12": {
+   "name": "위성 이름 목록(CelesTrak)",
+   "desc": "위성의 이름과 번호를 모은 목록",
+   "why": "정거장 번호만 알면 되어 목록 전체는 필요 없어서",
+   "group": "하려는 일과 다름",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "celestrak.org",
+   "foundUrl": "https://celestrak.org/satcat/search.php",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://celestrak.org/satcat/search.php"
+  },
+  "11": {
+   "name": "NASA 과학 위성 위치",
+   "desc": "과학 위성이 우주 어느 구역에 있는지 알려 주는 곳",
+   "why": "정거장의 지금 위치를 보이는 일과 달라서",
+   "group": "하려는 일과 다름",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "sscweb.gsfc.nasa.gov",
+   "foundUrl": "https://sscweb.gsfc.nasa.gov/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://sscweb.gsfc.nasa.gov/"
+  },
+  "9": {
+   "name": "NASA 정거장 관찰 알림",
+   "desc": "우리 동네 위로 지나갈 때를 알려 주는 앱",
+   "why": "앱을 설치하는 알림 서비스라 자료로 쓸 수 없어서",
+   "group": "하려는 일과 다름",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "www.nasa.gov",
+   "foundUrl": "https://www.nasa.gov/spot-the-station/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://www.nasa.gov/spot-the-station/"
+  },
+  "10": {
+   "name": "Heavens-Above",
+   "desc": "밤하늘에 보일 위성을 미리 알려 주는 사이트",
+   "why": "가져다 쓸 수 있는 길을 열어 두지 않아서",
+   "group": "하려는 일과 다름",
+   "status": "out",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "www.heavens-above.com",
+   "foundUrl": "https://www.heavens-above.com/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://www.heavens-above.com/"
+  },
+  "16": {
+   "name": "공개 자료 모음의 정거장 쪽",
+   "desc": "공개된 자료 서비스를 모아 소개하는 곳",
+   "why": "이미 찾은 Open Notify를 다시 소개한 쪽이라서",
+   "group": "다른 것을 다시 소개한 글",
+   "status": "out",
+   "lane": "웹 검색",
+   "query": "ISS current location API JSON CORS",
+   "queryPlain": "정거장 지금 위치를 알려 주는 곳",
+   "site": "www.freepublicapis.com",
+   "foundUrl": "https://www.freepublicapis.com/iss-current-location",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://www.freepublicapis.com/iss-current-location"
+  },
+  "30": {
+   "name": "CelesTrak 소개 글",
+   "desc": "CelesTrak 쓰는 법을 소개한 남의 글",
+   "why": "이미 찾은 CelesTrak을 다시 소개한 글이라서",
+   "group": "다른 것을 다시 소개한 글",
+   "status": "out",
+   "lane": "웹 검색",
+   "query": "CelesTrak gp.php FORMAT=json OMM CORS browser fetch",
+   "queryPlain": "CelesTrak 자료를 웹에서 바로 받기",
+   "site": "bytetools.bytevancer.com",
+   "foundUrl": "https://bytetools.bytevancer.com/public-apis/science/celestrak-api",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://bytetools.bytevancer.com/public-apis/science/celestrak-api"
+  },
+  "6": {
+   "name": "위성 위치 계산법의 기준(SGP4)",
+   "desc": "궤도 자료에서 지금 위치를 계산하는 표준 방법과 시험 문제",
+   "why": "받은 자료에 맞는 계산법이고, 맞게 계산했는지 볼 시험 문제까지 공개되어 있어서",
+   "group": null,
+   "status": "chosen",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "celestrak.org",
+   "foundUrl": "https://celestrak.org/publications/AIAA/2006-6753/",
+   "pageUrl": "https://celestrak.org/publications/AIAA/2006-6753/",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "14": {
+   "name": "satellite.js",
+   "desc": "그 계산을 웹 화면 안에서 해 주는 부품",
+   "why": "서버 없이 보는 사람의 브라우저가 바로 계산하게 하려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "satellite.js SGP4 JavaScript library browser TLE",
+   "queryPlain": "웹에서 위성 위치 계산하는 부품",
+   "site": "github.com",
+   "foundUrl": "https://github.com/shashwatak/satellite-js",
+   "pageUrl": "https://github.com/shashwatak/satellite-js",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "48": {
+   "name": "jspredict",
+   "desc": "웹에서 위성 위치를 계산하는 또 다른 부품",
+   "why": "안에서 satellite.js를 쓰는 같은 일의 부품인데 불러오기가 더 까다로워서",
+   "group": null,
+   "status": "readnot",
+   "lane": "orbitalindex/awesome-space 목록",
+   "query": null,
+   "queryPlain": null,
+   "site": "github.com",
+   "foundUrl": null,
+   "pageUrl": "https://github.com/nsat/jspredict",
+   "rescued": true,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "50": {
+   "name": "Orbital Object Toolkit",
+   "desc": "궤도 계산을 폭넓게 해 주는 부품",
+   "why": "같은 일을 하는 satellite.js를 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "orbitalindex/awesome-space 목록",
+   "query": null,
+   "queryPlain": null,
+   "site": null,
+   "foundUrl": null,
+   "pageUrl": null,
+   "rescued": true,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "8": {
+   "name": "Skyfield",
+   "desc": "별과 위성 위치를 계산하는 파이썬 도구",
+   "why": "계산을 맡기는 안쪽 도구(python sgp4)를 대신 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "rhodesmill.org",
+   "foundUrl": "https://rhodesmill.org/skyfield/earth-satellites.html",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "15": {
+   "name": "위성 추적 풀이 글",
+   "desc": "위성 위치 계산을 쉽게 푼 글",
+   "why": "같은 내용을 공식 설명에서 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "satellite.js SGP4 JavaScript library browser TLE",
+   "queryPlain": "웹에서 위성 위치 계산하는 부품",
+   "site": "dev.to",
+   "foundUrl": "https://dev.to/worldeye_app/satellite-tracking-explained-tles-sgp4-and-why-that-dot-is-a-prediction-3f9i",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "44": {
+   "name": "위치를 지도 좌표로 바꾸는 글",
+   "desc": "계산한 위치를 위도와 경도로 바꾸는 법",
+   "why": "같은 내용을 공식 설명에서 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "TEME to ECEF geodetic conversion GMST satellite.js eciToGeodetic",
+   "queryPlain": "우주 좌표를 위도·경도로 바꾸기",
+   "site": "mycoordinates.org",
+   "foundUrl": "https://mycoordinates.org/tracking-satellite-footprints-on-earth%E2%80%99s-surface/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "18": {
+   "name": "Globe.gl",
+   "desc": "둥근 지구와 점, 길을 그려 주는 웹 부품",
+   "why": "설치도 가입도 없이 한 줄로 불러 쓸 수 있어서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "github.com",
+   "foundUrl": "https://github.com/vasturiano/globe.gl",
+   "pageUrl": "https://github.com/vasturiano/globe.gl",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "38": {
+   "name": "NASA 지구 사진(블루 마블)",
+   "desc": "지구 전체를 펼친 사진",
+   "why": "누구나 쓸 수 있는 사진이라 지구 겉면에 그대로 입히려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "NASA Blue Marble earth texture equirectangular image download public domain",
+   "queryPlain": "마음대로 쓸 수 있는 지구 사진",
+   "site": "en.wikipedia.org",
+   "foundUrl": "https://en.wikipedia.org/wiki/File:Blue_Marble_Next_Generation_+_topography_+_bathymetry.jpg",
+   "pageUrl": "https://en.wikipedia.org/wiki/File:Blue_Marble_Next_Generation_+_topography_+_bathymetry.jpg",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "17": {
+   "name": "CesiumJS",
+   "desc": "시간에 따라 움직이는 것까지 잘 그리는 큰 3D 지구 부품",
+   "why": "기본 지구 사진을 쓰려면 가입이 필요하고, 점 하나를 그리기에는 너무 커서",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "cesium.com",
+   "foundUrl": "https://cesium.com/platform/cesiumjs/",
+   "pageUrl": "https://cesium.com/platform/cesiumjs/",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "41": {
+   "name": "NASA WorldWind",
+   "desc": "NASA가 만든 웹용 지구 부품",
+   "why": "기본 지도 서버가 멈췄다는 알림이 있고, 움직이는 표시가 되는지 확인되지 않아서",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "NASA WorldWind Web JavaScript virtual globe satellite",
+   "queryPlain": "NASA가 만든 웹용 지구",
+   "site": "worldwind.arc.nasa.gov",
+   "foundUrl": "https://worldwind.arc.nasa.gov/web/",
+   "pageUrl": "https://worldwind.arc.nasa.gov/web/",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "45": {
+   "name": "Cesium 가입 조건",
+   "desc": "CesiumJS를 쓸 때 언제 가입이 필요한지 적은 글",
+   "why": "CesiumJS를 고르지 않아 쓸 일이 없어서",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "Cesium ion access token free tier terms CesiumJS without ion imagery",
+   "queryPlain": "CesiumJS를 가입 없이 쓸 수 있나",
+   "site": "cesium.com",
+   "foundUrl": "https://cesium.com/learn/ion-sdk/ref-doc/Ion.html",
+   "pageUrl": "https://cesium.com/learn/ion-sdk/ref-doc/Ion.html",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "20": {
+   "name": "three.js",
+   "desc": "웹에서 3D를 그리는 바탕 부품",
+   "why": "Globe.gl이 안에서 이미 쓰고 있어 Globe.gl을 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "threejs.org",
+   "foundUrl": "https://threejs.org/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "31": {
+   "name": "three-globe",
+   "desc": "Globe.gl 안에 든 지구 그리기 부품",
+   "why": "이것을 품은 Globe.gl을 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "globe.gl satellites example satellite.js three-globe",
+   "queryPlain": "Globe.gl 위성 예제",
+   "site": "github.com",
+   "foundUrl": "https://github.com/vasturiano/three-globe",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "21": {
+   "name": "WebGL Earth",
+   "desc": "웹용 지구 부품",
+   "why": "CesiumJS를 감싼 것이라 CesiumJS를 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "www.webglearth.org",
+   "foundUrl": "http://www.webglearth.org/about",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "open-failed",
+   "recheckUrl": null
+  },
+  "22": {
+   "name": "GlobWeb",
+   "desc": "가벼운 웹용 지구 부품",
+   "why": "처음에 잘못 뺐다가 되돌린 것. 위성 기능이 없어 다른 지구 부품을 먼저 읽음",
+   "group": "덜 급해서 미룸",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "github.com",
+   "foundUrl": "https://github.com/TPZF/GlobWeb",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "wrong-drop",
+   "recheckUrl": "https://github.com/TPZF/GlobWeb"
+  },
+  "19": {
+   "name": "OrbitsGL",
+   "desc": "위성이 도는 길의 모양을 그리는 도구",
+   "why": "지구를 그리는 부품보다 덜 급해서",
+   "group": "덜 급해서 미룸",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "github.com",
+   "foundUrl": "https://github.com/vsr83/OrbitsGL",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "51": {
+   "name": "Spacekit.js",
+   "desc": "태양계 모습을 그리는 부품",
+   "why": "지구를 그리는 부품을 먼저 읽어서",
+   "group": "덜 급해서 미룸",
+   "status": "unread",
+   "lane": "orbitalindex/awesome-space 목록",
+   "query": null,
+   "queryPlain": null,
+   "site": null,
+   "foundUrl": null,
+   "pageUrl": null,
+   "rescued": true,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "39": {
+   "name": "Solar System Scope 행성 사진",
+   "desc": "행성 겉면 사진 모음",
+   "why": "조건 없이 쓸 수 있는 NASA 사진을 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "NASA Blue Marble earth texture equirectangular image download public domain",
+   "queryPlain": "마음대로 쓸 수 있는 지구 사진",
+   "site": "www.solarsystemscope.com",
+   "foundUrl": "https://www.solarsystemscope.com/textures/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "40": {
+   "name": "큰 지구 사진 조각",
+   "desc": "NASA 지구 사진을 크게 나눠 둔 것",
+   "why": "원래 사진인 블루 마블을 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "NASA Blue Marble earth texture equirectangular image download public domain",
+   "queryPlain": "마음대로 쓸 수 있는 지구 사진",
+   "site": "sbcode.net",
+   "foundUrl": "https://sbcode.net/topoearth/blue-marble-texture-21600x10800/",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "32": {
+   "name": "Globe.gl 위성 예제",
+   "desc": "지구 위에 위성을 띄운 84줄짜리 공식 예제",
+   "why": "정거장 하나로 바꾸면 되는 가장 가까운 시작점이라서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "globe.gl satellites example satellite.js three-globe",
+   "queryPlain": "Globe.gl 위성 예제",
+   "site": "github.com",
+   "foundUrl": "https://github.com/vasturiano/globe.gl/blob/master/example/satellites/index.html",
+   "pageUrl": "https://github.com/vasturiano/globe.gl/blob/master/example/satellites/index.html",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "53": {
+   "name": "키 없는 위성 화면(sky-above-you)",
+   "desc": "가입도 서버도 없이 만든 개인 위성 화면",
+   "why": "우리가 하려는 방식이 실제로 된다는 본보기라서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "celestrak \"Access-Control-Allow-Origin\" gp.php browser",
+   "queryPlain": "CelesTrak을 웹 화면에서 바로 불러도 되나",
+   "site": "github.com",
+   "foundUrl": "https://github.com/thepatweir/sky-above-you",
+   "pageUrl": "https://github.com/thepatweir/sky-above-you",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "24": {
+   "name": "얼음 관측 위성 화면(icesat2-cesium)",
+   "desc": "CesiumJS로 위성을 따라가는 예",
+   "why": "서버와 가입이 필요해서. 자료를 두 시간에 한 번만 받는 방법은 참고",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "CesiumJS track ISS real time TLE example",
+   "queryPlain": "3D 지구에서 정거장 따라가는 예",
+   "site": "github.com",
+   "foundUrl": "https://github.com/emmanuelgonz/icesat2-cesium",
+   "pageUrl": "https://github.com/emmanuelgonz/icesat2-cesium",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "42": {
+   "name": "KeepTrack",
+   "desc": "많은 위성을 한꺼번에 보이는 큰 공개 프로그램",
+   "why": "가져다 쓰면 내 코드도 공개해야 하고 시작하기에 무거워서",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "KeepTrack open source satellite tracker browser",
+   "queryPlain": "KeepTrack 위성 추적기",
+   "site": "github.com",
+   "foundUrl": "https://github.com/thkruz/keeptrack.space",
+   "pageUrl": "https://github.com/thkruz/keeptrack.space",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "25": {
+   "name": "30줄 위성 추적기 글",
+   "desc": "30줄로 위성 추적기를 만드는 글",
+   "why": "같은 방식의 예(icesat2-cesium)를 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "CesiumJS track ISS real time TLE example",
+   "queryPlain": "3D 지구에서 정거장 따라가는 예",
+   "site": "dev.to",
+   "foundUrl": "https://dev.to/omar4ur/create-a-satellite-tracker-from-scratch-in-30-lines-of-javascript-32gk",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "23": {
+   "name": "개인 위성 궤도 화면",
+   "desc": "위성 궤도를 3D로 그린 개인 작품",
+   "why": "같은 꼴의 예를 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "3D globe WebGL JavaScript library satellite orbit visualization",
+   "queryPlain": "웹에 3D 지구 그리는 부품",
+   "site": "github.com",
+   "foundUrl": "https://github.com/branislavjenco/satellites",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "29": {
+   "name": "개인 위성 추적기(sat-tracker)",
+   "desc": "계산을 뒤에서 따로 돌리는 개인 작품",
+   "why": "같은 꼴의 예를 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "CelesTrak gp.php FORMAT=json OMM CORS browser fetch",
+   "queryPlain": "CelesTrak 자료를 웹에서 바로 받기",
+   "site": "github.com",
+   "foundUrl": "https://github.com/Rintu-chowdory/sat-tracker",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "49": {
+   "name": "ISSview",
+   "desc": "정거장을 보여 주는 남의 작품",
+   "why": "빈 곳을 채우는 데 남은 양을 쓰려고 미룸",
+   "group": "덜 급해서 미룸",
+   "status": "unread",
+   "lane": "orbitalindex/awesome-space 목록",
+   "query": null,
+   "queryPlain": null,
+   "site": null,
+   "foundUrl": null,
+   "pageUrl": null,
+   "rescued": true,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "26": {
+   "name": "서버로 계산하는 위성 추적기",
+   "desc": "위치 계산을 서버에서 하는 개인 작품",
+   "why": "내 서버를 따로 두어야 해서",
+   "group": "내 서버나 설치가 필요함",
+   "status": "out",
+   "lane": "웹 검색",
+   "query": "CesiumJS track ISS real time TLE example",
+   "queryPlain": "3D 지구에서 정거장 따라가는 예",
+   "site": "github.com",
+   "foundUrl": "https://github.com/Cristian133/satellite-tracker",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "open-failed",
+   "recheckUrl": null
+  },
+  "27": {
+   "name": "AGI 위성 프로그램 안내",
+   "desc": "돈을 내고 설치하는 전문 프로그램 안내",
+   "why": "사서 설치해야 해서",
+   "group": "내 서버나 설치가 필요함",
+   "status": "out",
+   "lane": "웹 검색",
+   "query": "CesiumJS track ISS real time TLE example",
+   "queryPlain": "3D 지구에서 정거장 따라가는 예",
+   "site": "help.agi.com",
+   "foundUrl": "https://help.agi.com/STKComponents/html/Cesium.htm",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": "right-drop",
+   "recheckUrl": "https://help.agi.com/STKComponents/html/Cesium.htm"
+  },
+  "7": {
+   "name": "python sgp4",
+   "desc": "기준과 거의 똑같이 계산하는 파이썬 도구",
+   "why": "같은 때의 위치를 따로 계산해 화면의 위치와 몇 km 다른지 재려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)",
+   "query": null,
+   "queryPlain": null,
+   "site": "pypi.org",
+   "foundUrl": "https://pypi.org/project/sgp4/",
+   "pageUrl": "https://pypi.org/project/sgp4/",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "43": {
+   "name": "Astropy 좌표 바꾸기",
+   "desc": "우주 좌표를 지구의 위도·경도로 바꾸는 천문학 도구",
+   "why": "위도와 경도로 바꾸는 데서 틀리지 않았나 견주려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "TEME to ECEF geodetic conversion GMST satellite.js eciToGeodetic",
+   "queryPlain": "우주 좌표를 위도·경도로 바꾸기",
+   "site": "docs.astropy.org",
+   "foundUrl": "https://docs.astropy.org/en/stable/coordinates/satellites.html",
+   "pageUrl": "https://docs.astropy.org/en/stable/coordinates/satellites.html",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "52": {
+   "name": "궤도 예측 오차 논문",
+   "desc": "이 자료로 예측하면 날마다 얼마나 어긋나는지 잰 논문",
+   "why": "하루에 몇 km 어긋나는지로 적는 방법의 근거라서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "ISS TLE prediction error along-track km per day reboost SGP4 accuracy",
+   "queryPlain": "정거장 예측이 하루에 얼마나 어긋나나",
+   "site": "arxiv.org",
+   "foundUrl": "https://arxiv.org/abs/1002.2277",
+   "pageUrl": "https://arxiv.org/abs/1002.2277",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "55": {
+   "name": "정거장 위치 오차를 잰 예(Orbit)",
+   "desc": "정거장의 옛 자료로 날짜별 오차를 잰 개인 작품",
+   "why": "그대로 따라 할 수 있고 견줄 값(6일 안 0.4~1.5 km)이 있어서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "ISS TLE prediction error along-track km per day reboost SGP4 accuracy",
+   "queryPlain": "정거장 예측이 하루에 얼마나 어긋나나",
+   "site": "github.com",
+   "foundUrl": "https://github.com/YUStulinu/Orbit",
+   "pageUrl": "https://github.com/YUStulinu/Orbit",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "36": {
+   "name": "작은 위성 무리의 궤도 논문",
+   "desc": "작은 위성 여럿의 궤도를 정하고 조절한 논문",
+   "why": "우리가 쓸 정확도 숫자가 없어서",
+   "group": null,
+   "status": "readnot",
+   "lane": "웹 검색",
+   "query": "SGP4 TLE position accuracy error km compared to ephemeris validation",
+   "queryPlain": "계산한 위치가 몇 km 틀리나",
+   "site": "arxiv.org",
+   "foundUrl": "https://arxiv.org/abs/1509.03270",
+   "pageUrl": "https://arxiv.org/abs/1509.03270",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "33": {
+   "name": "계산법 정확도 발표",
+   "desc": "계산법이 얼마나 정확한지 따진 발표 자료",
+   "why": "파일은 열렸지만 글을 읽어 낼 수 없어서",
+   "group": "열리지 않거나 글이 안 보임",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "SGP4 TLE position accuracy error km compared to ephemeris validation",
+   "queryPlain": "계산한 위치가 몇 km 틀리나",
+   "site": "amostech.com",
+   "foundUrl": "https://amostech.com/TechnicalPapers/2014/Poster/OLTROGGE.pdf",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "34": {
+   "name": "낮은 궤도 위성 오차 논문",
+   "desc": "낮게 도는 위성의 위치 오차를 따진 논문",
+   "why": "같은 주제의 다른 논문을 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "SGP4 TLE position accuracy error km compared to ephemeris validation",
+   "queryPlain": "계산한 위치가 몇 km 틀리나",
+   "site": "people.engineering.osu.edu",
+   "foundUrl": "https://people.engineering.osu.edu/sites/default/files/2023-10/Kassas_Ephemeris_tracking_and_error_propagation_analysis_of_LEO_satellites_with_application_to_opportunistic_navigation.pdf",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "37": {
+   "name": "미 공군대학 정확도 논문",
+   "desc": "계산한 위치의 오차를 다룬 학위 논문",
+   "why": "같은 주제의 다른 논문을 먼저 읽어서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "SGP4 TLE position accuracy error km compared to ephemeris validation",
+   "queryPlain": "계산한 위치가 몇 km 틀리나",
+   "site": "scholar.afit.edu",
+   "foundUrl": "https://scholar.afit.edu/cgi/viewcontent.cgi?article=2724&context=etd",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "54": {
+   "name": "정거장 예측 풀이 글",
+   "desc": "정거장 위치를 미리 알아내는 법을 푼 개인 글",
+   "why": "같은 숫자를 논문과 실제 예에서 보아서",
+   "group": "비슷한 것을 먼저 읽음",
+   "status": "unread",
+   "lane": "웹 검색",
+   "query": "ISS TLE prediction error along-track km per day reboost SGP4 accuracy",
+   "queryPlain": "정거장 예측이 하루에 얼마나 어긋나나",
+   "site": "issinfo.net",
+   "foundUrl": "https://issinfo.net/blog/predicting-iss-position-from-tle",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "35": {
+   "name": "새 계산법 성능 발표",
+   "desc": "다른 계산법의 성능을 따진 발표",
+   "why": "우리가 쓰는 계산법이 아니라서",
+   "group": "하려는 일과 다름",
+   "status": "out",
+   "lane": "웹 검색",
+   "query": "SGP4 TLE position accuracy error km compared to ephemeris validation",
+   "queryPlain": "계산한 위치가 몇 km 틀리나",
+   "site": "amostech.com",
+   "foundUrl": "https://amostech.com/TechnicalPapers/2022/Poster/Conkey.pdf",
+   "pageUrl": null,
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "47": {
+   "name": "GitHub Pages",
+   "desc": "웹 화면을 공짜로 올려 두는 곳",
+   "why": "서버 없이 올릴 수 있고 크기도 넉넉해서",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "GitHub Pages static site hosting limits documentation",
+   "queryPlain": "GitHub Pages에 올릴 때 한도",
+   "site": "docs.github.com",
+   "foundUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "pageUrl": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  },
+  "46": {
+   "name": "브라우저 지원표(caniuse)",
+   "desc": "어떤 브라우저가 3D 화면을 그릴 수 있는지 모은 표",
+   "why": "설치 없이 볼 수 있는 사람이 얼마나 되는지 확인하려고",
+   "group": null,
+   "status": "chosen",
+   "lane": "웹 검색",
+   "query": "WebGL 2 browser support caniuse",
+   "queryPlain": "3D 화면이 되는 브라우저",
+   "site": "caniuse.com",
+   "foundUrl": "https://caniuse.com/webgl2",
+   "pageUrl": "https://caniuse.com/webgl2",
+   "rescued": false,
+   "recheck": null,
+   "recheckUrl": null
+  }
+ },
+ "lanes": {
+  "우주 도메인 부품 초안의 궤도 갈래(CelesTrak·Space-Track 등)": 12,
+  "웹 검색": 39,
+  "orbitalindex/awesome-space 목록": 4
+ },
+ "status": {
+  "chosen": 15,
+  "unread": 22,
+  "out": 11,
+  "readnot": 7
+ },
+ "sample": {
+  "right-drop": 9,
+  "open-failed": 2,
+  "wrong-drop": 1
+ },
+ "wrongDropNames": [
+  "GlobWeb"
+ ],
+ "three": {
+  "read": 22,
+  "inScope": 44,
+  "knownUnseen": 17,
+  "denomWithUnseen": 61,
+  "overlapList": "orbitalindex/awesome-space 목록",
+  "overlapEntries": 30,
+  "overlapFound": 9,
+  "unexplored": [
+   "유료 위성 추적 API",
+   "Space-Track 계정 뒤 자료",
+   "네이티브 앱(설치 필요)",
+   "해커톤 출품작 페이지(지시로 제외)"
+  ]
+ }
+};
+
+</script>
+<script>
+const D = window.FOGMAP || { items: {}, shelves: [] };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const people = [
+  { who: '김**', what: '우주정거장 3D 추적', real: true },
+  { who: '이**', what: '은하 사진 분류' },
+  { who: '박**', what: '위성 충돌 알림' },
+  { who: '정**', what: '가려짐(권한 없음)', hidden: true },
+];
+// 자리 → 구성원마다 조사했나(우주정거장 칸은 실제 서가 이름)
+// 가려진 서가 칸: 2는 "이 자리를 다뤘다는 것만 보임"(안은 가려짐), 0은 다루지 않음
+const rows = [
+  ['정거장 위치 자료', [1, 0, 1, 0]], ['위치 계산하는 법', [1, 0, 1, 2]], ['3D 지구 그리기', [1, 0, 0, 0]], ['따라 해 볼 예시', [1, 0, 0, 0]],
+  ['사진 자료', [0, 1, 0, 0]], ['분류 모델', [0, 1, 0, 0]], ['맞는지 확인하기', [1, 1, 0, 0]],
+  ['위험 판정', [0, 0, 0, 2]], ['세상에 올리기', [1, 0, 0, 0]], ['라이선스와 비용', [0, 0, 0, 0]],
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = '<tr><th>자리</th>' + people.map(p => `<th>${p.who}<small>${p.what}</small></th>`).join('') + '<th>모두</th></tr>' +
+  rows.map(([slot, v], r) => {
+    const any = v.some(x => x === 1), veiled = v.includes(2);
+    return `<tr class="${any ? '' : 'gaprow'}"><th>${slot}</th>` + v.map((x, c) => x === 2
+      ? `<td class="hidden"><button type="button" data-r="${r}" data-c="${c}" title="볼 권한이 없는 서가가 있습니다">가려짐</button></td>`
+      : `<td class="${x ? 'done' : 'gap'}"><button type="button" data-r="${r}" data-c="${c}">${x ? '조사함' : '-'}</button></td>`).join('') +
+      `<td>${any ? '조사됨' : veiled ? '<b>빈 곳처럼 보임</b><br><span class="hint">가려진 서가에 있음</span>' : '<b>빈 곳</b>'}</td></tr>`;
+  }).join('');
+const gaps = rows.filter(([, v]) => !v.some(x => x)).map(([s]) => s);
+const veiledGaps = rows.filter(([, v]) => !v.includes(1) && v.includes(2)).map(([s]) => s);
+document.getElementById('gapText').textContent = `빈 곳 ${gaps.length}개(${gaps.join(', ')})만 담아 새 조사로 넘깁니다. ${veiledGaps.join(', ')}은 가려진 서가에 있어 맡기지 않습니다. 열람 요청이 허용되면 다시 셉니다.`;
+
+const badge = it => it.status === 'chosen' && it.pageUrl ? '<span class="b b-ok">확인</span>' : '<span class="b b-unv">미확인</span>';
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]'); if (!b) return;
+  grid.querySelectorAll('td.sel').forEach(x => x.classList.remove('sel'));
+  b.parentElement.classList.add('sel');
+  const [slot, v] = rows[b.dataset.r], p = people[b.dataset.c], side = document.getElementById('side');
+  if (p.hidden) { side.innerHTML = `<span class="state">가려짐</span><h3>${slot}</h3><p>${p.who}의 서가는 볼 권한이 없어 이 자리를 다뤘다는 것만 보입니다. 열람은 조직 관리자에게 요청합니다.</p>`; return; }
+  if (!v[b.dataset.c]) { side.innerHTML = `<span class="state">빈 곳</span><h3>${slot}</h3><p>${p.who}의 조사에는 이 자리가 없습니다.</p>`; return; }
+  const shelf = p.real ? D.shelves.find(s => s.name === slot) : null;
+  if (!shelf) { side.innerHTML = `<span class="state">${p.who} · ${esc(p.what)}</span><h3>${slot}</h3><p class="hint">예시 칸이라 이 시안에는 고른 것 자료가 없습니다.</p>`; return; }
+  const picked = shelf.items.map(String).filter(k => D.items[k]?.status === 'chosen');
+  side.innerHTML = `<span class="state">${p.who} · ${esc(p.what)}</span><h3>${slot}</h3>
+    <p class="hint">${shelf.items.length}개 가운데 ${picked.length}개를 고름. 다른 구성원이 이미 확인한 것을 내 조사에 가져와 다시 판정합니다.</p>
+    <ul class="partlist">${picked.map(k => `<li><b>${esc(D.items[k].name)}</b>${esc(D.items[k].why)}<br>${badge(D.items[k])} <span class="hint">${esc(D.items[k].site || '')}</span>
+      <a href="화면2_조사과정.html#항목-${k}">조사에서 보기</a> <button class="btn small quiet" type="button">내 조사로 가져오기</button></li>`).join('')}</ul>`;
+});
+/* ---------- 열람 요청과 관리자 처리 ---------- */
+document.getElementById('askOpen').addEventListener('click', e => {
+  e.currentTarget.setAttribute('aria-disabled', 'true');
+  e.currentTarget.textContent = '요청 보냄';
+  document.getElementById('askSent').textContent = '조직 관리자의 열람 요청 목록에 들어갔습니다. 허용되면 이 상자가 사라지고 겹친 서가가 다시 그려집니다.';
+});
+document.getElementById('reqs').addEventListener('click', e => {
+  const b = e.target.closest('[data-req]'); if (!b) return;
+  b.parentElement.textContent = b.dataset.req === 'ok' ? '허용함, 구성원 보기에 반영' : '거절함, 요청한 사람에게 알림';
+});
+document.getElementById('savePol').addEventListener('click', () => { document.getElementById('polNote').textContent = '저장했습니다. 구성원 보기가 이 정책으로 바뀝니다.'; });
+
+/* ---------- 레이더(다음 판): 고리 넷, 칸 넷 ---------- */
+const RINGS = ['쓰기', '시험', '살펴보기', '조심'];
+const QUADS = ['자료', '방법', '도구', '검증'];
+// [이름, 칸, 고리, 모양(same·moved·new), 조사 항목 번호(실제 기록이면)]
+const BLIPS = [
+  ['CelesTrak 궤도 자료', 0, 0, 'same', '1'], ['NASA 지구 사진', 0, 1, 'same', '38'], ['은하 사진 모음', 0, 2, 'new', null],
+  ['궤도 전파 계산', 1, 0, 'same', null], ['사진 분류 미세조정', 1, 2, 'moved', null],
+  ['satellite.js', 2, 0, 'same', '14'], ['Globe.gl', 2, 1, 'moved', '18'], ['CesiumJS', 2, 2, 'same', null], ['낡은 추적 위젯', 2, 3, 'same', null],
+  ['위치 오차 견주기', 3, 1, 'new', null],
+];
+(function drawRadar() {
+  const svg = document.getElementById('radar'), c = 260, R = [70, 130, 185, 240];
+  let h = R.slice().reverse().map((r, i) => `<circle cx="${c}" cy="${c}" r="${r}" fill="${['#f3f5f7', '#e9edf0', '#e3efeb', '#d5e7e1'][i]}" stroke="#c9d0d6"/>`).join('');
+  h += `<line x1="${c}" y1="20" x2="${c}" y2="500" stroke="#c9d0d6"/><line x1="20" y1="${c}" x2="500" y2="${c}" stroke="#c9d0d6"/>`;
+  h += RINGS.map((n, i) => `<text x="${c - ((i ? R[i - 1] : 0) + R[i]) / 2}" y="${c - 5}" text-anchor="middle" font-size="11" fill="#56616c">${n}</text>`).join('');
+  const qpos = [[30, 34], [400, 34], [400, 500], [30, 500]];
+  h += QUADS.map((q, i) => `<text x="${qpos[i][0]}" y="${qpos[i][1]}" font-size="14" font-weight="700" fill="#18212b">${q}</text>`).join('');
+  const per = {};
+  BLIPS.forEach(([name, q, ring, shape, id], k) => {
+    const key = q + '-' + ring, n = per[key] = (per[key] || 0) + 1;
+    const r0 = ring ? R[ring - 1] : 0, rr = r0 + (R[ring] - r0) * (0.45 + 0.2 * (n % 2));
+    const ang = ([180, 270, 0, 90][q] + 28 + (n - 1) * 34) * Math.PI / 180;   // 칸: 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래
+    const x = c + rr * Math.cos(ang), y = c + rr * Math.sin(ang);
+    const mark = shape === 'moved' ? `<polygon points="${x},${y - 7} ${x - 6},${y + 5} ${x + 6},${y + 5}"/>`
+      : shape === 'new' ? `<polygon points="${x},${y - 7} ${x + 7},${y} ${x},${y + 7} ${x - 7},${y}"/>` : `<circle cx="${x}" cy="${y}" r="6"/>`;
+    const fill = ring === 3 ? '#a2441c' : '#0e5a4a';
+    const body = `<g fill="${fill}">${mark}</g><text x="${x + 9}" y="${y + 4}" font-size="11" fill="#18212b">${esc(name)}</text>`;
+    h += id ? `<a href="화면2_조사과정.html#항목-${id}"><title>${esc(name)}, 조사에서 보기</title>${body}</a>` : `<g><title>${esc(name)}, 예시</title>${body}</g>`;
+  });
+  svg.innerHTML = h;
+})();
+
+/* ---------- 나눠 보기 ---------- */
+function setView() {
+  const h = decodeURIComponent(location.hash);
+  const v = h === '#관리자' ? 'admin' : h === '#레이더' ? 'radar' : 'member';
+  ['member', 'admin', 'radar'].forEach(x => document.body.classList.toggle('view-' + x, x === v));
+  document.querySelectorAll('#viewtabs [data-view]').forEach(a => a.setAttribute('aria-current', a.dataset.view === v));
+}
+window.addEventListener('hashchange', setView);
+setView();
+</script>
+</body>
+</html>

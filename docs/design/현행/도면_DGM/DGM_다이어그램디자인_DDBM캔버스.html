@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGM 다이어그램 디자인 — DDBM 캔버스 (FogMap)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75; --soft: #5a6580;
+  --rule: rgba(45,49,66,0.12); --accent: #bf4520; --accent-tint: rgba(191,69,32,0.08); --link: #2e5aa8;
+  --sans: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --serif: 'Instrument Serif', 'Noto Serif KR', serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+}
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); padding: 3rem 2rem; line-height: 1.6; }
+.frame { max-width: 1200px; margin: 0 auto; min-width: 0; }
+.eyebrow { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+h1 { font-family: var(--serif); font-size: 2rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.5rem; }
+.sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
+nav { background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 2.5rem; }
+nav ol { padding-left: 1.4rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0.25rem 2rem; }
+nav a { color: var(--link); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+section { margin-bottom: 3.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.25rem; }
+.src { font-family: var(--sans); font-size: 0.85rem; color: var(--soft); margin-bottom: 1rem; }
+.src b { color: var(--ink); font-weight: 600; }
+.wrap { width: 100%; overflow-x: auto; }
+.wrap svg { width: 100%; min-width: 1000px; display: block; }
+.note { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
+.note b { color: var(--ink); }
+footer { border-top: 1px solid var(--rule); padding-top: 1rem; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+@media print { .wrap { overflow-x: visible; } .wrap svg { min-width: 0; } }
+/* SVG 텍스트 역할 */
+svg text { font-family: var(--sans); }
+svg .n { font-size: 12px; font-weight: 600; fill: var(--ink); }
+svg .nb { font-size: 14px; font-weight: 600; fill: var(--ink); }
+svg .k { font-size: 12px; font-weight: 400; fill: var(--muted); }
+svg .m { font-family: var(--mono); font-size: 9px; fill: var(--muted); }
+svg .f { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
+svg .ft { font-family: var(--mono); font-size: 10px; fill: var(--muted); text-anchor: end; }
+svg .tag { font-family: var(--mono); font-size: 7px; letter-spacing: 0.08em; fill: var(--soft); text-anchor: middle; }
+svg .tag-a { font-family: var(--mono); font-size: 7px; letter-spacing: 0.08em; fill: var(--accent); text-anchor: middle; }
+svg .e { font-family: var(--mono); font-size: 8px; font-weight: 500; letter-spacing: 0.14em; fill: var(--soft); }
+svg .zk { font-size: 12px; font-weight: 500; fill: var(--soft); }
+svg .lk { font-size: 12px; font-weight: 500; fill: var(--soft); text-anchor: middle; }
+svg .lk-a { font-size: 12px; font-weight: 500; fill: var(--accent); text-anchor: middle; }
+svg .lm { font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em; fill: var(--soft); text-anchor: middle; }
+svg .lm-a { font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em; fill: var(--accent); text-anchor: middle; }
+svg .card { font-family: var(--mono); font-size: 10px; font-weight: 600; fill: var(--muted); text-anchor: middle; }
+svg .lg { font-size: 12px; font-weight: 500; fill: var(--muted); }
+svg .c { text-anchor: middle; }
+svg .bg { fill: var(--paper); }
+svg .mask { fill: var(--paper); }
+svg .box { fill: #ffffff; stroke: var(--ink); stroke-width: 1; }
+svg .focal { fill: var(--accent-tint); stroke: var(--accent); stroke-width: 1; }
+svg .store { fill: rgba(45,49,66,0.05); stroke: var(--muted); stroke-width: 1; }
+svg .ext { fill: rgba(45,49,66,0.03); stroke: rgba(45,49,66,0.30); stroke-width: 1; }
+svg .inp { fill: rgba(79,93,117,0.10); stroke: var(--soft); stroke-width: 1; }
+svg .opt { fill: rgba(45,49,66,0.02); stroke: rgba(45,49,66,0.30); stroke-width: 1; stroke-dasharray: 4 3; }
+svg .zone { fill: rgba(45,49,66,0.02); stroke: rgba(45,49,66,0.10); stroke-width: 0.8; }
+svg .bound { fill: rgba(45,49,66,0.015); stroke: rgba(45,49,66,0.30); stroke-width: 1; stroke-dasharray: 6 4; }
+svg .tg { fill: transparent; stroke: rgba(45,49,66,0.30); stroke-width: 0.8; }
+svg .tg-a { fill: transparent; stroke: rgba(191,69,32,0.50); stroke-width: 0.8; }
+svg .rule { stroke: rgba(45,49,66,0.10); stroke-width: 0.8; }
+svg .lane { stroke: rgba(45,49,66,0.14); stroke-width: 1; }
+svg .grid { stroke: rgba(45,49,66,0.06); stroke-width: 0.6; }
+svg .ar { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+svg .ar-a { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+svg .ar-l { fill: none; stroke: var(--link); stroke-width: 1.2; }
+svg .ar-d { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+svg .rel { fill: none; stroke: var(--muted); stroke-width: 1; }
+svg .bar { fill: rgba(79,93,117,0.15); stroke: var(--muted); stroke-width: 1; }
+svg .bar-a { fill: rgba(191,69,32,0.12); stroke: var(--accent); stroke-width: 1; }
+svg .bar-o { fill: rgba(45,49,66,0.03); stroke: rgba(45,49,66,0.40); stroke-width: 1; stroke-dasharray: 4 3; }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">DGM · Diagram Design · 설계 도면 6장</p>
+<h1>FogMap 설계 도면 모음 — DDBM 캔버스</h1>
+<p class="sub">대상: <b>DDBM 캔버스</b> (FogMap — 근거 있는 분야 조사와 셋업 구성 서비스). 앞 단계 도면 6건(UC_00 · SD_01~SD_04 · IMPL)에서 대표 도면을 하나씩 골라 다시 그렸다. 새 기능·화면·테이블은 더하지 않았다.</p>
+<nav aria-label="목차">
+<ol>
+<li><a href="#dgm-usecase">유스케이스 개요 — UC_00</a></li>
+<li><a href="#dgm-process">프로세스 — SD_01 P1</a></li>
+<li><a href="#dgm-uiux">UI/UX 화면 흐름 — SD_02</a></li>
+<li><a href="#dgm-database">데이터베이스 핵심 ER — SD_03</a></li>
+<li><a href="#dgm-architecture">아키텍처 계층·모듈 — SD_04</a></li>
+<li><a href="#dgm-wbs">구현 작업순서 간트 — IMPL</a></li>
+</ol>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<marker id="dg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+<marker id="dg-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+<marker id="dg-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+</defs>
+</svg>
+
+<section id="dgm-usecase">
+<h2>1. 유스케이스 개요</h2>
+<p class="src"><b>근거:</b> UC_00_개요_DDBM캔버스 §3 유스케이스 목록·포함·확장 관계 · §4 Actor 카탈로그 · §5 L1 UseCase Diagram — 유형: Architecture(시스템 경계 + 단계 묶음 zone)</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-usecase-title dgm-usecase-desc">
+<title id="dgm-usecase-title">FogMap 유스케이스 개요 — 액터와 UC1~UC8</title>
+<desc id="dgm-usecase-desc">주액터 넷(사용자·AI 에이전트·조직 구성원과 관리자·서비스 운영자)이 FogMap 경계 안의 A 조사·활용 단계 UC1~UC7과 B 운영 단계 UC8을 이용하고, UC1은 외부 자료원을, UC5와 UC8은 실행 기반을 부르는 구조를 보인다.</desc>
+<rect width="1000" height="700" class="bg"/>
+
+<!-- 경계·zone -->
+<rect x="256" y="40" width="472" height="576" rx="8" class="bound"/>
+<rect x="268" y="32" width="112" height="16" class="mask"/>
+<text x="276" y="44" class="zk">FogMap 시스템</text>
+<rect x="276" y="68" width="432" height="428" rx="8" class="zone"/>
+<rect x="288" y="60" width="96" height="16" class="mask"/>
+<text x="296" y="72" class="zk">A 조사·활용</text>
+<rect x="276" y="512" width="432" height="88" rx="8" class="zone"/>
+<rect x="288" y="504" width="64" height="16" class="mask"/>
+<text x="296" y="516" class="zk">B 운영</text>
+
+<!-- 연결선 (노드보다 먼저) -->
+<line x1="200" y1="120" x2="300" y2="120" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="176" x2="300" y2="176" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="232" x2="300" y2="232" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="288" x2="300" y2="288" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="344" x2="300" y2="344" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="400" x2="300" y2="400" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="456" x2="300" y2="456" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="200" y1="560" x2="300" y2="560" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="556" y1="120" x2="792" y2="120" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<line x1="556" y1="344" x2="792" y2="344" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<path d="M 556,560 H 872 Q 880,560 880,552 V 368" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+
+<!-- 연결선 라벨 -->
+<rect x="600" y="96" width="68" height="16" rx="2" class="mask"/>
+<text x="634" y="108" class="lk">6종 호출</text>
+<rect x="604" y="320" width="60" height="16" rx="2" class="mask"/>
+<text x="634" y="332" class="lk">체험 실행</text>
+<rect x="888" y="452" width="60" height="16" rx="2" class="mask"/>
+<text x="918" y="464" class="lk">승격 배포</text>
+
+<!-- 액터 -->
+<rect x="40" y="96" width="160" height="272" rx="6" class="inp"/>
+<rect x="48" y="104" width="36" height="12" rx="2" class="tg"/>
+<text x="66" y="113" class="tag">ACTOR</text>
+<text x="120" y="228" class="n c">사용자</text>
+<text x="120" y="246" class="k c">낯선 분야 개인·전문가</text>
+
+<rect x="40" y="376" width="160" height="48" rx="6" class="inp"/>
+<text x="120" y="396" class="n c">AI 에이전트</text>
+<text x="120" y="413" class="m c">skill · MCP</text>
+
+<rect x="40" y="432" width="160" height="48" rx="6" class="inp"/>
+<text x="120" y="452" class="n c">조직 구성원·관리자</text>
+<text x="120" y="469" class="m c">org member · admin</text>
+
+<rect x="40" y="536" width="160" height="48" rx="6" class="inp"/>
+<text x="120" y="556" class="n c">서비스 운영자</text>
+<text x="120" y="573" class="m c">operator</text>
+
+<!-- 유스케이스 -->
+<rect x="300" y="96" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="102" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="111" class="tag">HIGH</text>
+<text x="348" y="116" class="n">UC1 조사 의뢰 및 범위안 확정</text>
+<text x="348" y="134" class="k">«include» 자율 조사 수행</text>
+
+<rect x="300" y="152" width="256" height="48" rx="6" class="mask"/>
+<rect x="300" y="152" width="256" height="48" rx="6" class="focal"/>
+<rect x="308" y="158" width="32" height="12" rx="2" class="tg-a"/>
+<text x="324" y="167" class="tag-a">HIGH</text>
+<text x="348" y="172" class="n">UC2 조사 결과 열람 및 선택</text>
+<text x="348" y="190" class="k">«include» 본 범위 증명 보기</text>
+
+<rect x="300" y="208" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="214" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="223" class="tag">MED</text>
+<text x="348" y="228" class="n">UC3 볼 곳 추가 조사</text>
+<text x="348" y="246" class="k">«extend» UC2 · 연한 후보</text>
+
+<rect x="300" y="264" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="270" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="279" class="tag">MED</text>
+<text x="348" y="284" class="n">UC4 개념 카드 학습</text>
+<text x="348" y="302" class="k">«extend» UC2 · 낯선 개념</text>
+
+<rect x="300" y="320" width="256" height="48" rx="6" class="mask"/>
+<rect x="300" y="320" width="256" height="48" rx="6" class="focal"/>
+<rect x="308" y="326" width="32" height="12" rx="2" class="tg-a"/>
+<text x="324" y="335" class="tag-a">HIGH</text>
+<text x="348" y="340" class="n">UC5 셋업 구성 및 체험 실행</text>
+<text x="348" y="358" class="k">«include» 띄워 보기 검사</text>
+
+<rect x="300" y="376" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="382" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="391" class="tag">MED</text>
+<text x="348" y="396" class="n">UC6 에이전트 조사 위임</text>
+<text x="348" y="414" class="k">«include» UC1 흐름</text>
+
+<rect x="300" y="432" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="438" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="447" class="tag">MED</text>
+<text x="348" y="452" class="n">UC7 조직 서가 겹쳐 보기</text>
+<text x="348" y="470" class="k">열람 권한 · 보관 기간</text>
+
+<rect x="300" y="536" width="256" height="48" rx="6" class="box"/>
+<rect x="308" y="542" width="32" height="12" rx="2" class="tg"/>
+<text x="324" y="551" class="tag">MED</text>
+<text x="348" y="556" class="n">UC8 엔진 판 승격 관리</text>
+<text x="348" y="574" class="k">알림 · 멈춤 · 되돌리기</text>
+
+<!-- 보조액터 -->
+<rect x="792" y="96" width="176" height="48" rx="6" class="ext"/>
+<rect x="800" y="102" width="24" height="12" rx="2" class="tg"/>
+<text x="812" y="111" class="tag">EXT</text>
+<text x="880" y="118" class="n c">외부 자료원 6종</text>
+<text x="880" y="136" class="k c">자료원·저장소·모델</text>
+
+<rect x="792" y="320" width="176" height="48" rx="6" class="ext"/>
+<rect x="800" y="326" width="24" height="12" rx="2" class="tg"/>
+<text x="812" y="335" class="tag">EXT</text>
+<text x="880" y="342" class="n c">실행 기반</text>
+<text x="880" y="359" class="m c">docker · k8s · MLflow</text>
+
+<!-- 범례 -->
+<line x1="40" y1="632" x2="960" y2="632" class="rule"/>
+<text x="40" y="648" class="e">LEGEND</text>
+<rect x="40" y="664" width="16" height="12" rx="2" class="inp"/>
+<text x="64" y="675" class="lg">주액터</text>
+<rect x="136" y="664" width="16" height="12" rx="2" class="box"/>
+<text x="160" y="675" class="lg">유스케이스</text>
+<rect x="256" y="664" width="16" height="12" rx="2" class="focal"/>
+<text x="280" y="675" class="lg">가치 1순위 (안개지도 · 셋업)</text>
+<rect x="472" y="664" width="16" height="12" rx="2" class="ext"/>
+<text x="496" y="675" class="lg">보조액터</text>
+<line x1="576" y1="670" x2="604" y2="670" class="ar" marker-end="url(#dg-arrow)"/>
+<text x="612" y="675" class="lg">이용</text>
+<line x1="672" y1="670" x2="700" y2="670" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<text x="708" y="675" class="lg">외부 호출</text>
+</svg>
+</div>
+<p class="note"><b>읽는 법</b> — 포함·확장 관계(UC1·UC2·UC5 «include», UC3·UC4 «extend» UC2, UC6 «include» UC1)는 선 대신 각 UC의 부제로 적어 선 수를 줄였다. UC 8건과 주액터를 하나도 빼지 않기 위해 노드 수가 스킬 예산(9)을 넘는다. 외부 자료원 6종 = 검색·자료원, 학술 자료원, 공개 프로젝트 저장소, 오픈소스 점검 자료, 다른 AI 조사 도구, 언어 모델 제공처(UC_00 §4). UC_00 §6 «하지 않는 것» X1~X7은 그리지 않았다.</p>
+</section>
+
+<section id="dgm-process">
+<h2>2. 프로세스 — P1 구상 말하고 조사 맡기기</h2>
+<p class="src"><b>근거:</b> SD_01_프로세스설계서_DDBM캔버스 §4 P1 구상 말하고 조사 맡기기(4-1 IPO 1.1~1.7 · 4-2 프로세스 다이어그램) · §10 게이트 맵 G1~G4 — 유형: Swimlane</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-process-title dgm-process-desc">
+<title id="dgm-process-title">P1 구상 말하고 조사 맡기기 — 스윔레인</title>
+<desc id="dgm-process-desc">의뢰자·조사 엔진·외부 자료원 세 레인에서 구상 요청, 범위안 작성과 승인(G1), 범위안 고정, 수집·판정, 대조와 사건 저장을 거쳐 조사 묶음 H2를 의뢰자에게 넘기는 흐름을 보인다.</desc>
+<rect width="1000" height="440" class="bg"/>
+
+<!-- 레인 -->
+<line x1="40" y1="48" x2="960" y2="48" class="lane"/>
+<line x1="40" y1="144" x2="960" y2="144" class="lane"/>
+<line x1="40" y1="264" x2="960" y2="264" class="lane"/>
+<line x1="40" y1="360" x2="960" y2="360" class="lane"/>
+<line x1="160" y1="48" x2="160" y2="360" class="lane"/>
+<text x="40" y="92" class="zk">의뢰자</text>
+<text x="40" y="110" class="k">사용자·에이전트</text>
+<text x="40" y="200" class="zk">조사 엔진</text>
+<text x="40" y="218" class="m">FogMap engine</text>
+<text x="40" y="308" class="zk">외부 자료원</text>
+<text x="40" y="326" class="k">검색·학술·저장소</text>
+
+<!-- 연결선 -->
+<line x1="244" y1="120" x2="244" y2="180" class="ar" marker-end="url(#dg-arrow)"/>
+<path d="M 308,204 H 396 Q 404,204 404,196 V 120" class="ar" marker-end="url(#dg-arrow)"/>
+<path d="M 468,96 H 556 Q 564,96 564,104 V 180" class="ar-a" marker-end="url(#dg-arrow-accent)"/>
+<line x1="628" y1="204" x2="660" y2="204" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="724" y1="288" x2="724" y2="228" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<line x1="724" y1="180" x2="724" y2="120" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="788" y1="204" x2="820" y2="204" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="884" y1="180" x2="884" y2="120" class="ar" marker-end="url(#dg-arrow)"/>
+
+<!-- 라벨 -->
+<rect x="252" y="142" width="52" height="16" rx="2" class="mask"/>
+<text x="278" y="154" class="lk">G4 통과</text>
+<rect x="572" y="134" width="56" height="16" rx="2" class="mask"/>
+<text x="600" y="146" class="lk-a">G1 승인</text>
+<rect x="732" y="250" width="56" height="16" rx="2" class="mask"/>
+<text x="760" y="262" class="lk">G3 준수</text>
+<rect x="656" y="142" width="60" height="16" rx="2" class="mask"/>
+<text x="686" y="154" class="lk">확신 낮음</text>
+<rect x="892" y="144" width="20" height="12" rx="2" class="mask"/>
+<text x="902" y="153" class="lm">H2</text>
+
+<!-- 단계 -->
+<rect x="180" y="72" width="128" height="48" rx="6" class="box"/>
+<text x="244" y="93" class="n c">구상·위임 요청</text>
+<text x="244" y="109" class="m c">1.1 · UC1 · UC6</text>
+
+<rect x="180" y="180" width="128" height="48" rx="6" class="box"/>
+<text x="244" y="201" class="n c">범위안 작성</text>
+<text x="244" y="217" class="m c">1.2 · A1 skip</text>
+
+<rect x="340" y="72" width="128" height="48" rx="6" class="box"/>
+<text x="404" y="93" class="n c">범위안 검토</text>
+<text x="404" y="109" class="m c">1.3 · E3 loop</text>
+
+<rect x="500" y="180" width="128" height="48" rx="6" class="box"/>
+<text x="564" y="201" class="n c">범위안 v1 고정</text>
+<text x="564" y="217" class="m c">BR-SCH-01</text>
+
+<rect x="660" y="180" width="128" height="48" rx="6" class="box"/>
+<text x="724" y="201" class="n c">수집·판정·고르기</text>
+<text x="724" y="217" class="m c">1.4 · G2 · G3</text>
+
+<rect x="820" y="180" width="128" height="48" rx="6" class="mask"/>
+<rect x="820" y="180" width="128" height="48" rx="6" class="focal"/>
+<text x="884" y="201" class="n c">대조·사건 저장</text>
+<text x="884" y="217" class="m c">1.5 · 1.7</text>
+
+<rect x="660" y="72" width="128" height="48" rx="6" class="opt"/>
+<text x="724" y="93" class="n c">확신 낮은 후보 답</text>
+<text x="724" y="109" class="m c">A2</text>
+
+<rect x="820" y="72" width="128" height="48" rx="6" class="box"/>
+<text x="884" y="93" class="n c">완료·결과 수령</text>
+<text x="884" y="109" class="m c">1.6 · 1.7</text>
+
+<rect x="660" y="288" width="128" height="48" rx="6" class="ext"/>
+<text x="724" y="309" class="n c">후보 페이지 제공</text>
+<text x="724" y="325" class="m c">title · one line</text>
+
+<!-- 범례 -->
+<line x1="40" y1="380" x2="960" y2="380" class="rule"/>
+<text x="40" y="396" class="e">LEGEND</text>
+<rect x="40" y="410" width="16" height="12" rx="2" class="box"/>
+<text x="64" y="421" class="lg">단계</text>
+<rect x="120" y="410" width="16" height="12" rx="2" class="focal"/>
+<text x="144" y="421" class="lg">산출 H2 조사 묶음</text>
+<rect x="280" y="410" width="16" height="12" rx="2" class="opt"/>
+<text x="304" y="421" class="lg">조건부 단계</text>
+<rect x="400" y="410" width="16" height="12" rx="2" class="ext"/>
+<text x="424" y="421" class="lg">외부</text>
+<line x1="480" y1="416" x2="508" y2="416" class="ar-a" marker-end="url(#dg-arrow-accent)"/>
+<text x="516" y="421" class="lg">핵심 인계 (G1)</text>
+<line x1="636" y1="416" x2="664" y2="416" class="ar" marker-end="url(#dg-arrow)"/>
+<text x="672" y="421" class="lg">흐름</text>
+<line x1="728" y1="416" x2="756" y2="416" class="ar-d" marker-end="url(#dg-arrow)"/>
+<text x="764" y="421" class="lg">조건부 흐름</text>
+</svg>
+</div>
+<p class="note"><b>막히는 곳</b> — 진행 중단(kill): <b>G4</b> 되돌릴 수 없는 일이 있으면 운영자 승인 전 중단(UC6-E2), <b>G1</b> 범위안 미승인이면 조사 시작 안 함(UC6-E1). 후보 단위 차단(흐름 계속): <b>G3</b> robots·속도 위반 → 못 본 곳과 이유 기록(E2), <b>G2</b> 확인 페이지 없음 → 모델 기억 표시로 연하게 남김(E1). 확신이 높으면 검토를 건너뛰되 사실·이유를 남긴다(A1). P1을 고른 이유: UC1·UC6을 묶고 UC7 빈 곳 의뢰(H1)까지 합류하는 본류의 입구이며, 산출 H2가 P2 서가의 시작 조건이다.</p>
+</section>
+
+<section id="dgm-uiux">
+<h2>3. UI/UX — 화면 지도와 이동 경로</h2>
+<p class="src"><b>근거:</b> SD_02_UIUX설계서_DDBM캔버스 §2-1 화면 목록 · §2-2 내비게이션 구조 · §11 게이트 맵 → 화면 표현 사상 — 유형: Flowchart(화면 흐름)</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-uiux-title dgm-uiux-desc">
+<title id="dgm-uiux-title">FogMap 화면 지도 — HOME에서 S6·S0까지</title>
+<desc id="dgm-uiux-desc">HOME에서 S1 범위안, S2 서가, S5 셋업으로 이어지는 본류와 S2에서 여는 S3 개념 카드·S4 볼 곳 추가, S6 조직 서가에서 S1로 합류하는 경로, 사용자 흐름과 독립인 S0 운영 콘솔을 게이트 조건과 함께 보인다.</desc>
+<rect width="1000" height="548" class="bg"/>
+
+<!-- 연결선 -->
+<line x1="168" y1="228" x2="216" y2="228" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="376" y1="228" x2="424" y2="228" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="584" y1="228" x2="656" y2="228" class="ar-a" marker-end="url(#dg-arrow-accent)"/>
+<line x1="476" y1="200" x2="476" y2="128" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="532" y1="128" x2="532" y2="200" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="476" y1="256" x2="476" y2="312" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="532" y1="312" x2="532" y2="256" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="296" y1="312" x2="296" y2="256" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="296" y1="416" x2="296" y2="368" class="ar-d" marker-end="url(#dg-arrow)"/>
+
+<!-- 라벨 -->
+<rect x="174" y="200" width="36" height="16" rx="2" class="mask"/>
+<text x="192" y="212" class="lk">새 조사</text>
+<rect x="388" y="208" width="24" height="12" rx="2" class="mask"/>
+<text x="400" y="217" class="lm">G1</text>
+<rect x="598" y="208" width="44" height="12" rx="2" class="mask"/>
+<text x="620" y="217" class="lm-a">G2 · H5</text>
+<rect x="436" y="156" width="32" height="16" rx="2" class="mask"/>
+<text x="452" y="168" class="lk">열기</text>
+<rect x="540" y="156" width="32" height="16" rx="2" class="mask"/>
+<text x="556" y="168" class="lk">복귀</text>
+<rect x="408" y="276" width="60" height="16" rx="2" class="mask"/>
+<text x="438" y="288" class="lk">볼 곳 추가</text>
+<rect x="540" y="278" width="44" height="12" rx="2" class="mask"/>
+<text x="562" y="287" class="lm">G1 · H4</text>
+<rect x="304" y="278" width="44" height="12" rx="2" class="mask"/>
+<text x="326" y="287" class="lm">G7 · H1</text>
+<rect x="304" y="384" width="60" height="16" rx="2" class="mask"/>
+<text x="334" y="396" class="lk">정책 저장</text>
+
+<!-- 화면 -->
+<rect x="40" y="200" width="128" height="56" rx="20" class="ext"/>
+<text x="104" y="224" class="n c">HOME</text>
+<text x="104" y="242" class="k c">내 조사 건 목록</text>
+
+<rect x="216" y="200" width="160" height="56" rx="6" class="box"/>
+<text x="296" y="224" class="n c">S1 구상과 범위안</text>
+<text x="296" y="242" class="m c">P1 · C3 · C4</text>
+
+<rect x="424" y="200" width="160" height="56" rx="6" class="mask"/>
+<rect x="424" y="200" width="160" height="56" rx="6" class="focal"/>
+<text x="504" y="224" class="n c">S2 서가</text>
+<text x="504" y="242" class="k c">순서도 · 숫자 증명</text>
+
+<rect x="656" y="200" width="160" height="56" rx="6" class="box"/>
+<text x="736" y="224" class="n c">S5 셋업</text>
+<text x="736" y="242" class="k c">미리보기·체험·내려받기</text>
+
+<rect x="424" y="72" width="160" height="56" rx="6" class="opt"/>
+<text x="504" y="96" class="n c">S3 개념 카드</text>
+<text x="504" y="114" class="k c">오버레이 · 확인 문제</text>
+
+<rect x="424" y="312" width="160" height="56" rx="6" class="opt"/>
+<text x="504" y="336" class="n c">S4 볼 곳 추가</text>
+<text x="504" y="354" class="k c">대화 상자 · 범위안 v2</text>
+
+<rect x="216" y="312" width="160" height="56" rx="6" class="box"/>
+<text x="296" y="336" class="n c">S6-M 조직 서가</text>
+<text x="296" y="354" class="k c">구성원 뷰 · 빈 곳</text>
+
+<rect x="216" y="416" width="160" height="56" rx="6" class="box"/>
+<text x="296" y="440" class="n c">S6-A 조직 서가</text>
+<text x="296" y="458" class="k c">관리자 뷰 · 정책</text>
+
+<rect x="840" y="72" width="128" height="56" rx="6" class="ext"/>
+<text x="904" y="96" class="n c">S0 운영 콘솔</text>
+<text x="904" y="114" class="m c">G4 · G8 · G9</text>
+
+<!-- 범례 -->
+<line x1="40" y1="496" x2="960" y2="496" class="rule"/>
+<text x="40" y="512" class="e">LEGEND</text>
+<rect x="40" y="522" width="24" height="12" rx="6" class="ext"/>
+<text x="72" y="533" class="lg">진입점</text>
+<rect x="136" y="522" width="16" height="12" rx="2" class="box"/>
+<text x="160" y="533" class="lg">화면</text>
+<rect x="216" y="522" width="16" height="12" rx="2" class="focal"/>
+<text x="240" y="533" class="lg">허브 화면</text>
+<rect x="320" y="522" width="16" height="12" rx="2" class="opt"/>
+<text x="344" y="533" class="lg">오버레이·대화 상자</text>
+<line x1="480" y1="528" x2="508" y2="528" class="ar-a" marker-end="url(#dg-arrow-accent)"/>
+<text x="516" y="533" class="lg">선택 확정 인계</text>
+<line x1="636" y1="528" x2="664" y2="528" class="ar" marker-end="url(#dg-arrow)"/>
+<text x="672" y="533" class="lg">게이트 통과 이동</text>
+<line x1="800" y1="528" x2="828" y2="528" class="ar-d" marker-end="url(#dg-arrow)"/>
+<text x="836" y="533" class="lg">보조 이동</text>
+</svg>
+</div>
+<p class="note"><b>읽는 법</b> — 화살표 라벨은 그 이동을 여는 게이트와 넘겨지는 인계물(H1·H4·H5)이다. S4에서 바뀐 범위안을 확인하지 않으면(E1) 범위안 변경 없이 기존 서가로 돌아간다. C1 출처 드로어는 S2·S5·S6-M 위에서 화면 전환 없이 열리는 오버레이라 노드로 그리지 않았다. S0 운영 콘솔은 사용자 흐름과 독립이며 G4·G8·G9의 해제 지점이다. 에이전트(UC6)는 화면이 없어 이 지도에 없다.</p>
+</section>
+
+<section id="dgm-database">
+<h2>4. 데이터베이스 — 조사에서 셋업까지 핵심 엔터티</h2>
+<p class="src"><b>근거:</b> SD_03_데이터베이스설계서_DDBM캔버스 §4 전체 ERD · §6~§9 영역 B·C·D·E ERD · §1 설계 원칙 D1(사건이 원장)·D2(판은 행으로 고정) — 유형: ER</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-database-title dgm-database-desc">
+<title id="dgm-database-title">FogMap 핵심 ER — 조사 건에서 셋업 판까지</title>
+<desc id="dgm-database-desc">조사 건, 범위안 판, 후보, 사건 원장, 출처 경로, 조사 묶음 판, 선택, 셋업 판 여덟 엔터티와 일대다 관계를 보이며, 사건 원장이 고름·탈락·출처의 단일 근거임을 강조한다.</desc>
+<rect width="1000" height="496" class="bg"/>
+
+<!-- 관계선 -->
+<line x1="240" y1="112" x2="280" y2="112" class="rel"/>
+<line x1="480" y1="112" x2="520" y2="112" class="rel"/>
+<line x1="720" y1="112" x2="760" y2="112" class="rel"/>
+<line x1="860" y1="176" x2="860" y2="256" class="rel"/>
+<line x1="140" y1="176" x2="140" y2="256" class="rel"/>
+<path d="M 320,176 V 208 Q 320,216 312,216 H 208 Q 200,216 200,224 V 256" class="rel"/>
+<line x1="240" y1="320" x2="280" y2="320" class="rel"/>
+<line x1="480" y1="300" x2="520" y2="300" class="rel"/>
+<path d="M 100,384 V 408 Q 100,416 108,416 H 612 Q 620,416 620,408 V 344" class="rel"/>
+
+<!-- 카디널리티 -->
+<rect x="242" y="94" width="12" height="12" rx="2" class="mask"/><text x="248" y="104" class="card">1</text>
+<rect x="264" y="94" width="12" height="12" rx="2" class="mask"/><text x="270" y="104" class="card">N</text>
+<rect x="482" y="94" width="12" height="12" rx="2" class="mask"/><text x="488" y="104" class="card">1</text>
+<rect x="504" y="94" width="12" height="12" rx="2" class="mask"/><text x="510" y="104" class="card">N</text>
+<rect x="722" y="94" width="12" height="12" rx="2" class="mask"/><text x="728" y="104" class="card">1</text>
+<rect x="744" y="94" width="12" height="12" rx="2" class="mask"/><text x="750" y="104" class="card">N</text>
+<rect x="868" y="182" width="12" height="12" rx="2" class="mask"/><text x="874" y="192" class="card">1</text>
+<rect x="868" y="238" width="12" height="12" rx="2" class="mask"/><text x="874" y="248" class="card">N</text>
+<rect x="148" y="182" width="12" height="12" rx="2" class="mask"/><text x="154" y="192" class="card">1</text>
+<rect x="148" y="238" width="12" height="12" rx="2" class="mask"/><text x="154" y="248" class="card">N</text>
+<rect x="328" y="182" width="12" height="12" rx="2" class="mask"/><text x="334" y="192" class="card">1</text>
+<rect x="208" y="238" width="12" height="12" rx="2" class="mask"/><text x="214" y="248" class="card">N</text>
+<rect x="242" y="302" width="12" height="12" rx="2" class="mask"/><text x="248" y="312" class="card">1</text>
+<rect x="264" y="302" width="12" height="12" rx="2" class="mask"/><text x="270" y="312" class="card">N</text>
+<rect x="482" y="282" width="12" height="12" rx="2" class="mask"/><text x="488" y="292" class="card">1</text>
+<rect x="504" y="282" width="12" height="12" rx="2" class="mask"/><text x="510" y="292" class="card">N</text>
+<rect x="108" y="390" width="12" height="12" rx="2" class="mask"/><text x="114" y="400" class="card">1</text>
+<rect x="628" y="352" width="12" height="12" rx="2" class="mask"/><text x="634" y="362" class="card">N</text>
+<rect x="420" y="396" width="96" height="12" rx="2" class="mask"/><text x="468" y="405" class="lm">CONFIRMED BY</text>
+
+<!-- research_case -->
+<rect x="40" y="48" width="200" height="128" rx="6" class="box"/>
+<rect x="40" y="48" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="40" y="80" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="40" y1="88" x2="240" y2="88" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="56" y="64" class="e">ENTITY · B</text>
+<text x="56" y="80" class="nb">research_case</text>
+<text x="56" y="108" class="f"># case_id</text><text x="224" y="108" class="ft">int</text>
+<text x="56" y="128" class="f">channel</text><text x="224" y="128" class="ft">web·agent·org_gap</text>
+<text x="56" y="148" class="f">status</text><text x="224" y="148" class="ft">state machine</text>
+<text x="56" y="168" class="f">→ engine_version_id</text><text x="224" y="168" class="ft">int</text>
+
+<!-- scope_plan -->
+<rect x="280" y="48" width="200" height="128" rx="6" class="box"/>
+<rect x="280" y="48" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="280" y="80" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="280" y1="88" x2="480" y2="88" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="296" y="64" class="e">ENTITY · B · VERSIONED</text>
+<text x="296" y="80" class="nb">scope_plan</text>
+<text x="296" y="108" class="f"># scope_id</text><text x="464" y="108" class="ft">int</text>
+<text x="296" y="128" class="f">→ case_id</text><text x="464" y="128" class="ft">int</text>
+<text x="296" y="148" class="f">version_no</text><text x="464" y="148" class="ft">uq per case</text>
+<text x="296" y="168" class="f">→ base_scope_id</text><text x="464" y="168" class="ft">int</text>
+
+<!-- research_bundle -->
+<rect x="520" y="48" width="200" height="128" rx="6" class="box"/>
+<rect x="520" y="48" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="520" y="80" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="520" y1="88" x2="720" y2="88" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="536" y="64" class="e">ENTITY · C · H2 H4</text>
+<text x="536" y="80" class="nb">research_bundle</text>
+<text x="536" y="108" class="f"># bundle_id</text><text x="704" y="108" class="ft">int</text>
+<text x="536" y="128" class="f">→ scope_id</text><text x="704" y="128" class="ft">int</text>
+<text x="536" y="148" class="f">version_no</text><text x="704" y="148" class="ft">int</text>
+<text x="536" y="168" class="f">seen·overlap·out</text><text x="704" y="168" class="ft">snap</text>
+
+<!-- selection -->
+<rect x="760" y="48" width="200" height="128" rx="6" class="box"/>
+<rect x="760" y="48" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="760" y="80" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="760" y1="88" x2="960" y2="88" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="776" y="64" class="e">ENTITY · D · H5</text>
+<text x="776" y="80" class="nb">selection</text>
+<text x="776" y="108" class="f"># selection_id</text><text x="944" y="108" class="ft">int</text>
+<text x="776" y="128" class="f">→ bundle_id</text><text x="944" y="128" class="ft">int</text>
+<text x="776" y="148" class="f">status</text><text x="944" y="148" class="ft">draft·confirmed</text>
+<text x="776" y="168" class="f">+ selection_item</text><text x="944" y="168" class="ft">join</text>
+
+<!-- candidate -->
+<rect x="40" y="256" width="200" height="128" rx="6" class="box"/>
+<rect x="40" y="256" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="40" y="288" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="40" y1="296" x2="240" y2="296" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="56" y="272" class="e">ENTITY · C</text>
+<text x="56" y="288" class="nb">candidate</text>
+<text x="56" y="316" class="f"># candidate_id</text><text x="224" y="316" class="ft">int</text>
+<text x="56" y="336" class="f">→ case_id</text><text x="224" y="336" class="ft">int</text>
+<text x="56" y="356" class="f">→ first_scope_id</text><text x="224" y="356" class="ft">int</text>
+<text x="56" y="376" class="f">origin</text><text x="224" y="376" class="ft">search·memory</text>
+
+<!-- research_event (focal) -->
+<rect x="280" y="256" width="200" height="128" rx="6" class="mask"/>
+<rect x="280" y="256" width="200" height="128" rx="6" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+<rect x="280" y="256" width="200" height="40" rx="6" fill="rgba(191,69,32,0.10)"/>
+<rect x="280" y="288" width="200" height="8" fill="rgba(191,69,32,0.10)"/>
+<line x1="280" y1="296" x2="480" y2="296" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+<text x="296" y="272" class="e" fill="#bf4520" style="fill:#bf4520">ENTITY · C · LEDGER</text>
+<text x="296" y="288" class="nb">research_event</text>
+<text x="296" y="316" class="f"># event_id</text><text x="464" y="316" class="ft">int</text>
+<text x="296" y="336" class="f">→ candidate_id</text><text x="464" y="336" class="ft">int</text>
+<text x="296" y="356" class="f">event_kind</text><text x="464" y="356" class="ft">open·select·…</text>
+<text x="296" y="376" class="f">reason</text><text x="464" y="376" class="ft">append-only</text>
+
+<!-- source_path (join) -->
+<rect x="520" y="256" width="200" height="88" rx="6" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="520" y="256" width="200" height="40" rx="6" fill="rgba(45,49,66,0.06)"/>
+<rect x="520" y="288" width="200" height="8" fill="rgba(45,49,66,0.06)"/>
+<line x1="520" y1="296" x2="720" y2="296" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="536" y="272" class="e">JOIN · C · G2</text>
+<text x="536" y="288" class="nb">source_path</text>
+<text x="536" y="316" class="f">→ candidate_id</text><text x="704" y="316" class="ft">int</text>
+<text x="536" y="336" class="f">→ open_event_id</text><text x="704" y="336" class="ft">int</text>
+
+<!-- setup_version -->
+<rect x="760" y="256" width="200" height="128" rx="6" class="box"/>
+<rect x="760" y="256" width="200" height="40" rx="6" fill="rgba(45,49,66,0.04)"/>
+<rect x="760" y="288" width="200" height="8" fill="rgba(45,49,66,0.04)"/>
+<line x1="760" y1="296" x2="960" y2="296" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="776" y="272" class="e">ENTITY · E · H6</text>
+<text x="776" y="288" class="nb">setup_version</text>
+<text x="776" y="316" class="f"># setup_id</text><text x="944" y="316" class="ft">int</text>
+<text x="776" y="336" class="f">→ selection_id</text><text x="944" y="336" class="ft">int</text>
+<text x="776" y="356" class="f">version_no</text><text x="944" y="356" class="ft">uq per case</text>
+<text x="776" y="376" class="f">compose_ref</text><text x="944" y="376" class="ft">ref</text>
+
+<!-- 범례 -->
+<line x1="40" y1="440" x2="960" y2="440" class="rule"/>
+<text x="40" y="456" class="e">LEGEND</text>
+<rect x="40" y="468" width="16" height="12" rx="2" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+<text x="64" y="479" class="lg">사건 원장 (D1)</text>
+<rect x="184" y="468" width="16" height="12" rx="2" class="box"/>
+<text x="208" y="479" class="lg">엔터티</text>
+<rect x="280" y="468" width="16" height="12" rx="2" fill="rgba(45,49,66,0.04)" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="304" y="479" class="lg">조인</text>
+<text x="368" y="479" class="f" style="font-weight:600">#</text>
+<text x="384" y="479" class="lg">기본키</text>
+<text x="448" y="479" class="f" style="font-weight:600">→</text>
+<text x="464" y="479" class="lg">외래키</text>
+<text x="528" y="479" class="card" style="text-anchor:start">1 / N</text>
+<text x="568" y="479" class="lg">카디널리티</text>
+<text x="656" y="479" class="m">snap = 판 생성 때 한 번 고정한 유도값</text>
+</svg>
+</div>
+<p class="note"><b>읽는 법</b> — 위 줄은 판(version_no)으로 쌓이는 사슬(범위안 → 조사 묶음 → 선택 → 셋업 판, SD_01 인계 사슬 H2·H4·H5·H6)이고, 아래 줄은 그 근거가 되는 원장이다. 고름·탈락은 후보 컬럼이 아니라 research_event의 마지막 select/not_select 사건에서 유도하고(v_candidate_state), 출처 경로 source_path는 후보와 그 후보를 확인한 open 사건을 잇는다 — 이 조인이 없으면 선택 확정이 거부된다(G2, v_gate_g2). 전체 테이블 38 · 뷰 14 중 본류 8개만 골랐다. 영역 A(계정·조직)·F(엔진 판)·G(게이트 추적)는 생략.</p>
+</section>
+
+<section id="dgm-architecture">
+<h2>5. 아키텍처 — 3계층과 모듈 묶음</h2>
+<p class="src"><b>근거:</b> SD_04_아키텍처설계서_DDBM캔버스 §4 전체 아키텍처(3계층·모듈 묶음) · §6 모듈 간 의존 · §6-1 호출 간선 47건 — 유형: Architecture(계층 zone 3개)</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-architecture-title dgm-architecture-desc">
+<title id="dgm-architecture-title">FogMap 아키텍처 — 비즈니스·애플리케이션·기술 계층</title>
+<desc id="dgm-architecture-desc">비즈니스 서비스 둘을 애플리케이션 계층의 모듈 묶음(조직 서가·조사 엔진·서가와 학습·엔진 판 운영·셋업·공통 기반)이 실현하고, 묶음 사이 호출 방향과 DB 인스턴스·실행 기반으로의 연결을 보인다.</desc>
+<rect width="1000" height="552" class="bg"/>
+
+<!-- 계층 zone -->
+<rect x="24" y="24" width="952" height="100" rx="8" class="zone"/>
+<rect x="36" y="16" width="88" height="16" class="mask"/>
+<text x="44" y="28" class="zk">비즈니스 계층</text>
+<rect x="24" y="140" width="952" height="228" rx="8" class="zone"/>
+<rect x="36" y="132" width="104" height="16" class="mask"/>
+<text x="44" y="144" class="zk">애플리케이션 계층</text>
+<rect x="24" y="384" width="952" height="96" rx="8" class="zone"/>
+<rect x="36" y="376" width="64" height="16" class="mask"/>
+<text x="44" y="388" class="zk">기술 계층</text>
+
+<!-- 연결선 -->
+<line x1="232" y1="208" x2="264" y2="208" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="488" y1="208" x2="456" y2="208" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="584" y1="288" x2="584" y2="240" class="ar" marker-end="url(#dg-arrow)"/>
+<path d="M 408,176 V 164 Q 408,156 416,156 H 736 Q 744,156 744,164 V 176" class="ar-a" marker-end="url(#dg-arrow-accent)"/>
+<line x1="312" y1="176" x2="312" y2="104" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="872" y1="176" x2="872" y2="104" class="ar-d" marker-end="url(#dg-arrow)"/>
+<line x1="248" y1="352" x2="248" y2="412" class="ar" marker-end="url(#dg-arrow)"/>
+<line x1="584" y1="352" x2="584" y2="412" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<line x1="808" y1="240" x2="808" y2="412" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+
+<!-- 라벨 -->
+<rect x="540" y="136" width="72" height="12" rx="2" class="mask"/>
+<text x="576" y="145" class="lm-a">M02→M15·M16</text>
+<rect x="272" y="144" width="32" height="16" rx="2" class="mask"/>
+<text x="288" y="156" class="lk">실현</text>
+<rect x="880" y="144" width="32" height="16" rx="2" class="mask"/>
+<text x="896" y="156" class="lk">실현</text>
+<rect x="256" y="374" width="64" height="16" rx="2" class="mask"/>
+<text x="288" y="386" class="lk">38 테이블</text>
+<rect x="592" y="374" width="48" height="16" rx="2" class="mask"/>
+<text x="616" y="386" class="lk">체험 팟</text>
+<rect x="816" y="300" width="32" height="16" rx="2" class="mask"/>
+<text x="832" y="312" class="lk">배포</text>
+
+<!-- 비즈니스 서비스 -->
+<rect x="264" y="48" width="416" height="56" rx="6" class="inp"/>
+<text x="472" y="72" class="n c">근거 있는 조사와 셋업 서비스</text>
+<text x="472" y="90" class="k c">사용자 · AI 에이전트 · 조직</text>
+<rect x="712" y="48" width="192" height="56" rx="6" class="inp"/>
+<text x="808" y="72" class="n c">엔진 판 운영 서비스</text>
+<text x="808" y="90" class="k c">서비스 운영자</text>
+
+<!-- 애플리케이션 모듈 묶음 -->
+<rect x="40" y="176" width="192" height="64" rx="6" class="box"/>
+<rect x="48" y="182" width="24" height="12" rx="2" class="tg"/>
+<text x="60" y="191" class="tag">RF</text>
+<text x="136" y="208" class="n c">조직 서가</text>
+<text x="136" y="226" class="m c">M13</text>
+
+<rect x="264" y="176" width="192" height="64" rx="6" class="mask"/>
+<rect x="264" y="176" width="192" height="64" rx="6" class="focal"/>
+<rect x="272" y="182" width="32" height="12" rx="2" class="tg-a"/>
+<text x="288" y="191" class="tag-a">CORE</text>
+<text x="360" y="208" class="n c">조사 엔진</text>
+<text x="360" y="226" class="m c">M02 M03 M04 M05 M07</text>
+
+<rect x="488" y="176" width="192" height="64" rx="6" class="box"/>
+<rect x="496" y="182" width="24" height="12" rx="2" class="tg"/>
+<text x="508" y="191" class="tag">AP</text>
+<text x="584" y="208" class="n c">서가와 학습</text>
+<text x="584" y="226" class="m c">M08 M09</text>
+
+<rect x="712" y="176" width="192" height="64" rx="6" class="box"/>
+<rect x="720" y="182" width="24" height="12" rx="2" class="tg"/>
+<text x="732" y="191" class="tag">AP</text>
+<text x="808" y="208" class="n c">엔진 판 운영</text>
+<text x="808" y="226" class="m c">M14 M15 M16</text>
+
+<rect x="40" y="288" width="416" height="64" rx="6" class="store"/>
+<rect x="48" y="294" width="32" height="12" rx="2" class="tg"/>
+<text x="64" y="303" class="tag">BASE</text>
+<text x="248" y="320" class="n c">공통 기반 — 전 모듈이 호출</text>
+<text x="248" y="338" class="k c">M01 계정·정책 · M06 사건 원장 · M17 게이트 기록</text>
+
+<rect x="488" y="288" width="192" height="64" rx="6" class="box"/>
+<rect x="496" y="294" width="24" height="12" rx="2" class="tg"/>
+<text x="508" y="303" class="tag">GE</text>
+<text x="584" y="320" class="n c">셋업</text>
+<text x="584" y="338" class="m c">M10 M11 M12</text>
+
+<!-- 기술 노드 -->
+<rect x="40" y="412" width="416" height="52" rx="6" class="store"/>
+<text x="248" y="434" class="n c">DB 인스턴스</text>
+<text x="248" y="452" class="m c">fogmap schema · 38 tables · 14 views</text>
+<rect x="488" y="412" width="416" height="52" rx="6" class="ext"/>
+<text x="696" y="434" class="n c">실행 기반</text>
+<text x="696" y="452" class="m c">docker · kubernetes · MLflow</text>
+
+<!-- 범례 -->
+<line x1="40" y1="500" x2="960" y2="500" class="rule"/>
+<text x="40" y="516" class="e">LEGEND</text>
+<rect x="40" y="528" width="16" height="12" rx="2" class="focal"/>
+<text x="64" y="539" class="lg">조율 중심 (M02)</text>
+<rect x="184" y="528" width="16" height="12" rx="2" class="box"/>
+<text x="208" y="539" class="lg">모듈 묶음</text>
+<rect x="296" y="528" width="16" height="12" rx="2" class="store"/>
+<text x="320" y="539" class="lg">공통·저장</text>
+<rect x="408" y="528" width="16" height="12" rx="2" class="inp"/>
+<text x="432" y="539" class="lg">비즈니스 서비스</text>
+<line x1="552" y1="534" x2="580" y2="534" class="ar" marker-end="url(#dg-arrow)"/>
+<text x="588" y="539" class="lg">호출 방향</text>
+<line x1="672" y1="534" x2="700" y2="534" class="ar-d" marker-end="url(#dg-arrow)"/>
+<text x="708" y="539" class="lg">실현</text>
+<line x1="760" y1="534" x2="788" y2="534" class="ar-l" marker-end="url(#dg-arrow-link)"/>
+<text x="796" y="539" class="lg">실행 기반 연결</text>
+</svg>
+</div>
+<p class="note"><b>읽는 법</b> — 화살표는 <b>호출하는 쪽 → 불리는 쪽</b>이다(SD_04 도면의 Serving 방향과 반대로 그렸다). 조사 엔진 묶음의 M02가 조율자로 범위안·수집·판정·묶음 모듈과 운영(M15 현행 판·M16 승인)을 부르고, 서가(M08→M02·M05·M07)·조직(M13→M02·M04·M05)·셋업(M10→M08, M12→M10·M11)이 조사 엔진 쪽으로 의존한다. 공통 기반 M01·M06·M17은 거의 모든 모듈이 부르지만 자신은 아무도 부르지 않아(예외 M01→M17 1건) 선을 생략했다. 순환 의존 0건, 테이블 38개 배타 소유. 언어 모델·자료원 등 외부 시스템 5종과 실현 화살표 일부(서가·셋업·조직 → 조사·셋업 서비스)는 생략했다.</p>
+</section>
+
+<section id="dgm-wbs">
+<h2>6. 구현 작업순서 — W-01~W-16 간트</h2>
+<p class="src"><b>근거:</b> IMPL_구현계획_DDBM캔버스 §7-1 작업 단위(예상 소요) · §7-2 작업 순서 도면(fork·의존) — 유형: Gantt(상대 일수 축)</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 764" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgm-wbs-title dgm-wbs-desc">
+<title id="dgm-wbs-title">FogMap 구현 작업순서 — W-01~W-16</title>
+<desc id="dgm-wbs-desc">작업 16개를 기반, 조사 본류, 셋업과 확장, 범위 3 네 단계로 묶어 의존 순서대로 누적 예상 소요일 위에 놓고, 본류 E2E W-14가 끝나는 30일째를 완료 판정 지점으로 보인다.</desc>
+<rect width="1000" height="764" class="bg"/>
+
+<!-- 단계 zone -->
+<rect x="12" y="72" width="976" height="144" rx="6" class="zone"/>
+<rect x="12" y="228" width="976" height="144" rx="6" class="zone"/>
+<rect x="12" y="384" width="976" height="224" rx="6" class="zone"/>
+<rect x="12" y="620" width="976" height="64" rx="6" class="zone"/>
+<text x="20" y="90" class="zk">기반</text>
+<text x="20" y="246" class="zk">조사 본류</text>
+<text x="20" y="402" class="zk">셋업·확장</text>
+<text x="20" y="638" class="zk">범위 3 · 6주차 여유 시</text>
+
+<!-- 축 -->
+<text x="240" y="52" class="lm">D0</text>
+<text x="330" y="52" class="lm">D5</text>
+<text x="420" y="52" class="lm">D10</text>
+<text x="510" y="52" class="lm">D15</text>
+<text x="600" y="52" class="lm">D20</text>
+<text x="690" y="52" class="lm">D25</text>
+<text x="780" y="52" class="lm-a">D30</text>
+<text x="870" y="52" class="lm">D35</text>
+<text x="960" y="52" class="lm">D40</text>
+<line x1="240" y1="64" x2="960" y2="64" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/>
+<line x1="240" y1="40" x2="240" y2="684" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/>
+<line x1="330" y1="64" x2="330" y2="684" class="grid"/>
+<line x1="420" y1="64" x2="420" y2="684" class="grid"/>
+<line x1="510" y1="64" x2="510" y2="684" class="grid"/>
+<line x1="600" y1="64" x2="600" y2="684" class="grid"/>
+<line x1="690" y1="64" x2="690" y2="684" class="grid"/>
+<line x1="870" y1="64" x2="870" y2="684" class="grid"/>
+<line x1="960" y1="64" x2="960" y2="684" class="grid"/>
+<line x1="780" y1="64" x2="780" y2="684" stroke="#bf4520" stroke-width="0.8" stroke-dasharray="4,3"/>
+
+<!-- 기반 -->
+<text x="20" y="121" class="n">W-01 환경·테스트 실행기</text>
+<rect x="240" y="104" width="36" height="24" rx="4" class="bar"/>
+<text x="284" y="120" class="m">2d · red 6</text>
+
+<text x="20" y="161" class="n">W-02·03 토큰 · DB 적용</text>
+<rect x="276" y="142" width="18" height="12" rx="3" class="bar"/>
+<rect x="276" y="158" width="36" height="12" rx="3" class="bar"/>
+<text x="320" y="160" class="m">1d · 2d · T-01~04</text>
+
+<text x="20" y="201" class="n">W-04 공통 모듈</text>
+<rect x="312" y="184" width="54" height="24" rx="4" class="bar"/>
+<text x="374" y="200" class="m">3d · M17 M01 M06</text>
+
+<!-- 조사 본류 -->
+<text x="20" y="277" class="n">W-05 대시보드 HOME</text>
+<rect x="366" y="260" width="36" height="24" rx="4" class="bar"/>
+<text x="410" y="276" class="m">2d · T-31</text>
+
+<text x="20" y="317" class="n">W-06→08 의뢰·수집·판정</text>
+<rect x="366" y="300" width="72" height="24" rx="4" class="bar"/>
+<rect x="438" y="300" width="72" height="24" rx="4" class="bar"/>
+<rect x="510" y="300" width="54" height="24" rx="4" class="bar"/>
+<text x="402" y="316" class="m c">06</text>
+<text x="474" y="316" class="m c">07</text>
+<text x="537" y="316" class="m c">08</text>
+<text x="572" y="316" class="m">4+4+3d · G1 G3</text>
+
+<text x="20" y="357" class="n">W-09 서가·선택 확정</text>
+<rect x="564" y="340" width="72" height="24" rx="4" class="bar"/>
+<text x="644" y="356" class="m">4d · G2</text>
+
+<!-- 셋업·확장 -->
+<text x="20" y="433" class="n">W-10 셋업·검사</text>
+<rect x="636" y="416" width="90" height="24" rx="4" class="bar"/>
+<text x="734" y="432" class="m">5d · G5</text>
+
+<text x="20" y="473" class="n">W-11 볼 곳 추가</text>
+<rect x="636" y="456" width="54" height="24" rx="4" class="bar"/>
+<text x="698" y="472" class="m">3d · G1</text>
+
+<text x="20" y="513" class="n">W-12 개념 카드</text>
+<rect x="636" y="496" width="36" height="24" rx="4" class="bar"/>
+<text x="680" y="512" class="m">2d · T-17</text>
+
+<text x="20" y="553" class="n">W-13 에이전트·운영 승인</text>
+<rect x="636" y="536" width="72" height="24" rx="4" class="bar"/>
+<text x="716" y="552" class="m">4d · G4</text>
+
+<text x="20" y="593" class="n" style="fill:#bf4520">W-14 본류 E2E·갱신 제안</text>
+<rect x="726" y="576" width="54" height="24" rx="4" class="mask"/>
+<rect x="726" y="576" width="54" height="24" rx="4" class="bar-a"/>
+<text x="788" y="592" class="m" style="fill:#bf4520">3d · T-32</text>
+
+<!-- 범위 3 -->
+<text x="20" y="669" class="n">W-15→16 체험·조직 서가</text>
+<rect x="780" y="652" width="54" height="24" rx="4" class="bar-o"/>
+<rect x="834" y="652" width="72" height="24" rx="4" class="bar-o"/>
+<text x="807" y="668" class="m c">15</text>
+<text x="870" y="668" class="m c">16</text>
+<text x="914" y="668" class="m">G6 G7</text>
+
+<!-- 범례 -->
+<line x1="40" y1="708" x2="960" y2="708" class="rule"/>
+<text x="40" y="724" class="e">LEGEND</text>
+<rect x="40" y="736" width="20" height="12" rx="3" class="bar"/>
+<text x="68" y="747" class="lg">작업 (예상 소요일)</text>
+<rect x="200" y="736" width="20" height="12" rx="3" class="bar-a"/>
+<text x="228" y="747" class="lg">완료 판정 — 본류 E2E</text>
+<rect x="384" y="736" width="20" height="12" rx="3" class="bar-o"/>
+<text x="412" y="747" class="lg">범위 3 (여유 시)</text>
+<rect x="536" y="736" width="20" height="12" rx="3" class="zone"/>
+<text x="564" y="747" class="lg">단계</text>
+<line x1="624" y1="742" x2="652" y2="742" stroke="#bf4520" stroke-width="0.8" stroke-dasharray="4,3"/>
+<text x="660" y="747" class="lg">D30 본류 완료선</text>
+</svg>
+</div>
+<p class="note"><b>읽는 법</b> — IMPL에 날짜가 없어 가로축은 <b>상대 일수</b>다. 각 막대의 길이는 §7-1의 예상 소요(일)이고, 시작점은 §7-2 작업 순서 도면의 의존(W-01 → W-02∥W-03 → W-04 → W-05∥[W-06→W-07→W-08] → W-09 → W-10∥W-11∥W-12∥W-13 → W-14 → W-15→W-16)을 따라 쌓았다. 한 사람이 순서대로 할 때의 누적 축이며, IMPL은 4~5명 병렬로 W-01~W-14를 4~5주, W-15·W-16을 6주차로 본다(합계 약 49인일). W-02·W-03과 W-06~W-08, W-15~W-16은 간트 예산(12행)에 맞춰 한 행에 묶었다. 막대 옆 표기는 통과시킬 게이트·테스트(T-xx)다.</p>
+</section>
+
+<footer>DGM_다이어그램디자인_DDBM캔버스 · 입력: UC_00 · SD_01 · SD_02 · SD_03 · SD_04 · IMPL (DDBM 캔버스 / FogMap) · diagram-design 기본 토큰(SD_05 없음) · system 글꼴 · 렌더 검증 미수행</footer>
+</div>
+</body>
+</html>

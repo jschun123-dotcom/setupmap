@@ -1,0 +1,49 @@
+[받기] 이미 받아 둠
+{
+ "mission": 2,
+ "channels": [
+  "channel_21",
+  "channel_22"
+ ],
+ "freq": "30s",
+ "window": 10,
+ "quantile": 0.999,
+ "train": [
+  "2000-01-01 00:00:00+00:00",
+  "2001-09-30 11:59:30+00:00"
+ ],
+ "test": [
+  "2001-09-30 12:00:00+00:00",
+  "2003-07-01 00:00:00+00:00"
+ ],
+ "test_samples": 1838881,
+ "test_events": 314,
+ "test_events_by_category": {
+  "Rare Event": 314
+ },
+ "windowed_iforest": {
+  "TP_e": 7,
+  "FN_e": 307,
+  "FP_e": 0,
+  "FP_t": 0,
+  "N_t": 1789315,
+  "Pr_e": 1.0,
+  "Rec_e": 0.0223,
+  "F0.5_e": 0.1023
+ },
+ "all_anomaly_reference": {
+  "TP_e": 314,
+  "FN_e": 0,
+  "FP_e": 0,
+  "FP_t": 1789315,
+  "N_t": 1789315,
+  "Pr_e": 0.0,
+  "Rec_e": 1.0,
+  "F0.5_e": 0.0
+ },
+ "seconds": {
+  "fetch": 0.0,
+  "model_and_score": 6.6
+ },
+ "note": "점수는 ESA-ADB 식 1·2를 이 예제에서 다시 구현한 것. 공식 평가 파이프라인(수정 TimeEval)과 숫자가 다를 수 있음"
+}

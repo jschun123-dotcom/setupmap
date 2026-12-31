@@ -1,0 +1,81 @@
+/* 학습 데이터 그 자체의 표 (이슈 #636): 화면 폭을 다 쓰고, 옆으로 밀어도 '쓴 것' 열이 남는다 */
+.learning { margin: var(--s-5) 0 var(--s-7); }
+.learning h2 { font-size: var(--t-2xl); margin: 0 0 var(--s-1); }
+.learning h2 span { color: var(--ink-2); font-weight: 400; margin-left: var(--s-2); }
+.learning .filters { margin: var(--s-4) 0; }
+.learning .filters select, .learning .filters input { width: auto; }
+.learning .filters input { min-width: 240px; }
+.learning .hint { max-width: none; }
+.learning .filters input { font: inherit; padding: 10px var(--s-3); border: 1px solid var(--edge); border-radius: var(--r-btn); background: var(--paper); color: var(--ink); }
+.learning .scroll { width: calc(100vw - 64px); margin-left: calc(50% - 50vw + 32px); max-height: 75vh; overflow: auto; border: 1px solid var(--mist); border-radius: var(--r-panel); }
+.learning table.plain { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+.learning thead th { position: sticky; top: 0; z-index: 2; background: var(--mist-2); border-bottom: 1px solid var(--edge); }
+.learning tbody th { font-weight: 400; color: var(--haze); }
+.learning .goal { width: 340px; max-width: 340px; }
+.learning .goal summary { cursor: pointer; }
+.learning .goal details:not([open]) summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.learning .goal p { white-space: pre-line; margin: var(--s-1) 0; }
+.learning .item { max-width: 200px; font-weight: 700; position: sticky; left: 0; z-index: 1; background: var(--paper); border-right: 1px solid var(--mist); }
+.learning thead .item { z-index: 3; background: var(--mist-2); }
+.learning .feature { width: 124px; max-width: 124px; }
+.learning .feature small { display: block; font-weight: 400; color: var(--haze); font-size: var(--t-xs); line-height: 1.35; }
+.learning td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.learning .one { color: var(--pine); }
+.learning .zero { color: var(--haze); }
+.learning [aria-busy="true"] { opacity: .6; }
+
+/* 데이터 변화 한 화면 (강의안 5쪽의 짜임) */
+.data-change > h1 { font-size: var(--t-3xl); }
+.learning .sechead { align-items: center; }
+.learning .views { margin-top: var(--s-4); }
+.learning .views [aria-pressed="true"], .learning .filters [aria-pressed="true"] { background: var(--pine-2); border-color: var(--pine); }
+.learning > .panel { margin: var(--s-4) 0; }
+.learning .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 var(--s-4); }
+.learning .cells .wide { grid-column: 1 / -1; }
+.learning .turned { color: var(--amber); }
+.learning .stop { color: var(--slate); }
+.learning .exam { color: var(--haze); background: var(--slate-2); }
+.learning .picked { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--mist); }
+.learning > .hold { margin: var(--s-4) 0; }
+.learning .stuck { border-color: var(--rust); color: var(--ink); }
+.saving { border-top: 2px solid var(--ink); margin: calc(-1 * var(--s-5)) 0 var(--s-7); padding-top: var(--s-4); }
+.saving > p:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: 0; }
+.why-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: var(--s-4) 0; }
+.why-row input { flex: 1 1 280px; max-width: 520px; font: inherit; padding: 10px var(--s-3); border: 1px solid var(--edge); border-radius: var(--r-btn); background: var(--paper); color: var(--ink); }
+.why-row > :last-child { margin-left: auto; }
+.learning table[aria-label="웹에서 더한 줄"] { width: 100%; }
+.learning table[aria-label="웹에서 더한 줄"] td:first-child { width: 44px; }
+.learning table[aria-label="웹에서 더한 줄"] .goal { width: 50%; max-width: none; }
+.learning table[aria-label="웹에서 더한 줄"] td br { display: none; }
+.learning table[aria-label="웹에서 더한 줄"] td .quiet { margin-left: var(--s-3); }
+.learning .narrow { width: auto; margin-left: 0; margin-bottom: var(--s-3); }
+.learning .scroll + .acts { margin-top: var(--s-3); }
+
+.learning .goals summary { cursor: pointer; font-size: var(--t-s); }
+.learning .goals dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); grid-auto-flow: row; gap: 0 var(--s-4); margin: var(--s-1) 0; }
+.learning .goals dt { color: var(--haze); font-size: var(--t-xs); }
+.learning .goals dd { margin: 0 0 var(--s-2); white-space: pre-line; overflow-wrap: anywhere; }
+
+/* 거른 줄의 요약: 막대의 길이는 줄 수, 진한 부분은 라벨 1. 값은 모두 글로도 적는다 */
+.learning .summary { margin: var(--s-4) 0; }
+.learning .summary .both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--s-3) var(--s-7); }
+.learning .shares { list-style: none; margin: 0; padding: 0; }
+.learning .shares li { display: grid; grid-template-columns: 84px minmax(60px, 1fr) auto; align-items: center; gap: var(--s-3); padding: 2px 0; font-size: var(--t-s); }
+.learning .shares .num { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.learning .shares i, .learning .shares b { display: block; height: 10px; border-radius: 0 4px 4px 0; }
+.learning .shares i { background: var(--mist); min-width: 2px; }
+.learning .shares b { background: var(--pine); }
+.learning .filters label input { min-width: 0; }
+.learning .sorter { all: unset; cursor: pointer; font-weight: inherit; }
+.learning .sorter:hover { text-decoration: underline; }
+.learning .sorter:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
+.learning .doubt { display: block; color: var(--amber); font-size: var(--t-xs); white-space: nowrap; }
+
+/* 목적 글별로 묶어 보기(이슈 #657) */
+.learning .goals { list-style: none; margin: var(--s-3) 0; padding: 0; border-top: 1px solid var(--mist); }
+.learning .goals > li { padding: var(--s-3) 0; border-bottom: 1px solid var(--mist); min-width: 0; }
+.learning .goals > li > button { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.learning .goals > li > button b::before { content: "▸ "; }
+.learning .goals > li > button[aria-expanded="true"] b::before { content: "▾ "; }
+.learning .goals > li > p { max-width: none; margin: var(--s-1) 0 0; }
+.learning .goals .scroll { width: 100%; margin: var(--s-2) 0 0; }

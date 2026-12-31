@@ -1,0 +1,14 @@
+# 학습기 설정. 이 파일을 바꾸면 변화 종류가 model 이 되어 다시 학습한다.
+# 피처와 분류기를 여기서만 고른다. 릴리스마다 넣을 값은 ../deploy/judge_releases.md 의 '게이트와 R1의 값'과 '무엇을 바꾸나'.
+learner: lgbm            # logreg(로지스틱 회귀), lda(선형 판별 분석), mlp(작은 신경망), lgbm(LightGBM 의 순서 매기기, XE-NDCG). 새 분류기는 train.py 의 LEARNERS 와 app/model.py 의 SCORES 에 하나씩 더함
+# R4 재도전(판 0.1.7): 결정 081의 아홉 + 쓴 연구 프로필 유사도 두 칸(users_mean, users_max). R1~R3 은 [name, near20r]. 비어 있으면 학습하지 않음. 고를 수 있는 이름은 app/model.py 의 FEATURES
+features: [name, near20r, broad_task, broad_data, line3, broad_result, popular, recent, desc, users_mean, users_max]
+seed: 0                  # 일부러 비우는 줄 뽑기와 신경망의 처음 값. 같은 씨앗이면 같은 모델
+blank: 0.2               # 가르칠 때 이 비율만큼 '없음'으로 비움. 처음 보는 후보에 버티게
+params:                  # lgbm: 견준 설정 그대로(eval/judge_candidates/candidate.py). 분류기마다의 칸은 train.py 의 LEARNERS
+  trees: 400
+  learning_rate: 0.0317
+  leaves: 4              # 나무 하나의 잎
+  least: 200             # 잎 하나에 드는 줄의 최소
+  l2: 3.05
+  share: 0.8             # 나무마다 쓰는 줄의 비율

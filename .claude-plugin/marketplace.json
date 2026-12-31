@@ -1,0 +1,7 @@
+{
+  "name": "fogmap",
+  "owner": {"name": "FogMap"},
+  "plugins": [
+    {"name": "fogmap", "source": "./plugin", "description": "만들고 싶은 것을 말하면 필요한 방법·데이터·도구를 찾아 고른 이유와 함께 지도와 셋업으로"}
+  ]
+}

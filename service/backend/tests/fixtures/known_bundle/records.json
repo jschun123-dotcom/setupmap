@@ -1,0 +1,66 @@
+{
+  "slots": {"1": "데이터", "2": "라이브러리", "3": "인프라"},
+  "candidates": [
+    {"candidate_id": 1, "slot_id": 1, "first_scope_id": 1, "cand_name": "a", "origin": "search", "generality": "general", "item_key": "a", "created_at": "2026-12-01T01:00:00"},
+    {"candidate_id": 2, "slot_id": 1, "first_scope_id": 1, "cand_name": "b", "origin": "search", "generality": "general", "item_key": "b", "created_at": "2026-12-01T01:00:00"},
+    {"candidate_id": 3, "slot_id": 2, "first_scope_id": 1, "cand_name": "c", "origin": "search", "generality": "general", "item_key": "c", "created_at": "2026-12-01T01:00:00"},
+    {"candidate_id": 4, "slot_id": 3, "first_scope_id": 1, "cand_name": "d", "origin": "search", "generality": "general", "item_key": "d", "created_at": "2026-12-01T01:00:00"},
+    {"candidate_id": 5, "slot_id": 2, "first_scope_id": 1, "cand_name": "e", "origin": "other_tool", "generality": "general", "item_key": "e", "created_at": "2026-12-01T03:00:00"},
+    {"candidate_id": 6, "slot_id": 3, "first_scope_id": 2, "cand_name": "f", "origin": "search", "generality": "general", "item_key": "f", "created_at": "2026-12-02T01:00:00"},
+    {"candidate_id": 7, "slot_id": 3, "first_scope_id": 2, "cand_name": "g", "origin": "search", "generality": "general", "item_key": "g", "created_at": "2026-12-02T01:00:00"}
+  ],
+  "events": [
+    {"event_id": 1, "scope_id": 1, "candidate_id": 1, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 2, "scope_id": 1, "candidate_id": 2, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 3, "scope_id": 1, "candidate_id": 3, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 4, "scope_id": 1, "candidate_id": 4, "event_kind": "collect", "occurred_at": "2026-12-01T01:00:00", "reason": null},
+    {"event_id": 5, "scope_id": 1, "candidate_id": 1, "event_kind": "open", "occurred_at": "2026-12-01T02:00:00", "reason": null},
+    {"event_id": 6, "scope_id": 1, "candidate_id": 2, "event_kind": "open", "occurred_at": "2026-12-01T02:00:00", "reason": null},
+    {"event_id": 7, "scope_id": 1, "candidate_id": 2, "event_kind": "open", "occurred_at": "2026-12-01T02:00:00", "reason": null},
+    {"event_id": 8, "scope_id": 1, "candidate_id": 4, "event_kind": "open", "occurred_at": "2026-12-01T02:00:00", "reason": null},
+    {"event_id": 9, "scope_id": 1, "candidate_id": 5, "event_kind": "reopen", "occurred_at": "2026-12-01T03:00:00", "reason": "다른 도구 목록에서 되살림"},
+    {"event_id": 10, "scope_id": 1, "candidate_id": 5, "event_kind": "open", "occurred_at": "2026-12-01T04:00:00", "reason": null},
+    {"event_id": 11, "scope_id": 2, "candidate_id": 6, "event_kind": "collect", "occurred_at": "2026-12-02T01:00:00", "reason": null},
+    {"event_id": 12, "scope_id": 2, "candidate_id": 7, "event_kind": "collect", "occurred_at": "2026-12-02T01:00:00", "reason": null},
+    {"event_id": 13, "scope_id": 2, "candidate_id": 6, "event_kind": "open", "occurred_at": "2026-12-02T02:00:00", "reason": null},
+    {"event_id": 14, "scope_id": 2, "candidate_id": 7, "event_kind": "open", "occurred_at": "2026-12-02T02:00:00", "reason": null}
+  ],
+  "other_tool_results": [
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "a"},
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "c"},
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "d"},
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "e"},
+    {"tool_alias": "도구 1", "run_no": 1, "item_key": "f"},
+    {"tool_alias": "도구 2", "run_no": 1, "item_key": "a"},
+    {"tool_alias": "도구 2", "run_no": 1, "item_key": "f"}
+  ],
+  "bundles": [
+    {
+      "version_no": 1,
+      "scope_id": 1,
+      "included_slots": [1, 2],
+      "created_at": "2026-12-01T12:00:00",
+      "scope_items": [
+        {"revision_no": 1, "item_no": 1, "slot_id": 1, "site_name": "데이터 사이트", "link_url": "https://data.example"},
+        {"revision_no": 1, "item_no": 2, "slot_id": 2, "site_name": "이름만 아는 곳 0", "link_url": null},
+        {"revision_no": 2, "item_no": 1, "slot_id": 1, "site_name": "데이터 사이트", "link_url": "https://data.example"},
+        {"revision_no": 2, "item_no": 2, "slot_id": 2, "site_name": "라이브러리 사이트", "link_url": "https://lib.example"},
+        {"revision_no": 2, "item_no": 3, "slot_id": 1, "site_name": "이름만 아는 곳 1", "link_url": null},
+        {"revision_no": 2, "item_no": 4, "slot_id": 2, "site_name": "이름만 아는 곳 2", "link_url": ""}
+      ]
+    },
+    {
+      "version_no": 2,
+      "scope_id": 2,
+      "included_slots": [1, 2, 3],
+      "created_at": "2026-12-02T12:00:00",
+      "scope_items": [
+        {"revision_no": 1, "item_no": 1, "slot_id": 1, "site_name": "데이터 사이트", "link_url": "https://data.example"},
+        {"revision_no": 1, "item_no": 2, "slot_id": 2, "site_name": "라이브러리 사이트", "link_url": "https://lib.example"},
+        {"revision_no": 1, "item_no": 3, "slot_id": 1, "site_name": "이름만 아는 곳 1", "link_url": null},
+        {"revision_no": 1, "item_no": 4, "slot_id": 2, "site_name": "이름만 아는 곳 2", "link_url": ""},
+        {"revision_no": 1, "item_no": 5, "slot_id": 3, "site_name": "인프라 사이트", "link_url": "https://infra.example"}
+      ]
+    }
+  ]
+}

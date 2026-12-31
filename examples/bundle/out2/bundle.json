@@ -1,0 +1,144 @@
+{
+ "format": 2,
+ "bundle": "예시 관측 자료와 화면 묶음",
+ "version": 1,
+ "project": "예시 프로젝트(지어낸 기록)",
+ "runs": [
+  "example-bundle",
+  "example-bundle-2"
+ ],
+ "record_files": [
+  "record.jsonl",
+  "record2.jsonl"
+ ],
+ "status": "draft",
+ "status_note": "뜨는지 검사(G8)를 하지 않아 draft",
+ "created_at": "2026-12-16T09:00:00+09:00",
+ "proof": "proof.json",
+ "guide": "GUIDE.md",
+ "components": [
+  {
+   "component_no": 1,
+   "name": "관측 자료 받는 스크립트",
+   "kind": "tool",
+   "form": "data_script",
+   "pick": {
+    "run": "example-bundle",
+    "seq": 18,
+    "item": 1
+   },
+   "source": {
+    "url": "https://example.org/observatory/fetch",
+    "grade": "official"
+   },
+   "run": {
+    "service": "obs-fetch",
+    "image": "ghcr.io/example/obs-fetch:1.4.2",
+    "command": [
+     "python",
+     "fetch.py",
+     "--out",
+     "/data"
+    ],
+    "env": [
+     "OBS_API_KEY"
+    ],
+    "volumes": [
+     {
+      "name": "obs-data",
+      "target": "/data"
+     }
+    ],
+    "origin": {
+     "url": "https://ghcr.io/v2/example/obs-fetch/tags/list",
+     "seen": "2026-12-16"
+    }
+   },
+   "use": "띄우면 obs-data 저장 공간의 /data에 오늘 자료를 받음",
+   "confirmed": "받은 자료를 지우지 않으려면 저장 공간이 필요함을 공식 문서에서 확인(지어낸 예)"
+  },
+  {
+   "component_no": 2,
+   "name": "자료 검색 MCP 서버",
+   "kind": "tool",
+   "form": "mcp_server",
+   "pick": {
+    "run": "example-bundle",
+    "seq": 19,
+    "item": 2
+   },
+   "source": {
+    "url": "https://example.org/community/search-mcp",
+    "grade": "community"
+   },
+   "run": {
+    "service": "search-mcp",
+    "image": "ghcr.io/example/search-mcp:0.9.0",
+    "ports": [
+     "8765:8765"
+    ],
+    "env": [
+     "SEARCH_TOKEN"
+    ],
+    "profile": "search",
+    "origin": {
+     "url": "https://ghcr.io/v2/example/search-mcp/tags/list",
+     "seen": "2026-12-16"
+    }
+   },
+   "use": "에이전트 설정에 http://localhost:8765 를 MCP 서버로 넣음"
+  },
+  {
+   "component_no": 3,
+   "name": "별 위치 계산 라이브러리",
+   "kind": "tool",
+   "form": "library",
+   "pick": {
+    "run": "example-bundle-2",
+    "seq": 11,
+    "item": 1
+   },
+   "source": {
+    "url": "https://example.org/libs/star-calc",
+    "grade": "official"
+   },
+   "package": {
+    "registry": "npm",
+    "name": "star-calc",
+    "version": "2.1.0",
+    "origin": {
+     "url": "https://registry.npmjs.org/star-calc/2.1.0",
+     "seen": "2026-12-16"
+    }
+   },
+   "use": "화면 코드에서 import로 불러 별 위치를 계산"
+  },
+  {
+   "component_no": 4,
+   "name": "출처 기록 스킬",
+   "kind": "general_skill",
+   "repo_path": "skills/example-skill",
+   "source": {
+    "grade": "unverified"
+   },
+   "use": "files/skills/example-skill 폴더를 에이전트 스킬 위치에 복사",
+   "files": [
+    "files/skills/example-skill/SKILL.md"
+   ]
+  },
+  {
+   "component_no": 5,
+   "name": "예시 분야 부품",
+   "kind": "domain_pack",
+   "repo_path": "docs/research/분야부품_예시.md",
+   "source": {
+    "grade": "unverified"
+   },
+   "use": "files/packs 문서를 조사 때 분야 부품으로 읽음",
+   "files": [
+    "files/packs/분야부품_예시.md"
+   ]
+  }
+ ],
+ "warnings": []
+}

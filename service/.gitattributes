@@ -1,0 +1,4 @@
+# 디자인 사이트가 준 사본과 사람이 쓴 의도 문서: 바이트 그대로 보관(줄끝 변환·공백 검사 안 함, 이슈 #230)
+design/** -text -whitespace
+Intent-*.md -text -whitespace
+judge/Makefile text eol=lf

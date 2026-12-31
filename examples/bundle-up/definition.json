@@ -1,0 +1,20 @@
+{
+ "format": 2,
+ "bundle": "띄우기 검사용 작은 묶음",
+ "version": 1,
+ "project": "예시 프로젝트(지어낸 조사 기록, 이미지는 실제)",
+ "run": "example-bundle-up",
+ "components": [
+  {
+   "name": "whoami 시험 서버",
+   "kind": "tool",
+   "form": "app",
+   "pick": {"seq": 7, "item": 1},
+   "source": {"url": "https://github.com/traefik/whoami", "grade": "official"},
+   "run": {"service": "whoami", "image": "traefik/whoami:v1.12.0",
+           "origin": {"url": "https://hub.docker.com/v2/repositories/traefik/whoami/tags/v1.12.0", "seen": "2026-12-16"}},
+   "use": "같은 네트워크에서 http://whoami/health 로 건강 확인(호스트 포트는 열지 않음)",
+   "confirmed": "기본 포트 80과 /health 주소를 저장소 README에서 확인"
+  }
+ ]
+}

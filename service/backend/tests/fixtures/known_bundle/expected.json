@@ -1,0 +1,9 @@
+{
+  "records.json": [
+    {"version_no": 1, "seen": 3, "overlap": 2, "outside": 1, "route_a": 4, "route_b": 5, "common_found": 3, "status": "estimated", "value": 1, "low": 0, "high": 3, "name_only": 2},
+    {"version_no": 2, "seen": 6, "overlap": 4, "outside": 2, "route_a": 6, "route_b": 5, "common_found": 4, "status": "estimated", "value": 0, "low": 0, "high": 2, "name_only": 2}
+  ],
+  "no_common.json": [
+    {"version_no": 1, "seen": 1, "overlap": 0, "outside": 1, "route_a": 2, "route_b": 1, "common_found": 0, "status": "not_estimable", "value": null, "low": null, "high": null, "name_only": 0}
+  ]
+}

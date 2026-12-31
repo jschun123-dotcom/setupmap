@@ -1,0 +1,62 @@
+{
+ "layer": "space",
+ "title": "우주",
+ "explain": "우주 프로젝트에 거의 늘 쓰지만 다른 분야에서는 드문 것",
+ "packages": [
+  {
+   "name": "astropy",
+   "does": "천문 계산과 자료 형식",
+   "why": "우리가 본 공개 저장소 71곳 중 22곳이 쓰고, 공개 내려받기 1957위"
+  },
+  {
+   "name": "corner",
+   "does": "추정값 분포 그림",
+   "why": "우리가 본 공개 저장소 71곳 중 8곳이 쓰고, 공개 내려받기 4760위"
+  },
+  {
+   "name": "emcee",
+   "does": "값 추정(MCMC)",
+   "why": "우리가 본 공개 저장소 71곳 중 5곳이 쓰고, 공개 내려받기 3673위"
+  }
+ ],
+ "locked": [
+  {
+   "name": "astropy",
+   "version": "8.0.3",
+   "sha256": [
+    "817043eec088715251c935a913c81cebe06e7937d7b3eea1ff3844839641836c",
+    "9ca5ea49d7146fdbf53bb9052a01362f33314a102d8af412874c14e935a7e9ee"
+   ]
+  },
+  {
+   "name": "astropy-iers-data",
+   "version": "0.2026.12.21.0.35.56",
+   "sha256": [
+    "4f312cdffd8fb8c238539dded4dafa1c5b5ef5209a3375071889f471855e02ef"
+   ]
+  },
+  {
+   "name": "corner",
+   "version": "2.3.0",
+   "sha256": [
+    "f93f0a4d77ff6852d6ddc80a6a99038117be64e3b5b49d96a82c9f5974cce126"
+   ]
+  },
+  {
+   "name": "emcee",
+   "version": "3.1.6",
+   "sha256": [
+    "f2d63752023bdccf744461450e512a5b417ae7d28f18e12acd76a33de87580cb"
+   ]
+  },
+  {
+   "name": "pyerfa",
+   "version": "2.0.1.5",
+   "sha256": [
+    "0e43c7194e3242083f2350b46c09fd4bf8ba1bcc0ebd1460b98fc47fe2389906",
+    "b0603e8e1b839327d586c8a627cdc634b795e18b007d84f0cda5500a0908254e"
+   ]
+  }
+ ],
+ "locked_on": "2026-12-22"
+}

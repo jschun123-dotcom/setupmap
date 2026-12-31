@@ -1,0 +1,583 @@
+{
+ "counts": {
+  "slots": 18,
+  "kinds": 10,
+  "places": 344,
+  "fields": 6,
+  "rows": 38094,
+  "studies": 2446
+ },
+ "runs": [
+  {
+   "title": "흩어진 운동 기록 모아 보기",
+   "asked": "달리기와 자전거 기록이 시계와 휴대전화 앱 여러 곳에 흩어져 있어요. 기록 파일(GPX)을 내 컴퓨터에 모아 지도에 길을 그리고, 거리와 속도가 달마다 어떻게 변하는지 보고 싶어요. 운동한 곳이 드러나니 바깥 회사에는 맡기기 싫고, 무료였으면 해요.",
+   "date": "2026-12-24",
+   "model": "Sonnet 5.6",
+   "seconds": 431,
+   "found": 33,
+   "read": 21,
+   "picked": 9,
+   "picks": [
+    {
+     "slot": "알고리즘·모델·연구 방법",
+     "items": [
+      {
+       "name": "Krumm, Trajectory Preprocessing(평균·중앙값·칼만·입자 필터)",
+       "reason": "거리·속도가 튀면 쓸 잡음 필터의 선택지",
+       "quoted": false
+      },
+      {
+       "name": "겹치는 시간으로 중복 운동 가려내기",
+       "reason": "시계와 휴대전화가 같은 운동을 두 번 남기는 것을 직접 걸러야 함",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "다른 분야의 같은 원리·비AI 해결책",
+     "items": [
+      {
+       "name": "NIST 통계 안내서(평활·이상값)",
+       "reason": "통계의 이동평균으로 달마다의 흔들림을 걷어 추세를 봄",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "데이터",
+     "items": [
+      {
+       "name": "Garmin Connect 전체 자료 내려받기",
+       "reason": "Garmin 기록을 GPX 로 한꺼번에 가져오는 길의 단서(오래된 글)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "라이브러리",
+     "items": [
+      {
+       "name": "gpxpy",
+       "reason": "월별 거리·속도를 내 방식으로 셈하고 앱의 숫자를 맞춰 봄",
+       "quoted": false
+      },
+      {
+       "name": "folium",
+       "reason": "앱 없이도 길을 지도 HTML 로 그릴 수 있음. 바깥 타일은 끌 것",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "비슷한 서비스·선례",
+     "items": [
+      {
+       "name": "workout-tracker",
+       "reason": "직접 띄우는 무료 웹 앱으로 GPX 를 올려 지도와 통계를 봄. offline 설정으로 주소 찾기 요청을 끌 수 있음",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "라이선스·비용·보안",
+     "items": [
+      {
+       "name": "tile.openstreetmap.org 이용 규칙",
+       "reason": "배경 지도를 쓸 때 지킬 규칙과 바깥으로 나가는 요청을 알려 줌",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "꼭 알아야 할 개념",
+     "items": [
+      {
+       "name": "GPX 1.1 형식 문서(topografix)",
+       "reason": "어떤 GPX 가 속도를 구할 수 있는지 가르는 형식 지식",
+       "quoted": false
+      }
+     ]
+    }
+   ],
+   "lost": [
+    {
+     "name": "FitTrackee",
+     "reason": "PostgreSQL·PostGIS 가 필요해 한 사람용으로는 손이 더 감"
+    },
+    {
+     "name": "궤적 전처리 정리 논문(MDPI Electronics 2025)",
+     "reason": "범위가 넓은 문헌고찰이라 개인 도구에 바로 옮길 것이 적음"
+    },
+    {
+     "name": "Protomaps 배경 지도 파일 내려받기",
+     "reason": "앱에 이 파일을 붙이는 방법을 확인 못 함. 배경 타일도 밖에 요청하기 싫으면 다시 볼 것"
+    }
+   ],
+   "out": {
+    "unpicked": 4,
+    "useless": 5,
+    "failed": 5,
+    "dropped": 7
+   }
+  },
+  {
+   "title": "위성 원격 측정의 이상 찾기",
+   "asked": "상황: 우주 기관 위성의 원격 측정 자료(여러 채널의 시계열과 이상 구간 표시)가 공개 벤치마크로 나와 있다. 우주와 시계열 이상 탐지를 잘 모른다. 하고 싶은 것: 이 자료로 이상 구간을 찾아내는 모델을 만들어 점수를 내 보고 싶다. 되면 좋은 것: 노트북 한 대(CPU)에서 돌고, 평가 기준에 맞춰 기준선 점수를 낼 수 있는 출발점.",
+   "date": "2026-12-21",
+   "model": "Opus 5.5",
+   "seconds": 1080,
+   "found": 160,
+   "read": 19,
+   "picked": 8,
+   "picks": [
+    {
+     "slot": "알고리즘·모델·연구 방법",
+     "items": [
+      {
+       "name": "Isolation Forest(창 단위)",
+       "reason": "공식 표 4의 기준 방법 가운데 CPU에서 가장 가볍고, 미션2 가벼운 묶음 0.949로 단순 방법 중 가장 높음. Telemanom보다 학습이 빠름",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "데이터",
+     "items": [
+      {
+       "name": "ESA-ADB 자료(ESA Anomalies Dataset, 미션1·2)",
+       "reason": "목적의 '우주 기관 위성, 여러 채널, 이상 구간 표시'에 그대로 맞고 가입 없이 받으며, 범위 요청으로 채널 몇 개만 받아 CPU 노트북에서 돌릴 수 있음(OPS-SAT 41보다 긴 연속 시계열)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "라이브러리",
+     "items": [
+      {
+       "name": "scikit-learn",
+       "reason": "IsolationForest를 직접 제공, PyOD보다 의존이 적음",
+       "quoted": false
+      },
+      {
+       "name": "pandas",
+       "reason": "채널 피클 열기와 30초 간격 다시 뽑기(마지막 값 유지)를 맡음",
+       "quoted": false
+      },
+      {
+       "name": "numpy",
+       "reason": "창 만들기와 분위수 임계 계산을 맡음",
+       "quoted": false
+      },
+      {
+       "name": "python 공식 컨테이너 이미지(3.12 slim)",
+       "reason": "쿠버네티스 파드에서 예제를 돌릴 바탕(파이썬 3.12, 도커 없는 서버에서 공개 이미지로 띄움)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "평가지표·기준선",
+     "items": [
+      {
+       "name": "corrected event-wise F0.5 지표(ESA-ADB 평가)",
+       "reason": "ESA-ADB가 운영자 우선순위 1로 정한 지표, '모두 이상'으로 내는 답을 0점으로 걸러 냄",
+       "quoted": false
+      },
+      {
+       "name": "DMLR v03-23 논문",
+       "reason": "지표 식(식 1·2)과 기준 방법 점수 표(표 4)를 주어, 예제 점수를 공식 기준과 견줄 수 있게 함",
+       "quoted": false
+      }
+     ]
+    }
+   ],
+   "lost": [
+    {
+     "name": "ESA-ADB 코드 저장소(kplabs-pl/ESA-ADB)",
+     "reason": "전체 재현에 RAM 64GB(최소 32GB)·GPU·디스크 512GB·전처리 몇 시간이 필요해 '노트북 한 대 CPU' 요구에 어긋남. 점수를 공식과 맞출 때 다음 단계로"
+    },
+    {
+     "name": "PyOD",
+     "reason": "같은 IsolationForest를 쓰는데 PyOD 3은 numba·matplotlib까지 깔림"
+    },
+    {
+     "name": "Telemanom(소프트웨어)",
+     "reason": "Keras/TensorFlow로 채널마다 LSTM을 학습해 CPU에서 느리고, 원판은 ESA 자료 형식이 아니라 SMAP·MSL용"
+    }
+   ],
+   "out": {
+    "unpicked": 7,
+    "useless": 1,
+    "skipped": 69,
+    "dropped": 72
+   }
+  },
+  {
+   "title": "달 지진을 3D 달 위에 보이기",
+   "asked": "옛날 달 탐사 때 잰 달 지진 기록을 3D 달 위에 보여 주는 웹을 만들고 싶다.",
+   "date": "2026-12-17",
+   "model": "Opus 5.5",
+   "seconds": 1003,
+   "found": 79,
+   "read": 38,
+   "picked": 31,
+   "picks": [
+    {
+     "slot": "알고리즘·모델·연구 방법",
+     "items": [
+      {
+       "name": "사건–위치 잇기(levent 군집 번호를 Nakamura 2005 위치표에 연결)",
+       "reason": "학습 모델 자리가 없어 방법 자리의 첫째는 사건–위치 잇기. 깊은 달 지진(T2=A)을 군집 번호 N2로 ‘nakamura_2005_dm_locations.csv’ 위치표에 이어야 3D에 찍힘. 위치를 새로 푸는 것보다 간단하고 출처가 분명함",
+       "quoted": false
+      },
+      {
+       "name": "위치 없는 사건은 관측소 진폭·시간축으로만 보이기",
+       "reason": "위치 없는 사건(운석 충돌 C 등)은 점을 지어내지 않고 관측소별 진폭·시간 막대그래프로 보임",
+       "quoted": false
+      },
+      {
+       "name": "위도·경도·깊이 → 3D 좌표(r = 1737.4 km − 깊이)",
+       "reason": "위도·경도·깊이를 3D 좌표로(r = 1737.4 km − 깊이). ‘NASA SVS CGI Moon Kit’ 고도 지도와 같은 기준",
+       "quoted": false
+      },
+      {
+       "name": "ME 좌표계·동경(+)으로 경도 통일",
+       "reason": "모든 좌표를 ME 좌표계·동경 기준으로 통일(LROC 0–360과 목록 −180~180, 질감 0° 가운데)",
+       "quoted": false
+      },
+      {
+       "name": "사건 시각 풀기(두 자리 연도+연중 일+HHMM)",
+       "reason": "두 자리 연도+연중 일+시분을 UTC 시각으로 푸는 규칙(E=9999 처리 포함). 시간축과 파형 자르기를 맡음",
+       "quoted": false
+      },
+      {
+       "name": "위치 오차(Lat_err·Long_err·Depth_err)를 오차 막대·타원으로 그리기",
+       "reason": "오차 열로 오차 막대·타원을 그리고 Assumed=Y(깊이 가정)를 따로 표시. 점만 찍어 생기는 오해를 막음",
+       "quoted": false
+      },
+      {
+       "name": "파형 다듬기(−1 채움값 가리기, 시각 보정, 미리 잘라 두기)",
+       "reason": "파형 다듬기(−1 가리기, ATT 시각 보정, 성분별 시각 이동, 미리 잘라 웹용 조각 만들기)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "데이터",
+     "items": [
+      {
+       "name": "Apollo Seismic Data PDS4 묶음(urn-nasa-pds-apollo_pse)",
+       "reason": "점을 눌렀을 때 보일 파형의 원자료(시각 오류를 바로잡은 새 보관본 miniSEED, 가입 없이 받음)",
+       "quoted": false
+      },
+      {
+       "name": "Nunn et al. 2022, A New Archive of Apollo's Lunar Seismic Data (PSJ)",
+       "reason": "‘Apollo Seismic Data PDS4 묶음’ 파형의 설명서이자 인용 대상(CC BY 4.0). 바로잡은 것과 사용자가 처리할 것을 알려 줌",
+       "quoted": false
+      },
+      {
+       "name": "NASA SVS CGI Moon Kit(LROC 색 지도+LOLA 고도 지도)",
+       "reason": "3D 달의 겉(lroc_color_2k.jpg)과 굴곡(ldem_4/16.tif, 기준 반지름 1737.4 km)을 맡음. 웹에 맞는 작은 판이 있음",
+       "quoted": false
+      },
+      {
+       "name": "LROC 2016 Coordinates of Human Features(ALSEP 좌표 표)",
+       "reason": "관측소(Apollo 11·12·14·15·16 PSE) 위치를 ME 좌표계로 실측한 값. 관측소 표시와 검증 기준을 맡음",
+       "quoted": false
+      },
+      {
+       "name": "nakamura_2005_dm_locations.csv(깊은 달 지진 둥지 위치표)",
+       "reason": "깊은 달 지진 군집 106개의 위도·경도·깊이·오차를 맡음(사건 목록에 없는 위치)",
+       "quoted": false
+      },
+      {
+       "name": "nakamura_1979_sm_locations.csv(얕은 달 지진 위치표)",
+       "reason": "얕은 달 지진 28개의 시각·위치·규모를 맡음",
+       "quoted": false
+      },
+      {
+       "name": "levent.1008weber.csv(Nakamura 사건 목록 확장판)",
+       "reason": "1969–1977 전체 사건 13,057줄의 시각·종류·관측소별 진폭이 한 표에 있어 시간축·거르기의 뼈대가 됨. 원 보고서나 Exabyte 목록과 달리 기계가 바로 읽음",
+       "quoted": false
+      },
+      {
+       "name": "nakamura_1983_ai_locations.csv(인공 충돌 위치표)",
+       "reason": "위치를 아는 인공 충돌(LM·S-IVB) 8개를 지도에 찍고 검증 기준점으로 씀",
+       "quoted": false
+      },
+      {
+       "name": "gagnepian_2006_catalog.csv(Gagnepain-Beynier 2006 깊은 달 지진 위치)",
+       "reason": "또 다른 위치 풀이(Gagnepain-Beyneix 2006). 목록 사이 비교의 셋째 값",
+       "quoted": false
+      },
+      {
+       "name": "lognonne_2003_catalog.csv(Lognonné 2003 위치)",
+       "reason": "깊은 달 지진 위치의 다른 풀이(Lognonné 2003, 오차 타원). 목록 사이 비교의 한쪽",
+       "quoted": false
+      },
+      {
+       "name": "levent.1008weber.xml(사건 목록 열 설명 라벨)",
+       "reason": "‘levent.1008weber.csv’ 표의 열 뜻(종류 코드 A·M·C·H·Z·L·S·T, 군집 번호, 품질·등급)을 맡는 라벨",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "라이브러리",
+     "items": [
+      {
+       "name": "globe.gl(three.js 3D 지구본 웹 부품, 달 착륙지 예제 있음)",
+       "reason": "경위도 점·라벨·누르기를 몇 줄로 다루고 달 질감으로 바꿀 수 있는 MIT 웹 지구본. CesiumJS보다 가입·지형 서버 없이 가볍고 달 예제가 있음",
+       "quoted": false
+      },
+      {
+       "name": "ObsPy(파이썬 지진 자료 처리, remove_response)",
+       "reason": "미리 처리하는 쪽(파이썬)에서 miniSEED를 읽고 다듬어 웹용 조각을 만드는 도구",
+       "quoted": false
+      },
+      {
+       "name": "seisplotjs(브라우저 지진 파형 읽기·그리기)",
+       "reason": "브라우저에서 잘라 둔 miniSEED 조각을 읽어 파형을 그림(MIT)",
+       "quoted": false
+      },
+      {
+       "name": "globe.gl moon-landing-sites 예제",
+       "reason": "달 질감·라벨·누르기가 된 globe.gl 예제라 출발 틀로 씀",
+       "quoted": false
+      },
+      {
+       "name": "cerinunn/pdart(Nunn 2022 자료 보조 코드)",
+       "reason": "새 보관본 저자의 읽기·시각 보정 노트북. ‘파형 다듬기’ 처리를 따라 할 본보기",
+       "quoted": false
+      },
+      {
+       "name": "Three.js(직접 장면 구성, displacementMap)",
+       "reason": "globe.gl 밑의 three.js로 고도 굴곡(displacementMap)과 반투명 겉면, 달 속 깊은 점(사용자 층)을 맡음",
+       "quoted": false
+      },
+      {
+       "name": "Lighthouse(LCP·TBT·CLS) 성능 검사",
+       "reason": "‘Core Web Vitals’ 웹 지표를 개발 중에 재는 도구(Lighthouse·DevTools)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "평가지표·기준선",
+     "items": [
+      {
+       "name": "Core Web Vitals(LCP·INP)",
+       "reason": "큰 질감·고도 지도가 첫 화면을 늦추지 않는지 LCP·INP·CLS 기준값으로 잼",
+       "quoted": false
+      },
+      {
+       "name": "인공 충돌 위치 대조(목록 위치와 LROC 실측 크레이터 사이 대원 거리)",
+       "reason": "목록의 S-IVB 충돌 위치와 LROC 실측 크레이터 사이 대원 거리(km). 답을 아는 사건으로 위치 표시를 검증",
+       "quoted": false
+      },
+      {
+       "name": "관측소 표시 위치 대조(화면 위치와 LROC·NSSDC 좌표)",
+       "reason": "화면의 관측소 위치와 LROC 실측 좌표의 거리. 좌표 변환·경도 부호·질감 정렬이 틀리면 바로 드러나는 가장 기본 검사",
+       "quoted": false
+      },
+      {
+       "name": "목록 사이 위치 교차 비교(Nakamura 2005·Lognonné 2003·Gagnepain 2006)",
+       "reason": "같은 군집의 위치·깊이 차이를 세 풀이(‘nakamura_2005_dm_locations.csv’, ‘lognonne_2003_catalog.csv’, ‘gagnepian_2006_catalog.csv’) 사이에서 재고 밝힌 오차 안에 드는지 봄. 위치 불확실성을 알림",
+       "quoted": false
+      },
+      {
+       "name": "개수 맞추기(종류별 행 수, 위치 없는 군집 수, 풀기 실패 수)",
+       "reason": "종류별 줄 수, 위치 없는 군집 수, 풀기 실패 수를 세어 잇기에서 사건이 빠지지 않았는지 봄",
+       "quoted": false
+      },
+      {
+       "name": "시각 풀기 회귀 시험(알려진 인공 충돌 시각으로)",
+       "reason": "알려진 인공 충돌 시각(12 LM 69년 324일 22:17)이 두 표에서 같은 날로 풀리는지 보는 회귀 시험",
+       "quoted": false
+      }
+     ]
+    }
+   ],
+   "lost": [
+    {
+     "name": "CesiumJS(Ellipsoid.MOON 지원)",
+     "reason": "달 지형 타일은 Cesium ion 가입이 필요하고, 깊이 700–1200 km의 속 점과 반투명 겉면은 three.js 장면이 더 다루기 쉬움"
+    },
+    {
+     "name": "Hempel et al. 2012, Uncertainty of Apollo deep moonquake locations(Icarus)",
+     "reason": "위치 구름을 그리려면 도달 시각으로 위치를 다시 풀어야 해 첫 판 범위를 넘음. 둘째 판에서 깊은 달 지진 표시를 고칠 때 후보"
+    }
+   ],
+   "out": {
+    "unpicked": 4,
+    "useless": 1,
+    "skipped": 36,
+    "dropped": 5
+   }
+  },
+  {
+   "title": "은하 모양의 분류 비율 맞히기",
+   "asked": "망원경으로 찍은 은하 사진을 보고, 사람들이 그 은하 모양을 어떻게 분류할지 그 비율을 자동으로 맞히고 싶다.",
+   "date": "2026-12-17",
+   "model": "Opus 5.5",
+   "seconds": 1088,
+   "found": 86,
+   "read": 45,
+   "picked": 23,
+   "picks": [
+    {
+     "slot": "알고리즘·모델·연구 방법",
+     "items": [
+      {
+       "name": "Zoobot 미리 학습된 가중치(Hugging Face mwalmsley)",
+       "reason": "Galaxy Zoo 표 1억 개로 미리 학습된 Zoobot 인코더(ConvNeXt-Nano에서 시작, 여력이 있으면 Base)를 미세조정. GZ Evo에서 ConvNeXt Base RMSE 0.0842로 ResNet50 0.0960보다 낫고, 은하 미리 학습이 ImageNet보다 오류 31% 적음",
+       "quoted": false
+      },
+      {
+       "name": "디리클레-다항(Dirichlet-multinomial) 표 수 손실",
+       "reason": "학습 손실. 물음별 Dirichlet-multinomial로 표 수가 다른 은하와 묻지 않은 물음을 함께 다루고 비율의 분포까지 냄",
+       "quoted": false
+      },
+      {
+       "name": "ResNet-18(torchvision)",
+       "reason": "견줄 기준 방법. ImageNet 가중치 ResNet-18에 같은 손실을 붙여, 은하 미리 학습이 이 자료에서 실제로 얼마나 낫는지 잼",
+       "quoted": false
+      },
+      {
+       "name": "회전·뒤집기 늘리기(증강)",
+       "reason": "자료 다듬기. 회전·뒤집기·무작위 자르기(DECaLS 설정: 300→224)",
+       "quoted": false
+      },
+      {
+       "name": "MC dropout + 모델 앙상블 + 시험 때 늘리기(TTA)",
+       "reason": "성능·보정 올리기. 모델 여러 개 × MC 드롭아웃 × 시험 때 늘리기 평균(DECaLS는 3×5=15회)",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "데이터",
+     "items": [
+      {
+       "name": "Galaxy Zoo DECaLS 카탈로그(Zenodo 4573248)",
+       "reason": "GZ DECaLS(GZD-5) 원시 표 수와 사람이 본 영상이 한 곳(Zenodo, CC BY 4.0)에 있고 약 14만 은하가 30표 이상이라 정답 비율이 안정적. GZ DESI는 영상이 없고 대부분 모델 예측값이라 첫째로 못 씀",
+       "quoted": false
+      },
+      {
+       "name": "Galaxy Zoo DESI 카탈로그(Zenodo 8360385)",
+       "reason": "GZD-8 자원봉사자 표(약 9.6만, DESI 영상)로 다른 영상 조건의 바깥 시험을 하고, 공식 예측 비율과 우리 예측을 견줌. 영상은 ‘Legacy Surveys 잘라내기’ 잘라내기로 받음",
+       "quoted": false
+      },
+      {
+       "name": "Galaxy Zoo 2 Hart+2016 표(gz2_hart16)",
+       "reason": "SDSS 영상의 둘째 학습 자료(GZ2, 권장 Hart16 표). 다른 망원경 사진에도 맞히게 하고 Kaggle 옛 수치와 같은 계열로 견줌",
+       "quoted": false
+      },
+      {
+       "name": "Galaxy Zoo 2 영상(Zenodo 3565489)",
+       "reason": "Hart16 표에 짝지을 GZ2 영상 24만 장",
+       "quoted": false
+      },
+      {
+       "name": "gz2_filename_mapping.csv(GZ2 영상 파일명↔은하 ID)",
+       "reason": "GZ2 영상 파일명(asset_id)과 표의 objid를 잇는 표",
+       "quoted": false
+      },
+      {
+       "name": "정답은 원시 표 비율(적색편이 보정값은 안 씀)",
+       "reason": "정답은 원시 표 수·비율을 쓰고 적색편이 보정값은 쓰지 않는 규칙. 맞히려는 것이 '이 사진을 본 사람의 비율'이기 때문",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "라이브러리",
+     "items": [
+      {
+       "name": "Zoobot",
+       "reason": "표 수 학습(FinetuneableZoobotTree)·예측·물음 나무(Schema)가 다 들어 있는 공개 라이브러리. 직접 짜는 PyTorch 코드보다 GZ 카탈로그 생성에 실제로 쓰인 코드라 틀릴 곳이 적음",
+       "quoted": false
+      },
+      {
+       "name": "Legacy Surveys 잘라내기(cutout) 서비스",
+       "reason": "새 은하 사진(좌표)과 GZ DESI 시험용 영상을 받는 잘라내기 서비스",
+       "quoted": false
+      },
+      {
+       "name": "galaxy-datasets",
+       "reason": "gz_decals_5·gz2 영상과 표 수, 고정 분할을 받아 Zoobot에 바로 넣음",
+       "quoted": false
+      },
+      {
+       "name": "PyTorch + Lightning + timm + Hugging Face Hub 실행 묶음",
+       "reason": "Zoobot이 도는 실행 묶음(PyTorch·timm·Hugging Face Hub, zoobot[pytorch]로 설치)",
+       "quoted": false
+      },
+      {
+       "name": "Torchvision",
+       "reason": "기준 모델 ResNet-18과 ImageNet 가중치를 불러옴",
+       "quoted": false
+      },
+      {
+       "name": "GroupShuffleSplit(scikit-learn)",
+       "reason": "GZ2와 DECaLS에 같은 은하가 겹칠 때 은하 ID로 묶어 학습·시험을 나눔",
+       "quoted": false
+      }
+     ]
+    },
+    {
+     "slot": "평가지표·기준선",
+     "items": [
+      {
+       "name": "37개 답 비율의 RMSE(Kaggle 대회 평가)",
+       "reason": "모든 답의 표 비율 RMSE. 목적(비율 맞히기)을 한 숫자로 재고 Kaggle(0.07492)·GZ Evo(0.0842) 수치와 견줄 수 있음",
+       "quoted": false
+      },
+      {
+       "name": "예측 비율의 보정(calibration) 점검",
+       "reason": "보정 곡선과 ±ε 포함률. 내놓은 불확실성이 정직한지 봄",
+       "quoted": false
+      },
+      {
+       "name": "답별 표 비율 평균 절대 오차(MAE)와 평균값 기준선",
+       "reason": "답별 평균 절대 오차(관련 은하만). 어느 답이 몇 %p 틀리는지 보여 RMSE를 나눠 읽게 함",
+       "quoted": false
+      },
+      {
+       "name": "시험셋 Dirichlet-multinomial 음의 로그우도",
+       "reason": "시험셋 Dirichlet-multinomial 음의 로그우도. 표가 적은 은하의 잡음까지 넣어 비율 분포가 맞는지 잼",
+       "quoted": false
+      },
+      {
+       "name": "확신 은하(표 비율 0.2 미만·0.8 초과)에서의 정확도",
+       "reason": "확신 은하(0.2 미만·0.8 초과)에서 반올림 정확도. 사람이 합의한 곳에서 크게 틀리지 않는지 보는 보조 점검",
+       "quoted": false
+      },
+      {
+       "name": "검증 방법: 은하 단위 분할과 표 많은 은하로 고정 시험셋",
+       "reason": "검증 방법. 표가 많은(34~40표) 은하로 고정 시험셋을 만들고 물음은 절반 이상에게 물은 은하만 셈",
+       "quoted": false
+      }
+     ]
+    }
+   ],
+   "lost": [
+    {
+     "name": "부드러운 정답(soft-label) 교차 엔트로피",
+     "reason": "비율만 보고 표 수(N)를 버려 5표 은하와 40표 은하를 같은 무게로 다루고 불확실성도 안 나옴"
+    },
+    {
+     "name": "물음별 소프트맥스 출력",
+     "reason": "Dieleman도 소프트맥스가 0·1을 내기 어려워 더 나빴다고 적음"
+    }
+   ],
+   "out": {
+    "unpicked": 17,
+    "useless": 3,
+    "failed": 1,
+    "skipped": 29,
+    "dropped": 11
+   }
+  }
+ ]
+}

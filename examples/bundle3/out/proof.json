@@ -1,0 +1,414 @@
+{
+ "format": 3,
+ "bundle": "위성 원격 측정 이상 탐지 기준선 묶음",
+ "version": 1,
+ "project": "이슈 #206 첫 작업 예제 칸(#202 ESA-ADB 기준선을 형식 3으로)",
+ "run": "e2e-202",
+ "record_file": "record.jsonl",
+ "proof_counted_at": "2026-12-22T10:00:00+09:00",
+ "count": {
+  "flow": {
+   "candidates": 82,
+   "numbered": 160,
+   "stages": {
+    "1": {
+     "reached": 160,
+     "pass": 88,
+     "drop": 72,
+     "drop_reasons": {
+      "단변량 전용(TimeEval 표의 입력 차원 univariate)": 37,
+      "R 전용": 5,
+      "SQL 데이터 웨어하우스 감시 서비스(원격 측정 시계열 이상 탐지 도구 아님)": 1,
+      "Java 전용 라이브러리(파이썬 노트북 출발점에 넣을 수 없음)": 1,
+      "Grafana에 붙는 운영 감시 도구(서비스 운영용)": 1,
+      "그래프 간선 스트림 전용(다채널 시계열 아님)": 1,
+      "Julia 전용": 1,
+      "변화점 탐지 전용(이상 구간 탐지 아님)": 1,
+      "실시간 운영 감시 시스템(서비스 운영용)": 1,
+      "Java 스트리밍 운영 시스템": 1,
+      "Go 전용": 1,
+      "Go 전용 운영 시스템": 1,
+      "단변량 스트리밍 전용(다채널 원격 측정 아님)": 1,
+      "비즈니스 지표 분석 엔진(서비스 운영용)": 1,
+      "Elasticsearch·Kibana 운영 시스템": 1,
+      "운영 추론 서버 엔진": 1,
+      "단변량 전용 가벼운 분석 도구": 1,
+      "C++ HTM 플랫폼": 1,
+      "Java 전용": 1,
+      "웹·서버 단변량 스트리밍 자료(위성 원격 측정 자료 아님)": 1,
+      "웹 트래픽 자료(위성 원격 측정 자료 아님)": 1,
+      "지상 시험대 센서 자료(위성 원격 측정 자료 아님)": 1,
+      "인터넷 서비스 KPI 자료(위성 원격 측정 자료 아님)": 1,
+      "볼 곳이 되는 목록이지 자료·방법·도구·지표가 아님": 1,
+      "단변량 전용 벤치마크(다채널 원격 측정에 못 씀)": 1,
+      "예측 모델에 숨긴 백도어를 찾는 대회(이상 구간 탐지 아님)": 1,
+      "예측 모델 전처리 영향 연구(이상 탐지 아님)": 1,
+      "단변량 SAX·HOTSAX 전용(다채널 원격 측정 아님)": 1,
+      "C++ 시각화 프로그램": 1,
+      "인과 분석만 하는 라이브러리(이상 탐지 아님)": 1,
+      "이상 표시를 붙이는 도구(이 자료는 이미 표시가 있음)": 1,
+      "R 라벨 붙이기 웹 앱(이 자료는 이미 표시가 있음)": 1
+     }
+    }
+   },
+   "rescued": 79,
+   "rescued_from_drop": 1,
+   "rescued_new": 78,
+   "assigned": 24,
+   "read": 19,
+   "judged": 19,
+   "useful": 18,
+   "judge_values": {
+    "쓸모 있음": 18,
+    "쓸모 없음": 1
+   },
+   "read_failed": {},
+   "read_not_judged": 0
+  },
+  "three": {
+   "seen": {
+    "read": 19,
+    "in_scope": 88,
+    "rate": 0.216,
+    "not_read": {
+     "검증 목록에서 되살린 방법. 기준선 한 개가 필요해 공식 표 4의 창 iForest(63)를 골랐고, 나머지 방법은 예산(열기 40)과 우선순위로 읽지 않음": 40,
+     "도구 자리는 scikit-learn(157)으로 채워 다른 범용 라이브러리는 예산(열기 40)과 우선순위로 읽지 않음": 26,
+     "제목만 보고 내용을 몰라 우선순위 낮음, 예산(열기 40) 안에서 읽지 않음": 2,
+     "대회 페이지는 로그인이 필요할 수 있어 범위안에서 '안 본 곳'으로 둠. 자료는 같은 Zenodo 자료(40)로 받음": 1
+    },
+    "scope_stage": 1,
+    "undecided": 0,
+    "recorded_stages_in_scope": [
+     1
+    ],
+    "in_scope_means": "거르기 1단계까지 통과했거나 되살린 항목",
+    "known_unseen": {},
+    "with_known_unseen": {
+     "read": 19,
+     "known_unseen": 0,
+     "denom": 88,
+     "rate": 0.216
+    }
+   },
+   "overlap": {
+    "TimeEval 알고리즘 목록": {
+     "entries": 81,
+     "found": 3,
+     "rate": 0.037,
+     "subsets": {
+      "univariate": {
+       "entries": 37,
+       "found": 1,
+       "rate": 0.027
+      },
+      "multivariate": {
+       "entries": 43,
+       "found": 2,
+       "rate": 0.047
+      },
+      "차원 표시 없음": {
+       "entries": 1,
+       "found": 0,
+       "rate": 0.0
+      }
+     }
+    }
+   },
+   "unexplored": {
+    "count": 2,
+    "names": [
+     "유료 논문 본문",
+     "로그인이 필요한 대회 플랫폼 페이지"
+    ]
+   }
+  },
+  "missed": {
+   "route_a": 82,
+   "route_b": 0,
+   "common": 0,
+   "status": "not_estimable",
+   "why": "다른 도구의 조사 이력과 맞춰 본 기록이 없음(한 경로만 있음)",
+   "missing": null,
+   "low": null,
+   "high": null
+  },
+  "pass_rate_by_source": {
+   "awesome-TS-anomaly-detection 목록": {
+    "items": 54,
+    "pass": 25,
+    "rate": 0.463,
+    "seed": true
+   },
+   "arXiv 논문 검색": {
+    "items": 8,
+    "pass": 6,
+    "rate": 0.75,
+    "seed": false
+   },
+   "웹 검색(일반)": {
+    "items": 16,
+    "pass": 14,
+    "rate": 0.875,
+    "seed": false
+   },
+   "읽은 항목 #9에서": {
+    "items": 1,
+    "pass": 1,
+    "rate": 1.0,
+    "seed": false
+   },
+   "읽은 항목 #40에서": {
+    "items": 2,
+    "pass": 2,
+    "rate": 1.0,
+    "seed": false
+   },
+   "읽은 항목 #157에서": {
+    "items": 1,
+    "pass": 1,
+    "rate": 1.0,
+    "seed": false
+   }
+  },
+  "has_seed_sources": true,
+  "not_reproduced": null,
+  "samples": {
+   "checked": 10,
+   "wrong_drop": 1,
+   "not_opened": 2
+  },
+  "human": {},
+  "not_human": {
+   "asked": 1,
+   "scope-unconfirmed": 1
+  },
+  "stops": [
+   "네 자리(data·method·tool·metric) 모두 고른 것이 있고 요구 다섯이 채워짐(범위안 멈춤 기준 앞쪽). 검색 7/30, 열기 36/40"
+  ],
+  "picks": {
+   "count": 8,
+   "items": [
+    {
+     "item": 40,
+     "name": "ESA-ADB 자료(ESA Anomalies Dataset, 미션1·2)",
+     "reason": "첫째: 목적의 '우주 기관 위성, 여러 채널, 이상 구간 표시'에 그대로 맞고 가입 없이 받으며, 범위 요청으로 채널 몇 개만 받아 CPU 노트북에서 돌릴 수 있음(OPS-SAT 41보다 긴 연속 시계열)"
+    },
+    {
+     "item": 42,
+     "name": "corrected event-wise F0.5 지표(ESA-ADB 평가)",
+     "reason": "첫째: ESA-ADB가 운영자 우선순위 1로 정한 지표, '모두 이상'으로 내는 답을 0점으로 걸러 냄"
+    },
+    {
+     "item": 62,
+     "name": "DMLR v03-23 논문",
+     "reason": "함께: 지표 식(식 1·2)과 기준 방법 점수 표(표 4)를 주어, 예제 점수를 공식 기준과 견줄 수 있게 함"
+    },
+    {
+     "item": 63,
+     "name": "Isolation Forest(창 단위)",
+     "reason": "첫째: 공식 표 4의 기준 방법 가운데 CPU에서 가장 가볍고, 미션2 가벼운 묶음 0.949로 단순 방법 중 가장 높음. Telemanom(59)보다 학습이 빠름"
+    },
+    {
+     "item": 157,
+     "name": "scikit-learn",
+     "reason": "첫째: IsolationForest를 직접 제공, PyOD(9)보다 의존이 적음"
+    },
+    {
+     "item": 158,
+     "name": "pandas",
+     "reason": "함께: 채널 피클 열기와 30초 간격 다시 뽑기(마지막 값 유지)를 맡음"
+    },
+    {
+     "item": 159,
+     "name": "numpy",
+     "reason": "함께: 창 만들기와 분위수 임계 계산을 맡음"
+    },
+    {
+     "item": 160,
+     "name": "python 공식 컨테이너 이미지(3.12 slim)",
+     "reason": "함께: 쿠버네티스 파드에서 예제를 돌릴 바탕(파이썬 3.12, 도커 없는 서버에서 공개 이미지로 띄움)"
+    }
+   ]
+  },
+  "scope_changes": [],
+  "pick_slots": {
+   "count": 8,
+   "by_slot": {
+    "data": 1,
+    "method": 1,
+    "tool": 4,
+    "metric": 2
+   },
+   "no_slot": 0,
+   "unpicked": 10,
+   "by_item": [
+    {
+     "item": 40,
+     "slot": "data",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 42,
+     "slot": "metric",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 62,
+     "slot": "metric",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 63,
+     "slot": "method",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 157,
+     "slot": "tool",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 158,
+     "slot": "tool",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 159,
+     "slot": "tool",
+     "by": "ai:opus-5.5"
+    },
+    {
+     "item": 160,
+     "slot": "tool",
+     "by": "ai:opus-5.5"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "component_no": 1,
+   "name": "ESA-ADB 자료 일부 받기",
+   "kind": "tool",
+   "picked": {
+    "seq": 548,
+    "item": 40,
+    "item_name": "ESA-ADB 자료(ESA Anomalies Dataset, 미션1·2)",
+    "reason": "첫째: 목적의 '우주 기관 위성, 여러 채널, 이상 구간 표시'에 그대로 맞고 가입 없이 받으며, 범위 요청으로 채널 몇 개만 받아 CPU 노트북에서 돌릴 수 있음(OPS-SAT 41보다 긴 연속 시계열)",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://zenodo.org/api/records/12528696"
+   }
+  },
+  {
+   "component_no": 2,
+   "name": "파이썬 실행 바탕 이미지",
+   "kind": "tool",
+   "picked": {
+    "seq": 555,
+    "item": 160,
+    "item_name": "python 공식 컨테이너 이미지(3.12 slim)",
+    "reason": "함께: 쿠버네티스 파드에서 예제를 돌릴 바탕(파이썬 3.12, 도커 없는 서버에서 공개 이미지로 띄움)",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://hub.docker.com/v2/repositories/library/python/tags/3.12.16-slim"
+   }
+  },
+  {
+   "component_no": 3,
+   "name": "scikit-learn",
+   "kind": "tool",
+   "picked": {
+    "seq": 552,
+    "item": 157,
+    "item_name": "scikit-learn",
+    "reason": "첫째: IsolationForest를 직접 제공, PyOD(9)보다 의존이 적음",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://pypi.org/pypi/scikit-learn/json"
+   }
+  },
+  {
+   "component_no": 4,
+   "name": "pandas",
+   "kind": "tool",
+   "picked": {
+    "seq": 553,
+    "item": 158,
+    "item_name": "pandas",
+    "reason": "함께: 채널 피클 열기와 30초 간격 다시 뽑기(마지막 값 유지)를 맡음",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://pypi.org/pypi/pandas/json"
+   }
+  },
+  {
+   "component_no": 5,
+   "name": "numpy",
+   "kind": "tool",
+   "picked": {
+    "seq": 554,
+    "item": 159,
+    "item_name": "numpy",
+    "reason": "함께: 창 만들기와 분위수 임계 계산을 맡음",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://pypi.org/pypi/numpy/json"
+   }
+  },
+  {
+   "component_no": 6,
+   "name": "조사 스킬",
+   "kind": "general_skill"
+  }
+ ],
+ "example": {
+  "title": "위성 원격 측정 이상 탐지 기준선 점수 한 번 내기",
+  "data": [
+   {
+    "url": "https://zenodo.org/api/records/12528696/files/ESA-Mission2.zip/content",
+    "max_mb": 100,
+    "picked": {
+     "seq": 548,
+     "item": 40,
+     "item_name": "ESA-ADB 자료(ESA Anomalies Dataset, 미션1·2)",
+     "reason": "첫째: 목적의 '우주 기관 위성, 여러 채널, 이상 구간 표시'에 그대로 맞고 가입 없이 받으며, 범위 요청으로 채널 몇 개만 받아 CPU 노트북에서 돌릴 수 있음(OPS-SAT 41보다 긴 연속 시계열)",
+     "by": "ai:opus-5.5",
+     "at": "2026-12-21T23:55",
+     "source": "https://zenodo.org/api/records/12528696"
+    }
+   }
+  ],
+  "method": [
+   {
+    "seq": 551,
+    "item": 63,
+    "item_name": "Isolation Forest(창 단위)",
+    "reason": "첫째: 공식 표 4의 기준 방법 가운데 CPU에서 가장 가볍고, 미션2 가벼운 묶음 0.949로 단순 방법 중 가장 높음. Telemanom(59)보다 학습이 빠름",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://data.mlr.press/assets/pdf/v03-23.pdf"
+   }
+  ],
+  "metric": [
+   {
+    "seq": 549,
+    "item": 42,
+    "item_name": "corrected event-wise F0.5 지표(ESA-ADB 평가)",
+    "reason": "첫째: ESA-ADB가 운영자 우선순위 1로 정한 지표, '모두 이상'으로 내는 답을 0점으로 걸러 냄",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://data.mlr.press/assets/pdf/v03-23.pdf"
+   },
+   {
+    "seq": 550,
+    "item": 62,
+    "item_name": "DMLR v03-23 논문",
+    "reason": "함께: 지표 식(식 1·2)과 기준 방법 점수 표(표 4)를 주어, 예제 점수를 공식 기준과 견줄 수 있게 함",
+    "by": "ai:opus-5.5",
+    "at": "2026-12-21T23:55",
+    "source": "https://data.mlr.press/assets/pdf/v03-23.pdf"
+   }
+  ]
+ }
+}

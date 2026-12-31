@@ -1,0 +1,11 @@
+/* 기다림 화면: 먼저 나온 것이 한 줄씩 쌓인다 */
+.found { margin-top: var(--s-5); }
+.found h2 { margin-top: 0; }
+.found-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: var(--s-1) var(--s-4); align-items: start; padding: var(--s-3) 0; border-bottom: 1px solid var(--mist); }
+.found-row .slot { color: var(--ink-2); font-size: var(--t-s); padding-top: 3px; }
+.found-row h3 { margin: 0; }
+.found-row p { margin: var(--s-1) 0 0; }
+@media (max-width: 720px) { .found-row { grid-template-columns: minmax(0, 1fr); } .found-row .btn { justify-self: start; } }
+
+/* 결과 맨 위의 답 한 줄 */
+.answer { font-size: var(--t-xl); line-height: 1.5; margin: 0 0 var(--s-4); }

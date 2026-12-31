@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스타일 가이드 · 안개지도</title>
+<style>
+/* 안개지도 스타일 가이드 공통 스타일
+   바깥 인터넷 없이 열리도록 글꼴은 시스템 글꼴만 쓴다. */
+
+:root {
+  /* 색: 이름은 화면에서 맡는 일 */
+  --fog: #edf0f2;        /* 바탕. 안개 낀 하늘처럼 차가운 회색 */
+  --paper: #ffffff;      /* 판 */
+  --ink: #18212b;        /* 진한 글 */
+  --ink-2: #3c4651;      /* 보조 글 */
+  --haze: #6b7682;       /* 연한 글. 흰 판 위 대비 4.8:1 */
+  --mist: #c9d0d6;       /* 연한 테두리·띠 */
+  --mist-2: #dde2e6;     /* 더 연한 면 */
+  --pine: #0e5a4a;       /* 고른 것, 확인됨 */
+  --pine-2: #e3efeb;     /* 고른 것의 옅은 면 */
+  --indigo: #34449c;     /* 추론 */
+  --rust: #a2441c;       /* 미확인, 막힘 */
+  --rust-2: #f6e7df;
+  --violet: #66399b;     /* 모델 기억 */
+  --amber: #7d5300;      /* 갱신 제안 */
+  --amber-2: #fbf0d3;
+  --slate: #56616c;      /* 잠김 */
+  --slate-2: #e4e8ec;
+  --focus: #1f6feb;
+
+  /* 글자 크기: 15 기준, 1.2배 안팎 */
+  --t-xs: 12px;
+  --t-s: 13px;
+  --t-m: 15px;
+  --t-l: 18px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+  --t-3xl: 36px;
+
+  /* 간격: 4의 배수 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  /* 모서리: 위계마다 다름. 판 6, 칩 3, 버튼 4, 배지 2 */
+  --r-panel: 6px; --r-btn: 4px; --r-chip: 3px; --r-badge: 2px;
+
+  --font: "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fog); color: var(--ink);
+  font-family: var(--font); font-size: var(--t-m); line-height: 1.6;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: var(--pine); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- 머리 띠 ---------- */
+.top {
+  background: var(--ink); color: #fff; display: flex; align-items: center;
+  gap: var(--s-5); padding: 0 var(--s-5); min-height: 52px; flex-wrap: wrap;
+}
+.top .brand { font-weight: 700; font-size: var(--t-l); letter-spacing: -0.01em; color: #fff; text-decoration: none; }
+.top .brand small { font-weight: 400; color: #a9b4bf; font-size: var(--t-s); margin-left: var(--s-2); }
+.top nav { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+.top nav a { color: #c8d1d9; text-decoration: none; font-size: var(--t-s); padding: 14px 0; border-bottom: 2px solid transparent; }
+.top nav a[aria-current="page"] { color: #fff; border-bottom-color: #fff; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: var(--s-6) var(--s-5) var(--s-8); }
+@media (max-width: 640px) { .wrap { padding: var(--s-4) var(--s-3) var(--s-7); } h1 { font-size: var(--t-xl); } }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--s-6); align-items: start; }
+@media (max-width: 960px) { .cols { grid-template-columns: 1fr; } }
+
+h1 { font-size: var(--t-2xl); line-height: 1.3; margin: 0 0 var(--s-2); letter-spacing: -0.02em; }
+h2 { font-size: var(--t-xl); line-height: 1.35; margin: var(--s-7) 0 var(--s-2); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-l); line-height: 1.4; margin: var(--s-5) 0 var(--s-2); }
+p { margin: 0 0 var(--s-3); max-width: 72ch; }
+.lead { color: var(--ink-2); font-size: var(--t-l); max-width: 64ch; }
+.hint { color: var(--haze); font-size: var(--t-s); }
+.ask { color: var(--ink-2); font-size: var(--t-m); margin-bottom: var(--s-1); }
+
+.panel { background: var(--paper); border-radius: var(--r-panel); padding: var(--s-5); border: 1px solid var(--mist-2); }
+.rule { border: 0; border-top: 2px solid var(--ink); margin: var(--s-5) 0 var(--s-4); }
+
+/* ---------- 진행 레일 ---------- */
+.rail { display: flex; gap: 2px; margin: 0 0 var(--s-5); padding: 0; list-style: none; flex-wrap: wrap; }
+.rail li { flex: 1 1 120px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); background: var(--mist-2); color: var(--haze); position: relative; }
+.rail li b { display: block; font-size: var(--t-xs); font-weight: 400; }
+.rail li.done { background: var(--pine-2); color: var(--pine); }
+.rail li.now { background: var(--ink); color: #fff; font-weight: 700; }
+.rail li.now b { color: #c8d1d9; }
+.rail li.blocked { background: var(--rust-2); color: var(--rust); box-shadow: inset 0 -3px 0 var(--rust); }
+.rail li.optional { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--mist); }
+.rail li a { color: inherit; text-decoration: none; }
+
+/* ---------- 판 표시 ---------- */
+.ver { display: inline-flex; gap: var(--s-2); align-items: center; font-size: var(--t-s); color: var(--ink-2); flex-wrap: wrap; }
+.ver .chip { border: 1px solid var(--mist); background: var(--paper); border-radius: var(--r-chip); padding: 1px 8px; }
+.ver .chip.strong { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.ver .chip.update { border-color: var(--amber); background: var(--amber-2); color: var(--amber); }
+
+/* ---------- 근거 배지 넷: 색만이 아니라 테두리 꼴로도 구분 ---------- */
+.b {
+  display: inline-flex; align-items: center; gap: 3px; font-size: var(--t-xs); line-height: 1;
+  padding: 3px 6px 3px 5px; border-radius: var(--r-badge); white-space: nowrap; font-weight: 700;
+  vertical-align: 2px; cursor: default; border: 1.5px solid currentColor; background: var(--paper);
+}
+button.b { cursor: pointer; font-family: inherit; }
+.b::before { content: ""; width: 7px; height: 7px; display: inline-block; }
+.b-ok { color: #fff; background: var(--pine); border-color: var(--pine); }
+.b-ok::before { background: #fff; border-radius: 50%; }
+.b-inf { color: var(--indigo); border-style: dashed; }
+.b-inf::before { border: 1.5px solid var(--indigo); border-radius: 50%; width: 5px; height: 5px; }
+.b-unv { color: var(--rust); background: repeating-linear-gradient(-45deg, var(--paper) 0 3px, var(--rust-2) 3px 6px); }
+.b-unv::before { content: "?"; width: auto; height: auto; font-size: 10px; }
+.b-mem { color: var(--violet); border-style: dotted; border-width: 2px; }
+.b-mem::before { content: "◇"; width: auto; height: auto; font-size: 9px; }
+
+/* ---------- 진하게·연하게 ---------- */
+.is-chosen { color: var(--ink); }
+.is-faded { color: var(--haze); }
+
+/* ---------- 후보 카드 ---------- */
+.cand { border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); position: relative; }
+.cand .name { font-weight: 700; font-size: var(--t-m); line-height: 1.4; display: block; }
+.cand .desc { font-size: var(--t-s); margin: 2px 0 var(--s-2); }
+.cand .why { font-size: var(--t-s); }
+.cand .why b { font-weight: 700; margin-right: 4px; }
+.cand .meta { display: flex; gap: var(--s-1); flex-wrap: wrap; margin-top: var(--s-2); align-items: center; }
+.cand.chosen { background: var(--pine); color: #fff; }
+.cand.chosen .desc, .cand.chosen .why { color: #d5e7e1; }
+.cand.chosen .b-ok { background: #fff; color: var(--pine); border-color: #fff; }
+.cand.chosen .b-ok::before { background: var(--pine); }
+.cand.faded { background: var(--paper); color: var(--haze); border: 1px solid var(--mist); }
+.cand.faded .name { font-weight: 400; color: var(--ink-2); }
+.cand.dropped { background: transparent; color: var(--haze); border: 1px dashed var(--mist); }
+.cand.dropped .name { font-weight: 400; text-decoration: line-through; text-decoration-color: var(--mist); text-decoration-thickness: 2px; }
+.cand.unverified { background: transparent; color: var(--haze); border: 1px dashed var(--rust); }
+.cand.unverified .name { font-weight: 400; }
+.cand .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-3); }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  font: inherit; font-size: var(--t-s); font-weight: 700; border-radius: var(--r-btn);
+  padding: 7px 14px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none; line-height: 1.3;
+}
+.btn:hover { background: var(--mist-2); }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: #2c3744; }
+.btn.go { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.go:hover { background: #0b4a3d; }
+.btn.quiet { border-color: var(--mist); color: var(--ink-2); font-weight: 400; }
+.btn.small { padding: 3px 9px; font-size: var(--t-xs); }
+.cand.chosen .btn.quiet { color: #fff; border-color: #6fa597; background: transparent; }
+.btn[aria-disabled="true"], .btn:disabled {
+  background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); cursor: not-allowed;
+}
+.btn[aria-disabled="true"]::before, .btn:disabled.locked::before { content: "잠김"; font-size: 10px; border: 1px solid var(--slate); border-radius: 2px; padding: 0 3px; font-weight: 400; }
+.lockwhy { font-size: var(--t-s); color: var(--slate); margin-top: var(--s-1); }
+
+/* ---------- 막힘 상자: 닫기 없음, 해제할 때까지 남음 ---------- */
+.wall { border: 2px solid var(--rust); background: var(--rust-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.wall .head { font-weight: 700; color: var(--rust); margin-bottom: var(--s-1); }
+.wall dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.wall dt { color: var(--rust); }
+.wall dd { margin: 0; }
+.wall.row { border-width: 1px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+
+/* ---------- 숫자 셋 ---------- */
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--mist); border-radius: var(--r-panel); overflow: hidden; margin: var(--s-4) 0; }
+.tally > div { background: var(--paper); padding: var(--s-3) var(--s-4); }
+.tally .k { font-size: var(--t-s); color: var(--ink-2); }
+.tally .v { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tally .v small { font-size: var(--t-s); font-weight: 400; color: var(--haze); }
+.tally .x { font-size: var(--t-xs); color: var(--haze); }
+@media (max-width: 640px) { .tally { grid-template-columns: 1fr; } }
+
+/* ---------- 못 본 곳 ---------- */
+.unseen { list-style: none; padding: 0; margin: var(--s-2) 0; }
+.unseen li { padding: var(--s-2) 0 var(--s-2) var(--s-5); border-bottom: 1px solid var(--mist-2); position: relative; font-size: var(--t-s); }
+.unseen li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 12px; height: 12px; background: repeating-linear-gradient(-45deg, var(--mist) 0 2px, transparent 2px 5px); border: 1px solid var(--mist); }
+.unseen .r { color: var(--haze); }
+
+/* ---------- 순서도 상자 ---------- */
+.flow { display: grid; grid-template-columns: 1fr 260px; gap: var(--s-2) var(--s-5); margin: var(--s-4) 0; }
+.flow .stage { background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); cursor: pointer; text-align: left; font: inherit; width: 100%; }
+.flow .stage:hover { background: var(--pine-2); }
+.flow .stage[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.flow .stage .n { font-size: var(--t-xl); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--s-2); }
+.flow .stage .src { font-size: var(--t-xs); color: var(--haze); display: block; }
+.flow .stage[aria-expanded="true"] .src { color: #c8d1d9; }
+.flow .out { border: 1px dashed var(--mist); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); color: var(--haze); background: transparent; }
+.flow .out b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.flow .out ul { margin: 4px 0 0; padding-left: 16px; }
+.flow .arrow { grid-column: 1; height: 18px; position: relative; }
+.flow .arrow::before { content: ""; position: absolute; left: 32px; top: 0; bottom: 4px; border-left: 2px solid var(--ink); }
+.flow .arrow::after { content: ""; position: absolute; left: 28px; bottom: 0; border: 5px solid transparent; border-top-color: var(--ink); }
+.flow .chosen-stage { border-color: var(--pine); background: var(--pine); color: #fff; }
+.flow .chosen-stage .src { color: #d5e7e1; }
+@media (max-width: 720px) { .flow { grid-template-columns: 1fr; } }
+
+/* ---------- 서가 ---------- */
+.shelf { border-top: 2px solid var(--ink); padding: var(--s-4) 0 var(--s-5); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s-4); }
+.shelf .label h3 { margin: 0 0 var(--s-1); font-size: var(--t-m); }
+.shelf .label p { font-size: var(--t-s); color: var(--ink-2); margin: 0; }
+.shelf .label .count { font-size: var(--t-xs); color: var(--haze); }
+.shelf .front { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: var(--s-2); }
+.shelf .back { margin-top: var(--s-3); display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.shelf .back .hint { width: 100%; }
+.spine {
+  font: inherit; font-size: var(--t-s); color: var(--haze); background: var(--paper); border: 1px solid var(--mist);
+  border-radius: var(--r-chip); padding: 2px 8px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center;
+}
+.spine:hover { color: var(--ink); border-color: var(--ink-2); }
+.spine.read::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.spine.unread::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--mist); }
+.spine.out::before { content: ""; width: 8px; height: 8px; border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+.spine.brought { color: var(--pine); border-color: var(--pine); font-weight: 700; }
+@media (max-width: 720px) { .shelf { grid-template-columns: 1fr; } }
+
+.legend { display: flex; gap: var(--s-4); flex-wrap: wrap; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-2) 0; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.sw { width: 12px; height: 12px; display: inline-block; }
+.sw.chosen { background: var(--pine); }
+.sw.read { border: 1.5px solid var(--indigo); background: linear-gradient(135deg, transparent 50%, var(--indigo) 50%); }
+.sw.unread { border: 1.5px solid var(--mist); background: var(--paper); }
+.sw.out { border: 1.5px solid var(--rust); background: repeating-linear-gradient(-45deg, transparent 0 2px, var(--rust) 2px 3px); }
+
+/* ---------- 출처 경로 서랍 ---------- */
+.drawer { position: sticky; top: var(--s-4); background: var(--paper); border-top: 4px solid var(--ink); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: var(--s-4) var(--s-5); }
+.drawer .state { font-size: var(--t-xs); display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+.drawer h3 { margin: var(--s-1) 0 var(--s-1); font-size: var(--t-l); }
+.drawer .k { font-size: var(--t-xs); color: var(--haze); margin-top: var(--s-3); }
+.path { list-style: none; padding: 0; margin: var(--s-2) 0 0; }
+.path li { position: relative; padding: 0 0 var(--s-3) var(--s-5); font-size: var(--t-s); }
+.path li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.path li::after { content: ""; position: absolute; left: 8px; top: 16px; bottom: -2px; border-left: 1.5px solid var(--ink); }
+.path li:last-child::after { display: none; }
+.path li .lvl { display: block; font-size: var(--t-xs); color: var(--haze); }
+.path li.gap::before { background: var(--paper); border: 1.5px dashed var(--rust); }
+.path li.gap::after { border-left-style: dashed; border-left-color: var(--rust); }
+.path li.gap { color: var(--rust); }
+.path li.end { font-weight: 700; }
+
+/* ---------- 셋업 부품 표 ---------- */
+.parts { width: 100%; border-collapse: collapse; background: var(--paper); font-size: var(--t-s); }
+.parts th { text-align: left; font-weight: 400; color: var(--haze); font-size: var(--t-xs); padding: var(--s-2) var(--s-3); border-bottom: 2px solid var(--ink); }
+.parts td { padding: var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+.parts td.part b { display: block; font-size: var(--t-m); }
+.parts tr.fail td { background: var(--rust-2); }
+.parts tr.out td { color: var(--haze); }
+.ck { display: inline-flex; gap: 5px; align-items: center; font-weight: 700; font-size: var(--t-xs); }
+.ck.pass { color: var(--pine); }
+.ck.pass::before { content: "✓"; }
+.ck.fail { color: var(--rust); }
+.ck.fail::before { content: "✕"; }
+.ck.none { color: var(--haze); font-weight: 400; }
+.reuse { font-size: var(--t-xs); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 0 6px; color: var(--ink-2); white-space: nowrap; }
+.reuse.new { border-style: dashed; }
+@media (max-width: 720px) {
+  .parts thead { display: none; }
+  .parts tr { display: block; border-bottom: 2px solid var(--mist); }
+  .parts td { display: block; border: 0; padding: 4px var(--s-3); }
+}
+
+/* ---------- 받는 방법(띄우기) ---------- */
+.launch { background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-panel); padding: var(--s-4) var(--s-5); }
+.launch .row { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.launch.ready { border: 2px solid var(--pine); }
+
+/* ---------- 갱신 제안 ---------- */
+.update { background: var(--paper); border-left: 4px solid var(--amber); border-radius: 0 var(--r-panel) var(--r-panel) 0; padding: var(--s-4) var(--s-5); }
+.update .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: var(--amber); background: var(--amber-2); border-radius: var(--r-chip); padding: 1px 8px; }
+.update h3 { margin: var(--s-2) 0; }
+.update dl { display: grid; grid-template-columns: 130px 1fr; gap: var(--s-2) var(--s-4); font-size: var(--t-s); margin: 0 0 var(--s-4); }
+.update dt { color: var(--haze); }
+.update dd { margin: 0; }
+.diff { font-variant-numeric: tabular-nums; }
+.diff del { color: var(--haze); }
+.diff ins { text-decoration: none; font-weight: 700; color: var(--ink); }
+
+/* ---------- 표(일반) ---------- */
+table.plain { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+table.plain th, table.plain td { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--mist-2); vertical-align: top; }
+table.plain th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+.scroll { overflow-x: auto; }
+
+/* ---------- 입력 ---------- */
+textarea, input[type="text"] {
+  font: inherit; width: 100%; border: 1.5px solid var(--ink-2); border-radius: var(--r-btn); padding: var(--s-3);
+  background: var(--paper); color: var(--ink); resize: vertical;
+}
+label.f { display: block; font-size: var(--t-s); color: var(--ink-2); margin: var(--s-3) 0 var(--s-1); }
+
+/* 손잡이(방법론 무게) */
+.knob { display: grid; grid-template-columns: 120px repeat(4, minmax(0, 1fr)); gap: 2px; align-items: stretch; font-size: var(--t-s); margin: var(--s-2) 0; }
+.knob .lab { font-weight: 700; padding: var(--s-2) 0; }
+.knob label { display: block; background: var(--mist-2); padding: var(--s-2); cursor: pointer; color: var(--ink-2); }
+.knob input { position: absolute; opacity: 0; }
+.knob input:checked + label { background: var(--ink); color: #fff; font-weight: 700; }
+.knob input:focus-visible + label { outline: 3px solid var(--focus); }
+.knob label .rec { font-size: var(--t-xs); display: block; color: inherit; opacity: .8; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- 2판(이슈 #133) ---------- */
+
+/* 막힘 상자 변형: 누가 풀 수 있나에 따라 다음 할 일이 달라짐 */
+.wall .who { font-size: var(--t-s); }
+.wall .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
+.wall.system { border-style: dashed; }            /* 시스템이 푸는 막힘: 사람이 누를 단추 없음 */
+.wall.item { border-width: 1px; border-left-width: 4px; padding: var(--s-2) var(--s-3); font-size: var(--t-s); margin: var(--s-2) 0 0; }
+.wall .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--rust); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+
+/* 막힘이 아닌 보류: 결정을 기다리는 기능. 녹 대신 잿빛, 점선 */
+.hold { border: 1.5px dashed var(--slate); background: var(--slate-2); color: var(--ink-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); }
+.hold b { color: var(--ink); }
+
+/* 숫자 셋 세 상태: 값 / 셀 수 없음 / 자료 없음. 0이나 빈칸으로 채우지 않음 */
+.tally .v.cant, .tally .v.nodata { font-size: var(--t-l); font-weight: 700; }
+.tally .v.cant { color: var(--rust); }
+.tally .v.nodata { color: var(--slate); }
+.tally .state { display: inline-block; font-size: var(--t-xs); border: 1px solid currentColor; border-radius: var(--r-badge); padding: 0 5px; margin-left: 6px; vertical-align: 3px; font-weight: 700; }
+
+/* 진행 레일: 스스로 정한 칸(사람이 건너뜀)과 칸 안 작은 수 */
+.rail li.auto { background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); }
+.rail li .sub { display: block; font-size: var(--t-xs); font-weight: 400; }
+
+/* 탭(같은 화면을 나눠 보기) */
+.viewtabs { display: flex; gap: 0; border-bottom: 2px solid var(--ink); margin: var(--s-4) 0 var(--s-2); flex-wrap: wrap; }
+.viewtabs a { text-decoration: none; color: var(--ink-2); padding: var(--s-2) var(--s-4); border-bottom: 4px solid transparent; margin-bottom: -2px; font-size: var(--t-m); }
+.viewtabs a[aria-current="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+
+/* 상태 글자 배지(판 상태 등) */
+.stt { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 2px 7px; border: 1.5px solid currentColor; white-space: nowrap; }
+.stt.ok { color: var(--pine); }
+.stt.wait { color: var(--amber); background: var(--amber-2); }
+.stt.stop { color: var(--rust); background: var(--rust-2); }
+.stt.held { color: var(--slate); background: var(--slate-2); border-style: dashed; }  /* 보류: 아직 모름, 풀릴 수 있음(.hold 상자와 같은 잿빛 점선) */
+.stt.paused { color: var(--slate); background: transparent; }  /* 멈춤: 운영자가 끝낸 결정(잿빛 실선, 바탕 없음) */
+.stt.live { color: #fff; background: var(--pine); border-color: var(--pine); }
+
+/* 견주는 표: 좋아짐·나빠짐을 화살표 글자로도 */
+.cmp td.up::after { content: " 나아짐"; font-size: var(--t-xs); color: var(--pine); font-weight: 700; }
+.cmp td.down::after { content: " 나빠짐"; font-size: var(--t-xs); color: var(--rust); font-weight: 700; }
+.cmp td.same::after { content: " 같음"; font-size: var(--t-xs); color: var(--haze); }
+.cmp td.nobase { color: var(--slate); }
+
+/* 겹친 서가 칸: 조사됨 / 빈 곳 / 볼 수 없음 */
+.grid-org { border-collapse: collapse; width: 100%; background: var(--paper); font-size: var(--t-s); }
+.grid-org th, .grid-org td { border: 1px solid var(--mist-2); padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+.grid-org th { font-weight: 700; background: var(--fog); }
+.grid-org td.done { background: var(--pine-2); color: var(--pine); font-weight: 700; }
+.grid-org td.gap { background: repeating-linear-gradient(-45deg, var(--paper) 0 4px, var(--mist-2) 4px 8px); color: var(--ink-2); }
+.grid-org td.hidden { background: var(--slate-2); color: var(--slate); }
+.grid-org tr.gaprow th { color: var(--rust); }
+
+/* ---------- 3판(이슈 #193): UI/UX 5판 반영 ---------- */
+
+/* 점선 짐작: 사람이 적지 않아 안개지도가 짐작으로 채운 값. 누르면 바꿈 */
+.guess { font: inherit; background: var(--paper); color: var(--indigo); border: 1.5px dashed var(--indigo); border-radius: var(--r-chip); padding: 1px 8px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; text-align: left; }
+.guess::before { content: "짐작"; font-size: 10px; font-weight: 700; border: 1px dashed currentColor; border-radius: 2px; padding: 0 3px; }
+.guess:hover { background: var(--mist-2); }
+.guess.fixed { color: var(--ink); border-style: solid; border-color: var(--ink); }
+.guess.fixed::before { content: "고침"; border-style: solid; }
+
+/* 받는 칸: 세 줄(필수)과 선택 네 칸 */
+.intake { display: grid; gap: var(--s-2); }
+.intake .line { display: grid; grid-template-columns: 170px 1fr; gap: var(--s-3); align-items: start; }
+.intake .line label { font-size: var(--t-s); color: var(--ink-2); padding-top: var(--s-2); }
+.intake .line label small { display: block; color: var(--haze); font-size: var(--t-xs); }
+.intake details { background: var(--paper); border: 1px solid var(--mist-2); border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); }
+@media (max-width: 640px) { .intake .line { grid-template-columns: 1fr; } }
+
+/* 되묻기 카드: 범위가 크게 바뀌고 짐작하기 어려운 것만, 한 번에 다섯까지, 추천 답 */
+.clarify { background: var(--paper); border: 1.5px solid var(--indigo); border-left-width: 4px; border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-2) 0; }
+.clarify .q { font-weight: 700; }
+.clarify .n { font-size: var(--t-xs); color: var(--indigo); font-weight: 700; margin-right: 6px; }
+.clarify .imp { font-size: var(--t-xs); color: var(--ink-2); margin: 2px 0 var(--s-2); }
+.clarify .opts { display: flex; gap: var(--s-1); flex-wrap: wrap; }
+.clarify .opts button { font: inherit; font-size: var(--t-s); background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-btn); padding: 3px 10px; cursor: pointer; color: var(--ink-2); }
+.clarify .opts button.rec { border-color: var(--indigo); color: var(--indigo); font-weight: 700; }
+.clarify .opts button.rec::after { content: " 추천"; font-size: 10px; font-weight: 400; }
+.clarify .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.clarify.done { border-color: var(--mist); opacity: .75; }
+
+/* 여섯 칸 띠: 흐름 단계 여섯(목표 → 자료 → 방법 → 만들기 → 검증 → 내놓기), 칸마다 볼 곳(색)과 안 볼 곳(흐림) */
+.band6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin: var(--s-3) 0; }
+.band6 .cell { background: var(--paper); border-top: 4px solid var(--ink); padding: var(--s-2) var(--s-2) var(--s-3); font-size: var(--t-xs); min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; line-height: 1.45; }
+.band6 .cell > b { display: block; font-size: var(--t-s); margin-bottom: var(--s-1); }
+.band6 .cell > b small { font-weight: 400; color: var(--haze); margin-left: 4px; }
+.band6 .site { display: block; border-left: 3px solid var(--pine); padding: 2px 0 2px 6px; margin: 4px 0; color: var(--ink); }
+.band6 .site a { font-weight: 700; }
+.band6 .site .what, .band6 .site .why { display: block; color: var(--ink-2); }
+.band6 .site .why::before { content: "이유 "; color: var(--haze); }
+.band6 .site.skip { border-left: 3px dashed var(--mist); color: var(--haze); }
+.band6 .site.skip a, .band6 .site.skip .what, .band6 .site.skip .why { color: var(--haze); font-weight: 400; }
+.band6 .site.guessed { border-left-style: dashed; border-left-color: var(--indigo); }
+.band6 .cell[aria-pressed="true"] { border-top-color: var(--pine); box-shadow: inset 0 0 0 2px var(--pine); }
+.band6 .term { border-bottom: 1px dotted var(--ink-2); cursor: help; }
+@media (max-width: 960px) { .band6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .band6 { grid-template-columns: 1fr; } }
+
+/* 사람 개입 횟수: 묻거나 확인받은 횟수. 판마다 줄어야 할 수 */
+.askcount { display: inline-flex; gap: var(--s-2); align-items: baseline; font-size: var(--t-s); color: var(--ink-2); border: 1px solid var(--mist); border-radius: var(--r-chip); padding: 2px 10px; background: var(--paper); }
+.askcount b { font-size: var(--t-l); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* 사유별 숫자 상자: 빠진 것을 정해진 사유 목록으로, 사유마다 수 */
+.reasons { list-style: none; padding: 0; margin: 4px 0 0; }
+.reasons li { display: flex; justify-content: space-between; gap: var(--s-3); border-bottom: 1px dotted var(--mist); padding: 1px 0; }
+.reasons li .c { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-2); }
+
+/* 범위 숫자: 한 숫자 대신 구간. 한계 문구는 접지 않음 */
+.range { display: block; }
+.range .bar { display: block; position: relative; height: 10px; background: var(--mist-2); border-radius: 5px; margin: 6px 0 2px; }
+.range .bar i { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--indigo) 0 3px, #8c97d6 3px 6px); border-radius: 5px; }
+.range .bar em { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--ink); }
+.range .ends { display: flex; justify-content: space-between; font-size: var(--t-xs); color: var(--haze); font-variant-numeric: tabular-nums; }
+.tally.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 860px) { .tally.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .tally.four { grid-template-columns: 1fr; } }
+
+/* 체험 실행: 버튼 하나로 먼저 띄움. 시간·자원이 정해져 있어 남은 시간을 늘 보임 */
+.btn.trial { background: var(--pine); border-color: var(--pine); color: #fff; font-size: var(--t-m); padding: 10px 18px; }
+.btn.trial:hover { background: #0b4a3d; }
+.btn.trial[aria-disabled="true"] { background: var(--slate-2); color: var(--slate); border-color: var(--slate-2); }
+.left { display: inline-flex; gap: 6px; align-items: center; font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--pine); border: 1.5px solid var(--pine); border-radius: var(--r-chip); padding: 2px 8px; background: var(--paper); }
+.left::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
+.left.low { color: var(--amber); border-color: var(--amber); background: var(--amber-2); }
+.left.low::before { background: var(--amber); }
+.left.off { color: var(--slate); border-color: var(--slate); border-style: dashed; }
+.left.off::before { background: transparent; border: 1.5px solid var(--slate); }
+
+/* 승인 대기 상자: 되돌릴 수 없는 일. 막힘이 아니라 운영자 결정을 기다림 */
+.approve { border: 2px solid var(--amber); background: var(--amber-2); border-radius: var(--r-panel); padding: var(--s-4); margin: var(--s-4) 0; }
+.approve .head { font-weight: 700; color: var(--amber); margin-bottom: var(--s-1); }
+.approve .head .tag { display: inline-block; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--amber); border-radius: var(--r-badge); padding: 1px 6px; margin-right: 6px; }
+.approve dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px var(--s-3); margin: var(--s-2) 0 var(--s-3); font-size: var(--t-s); }
+.approve dt { color: var(--amber); }
+.approve dd { margin: 0; }
+.approve .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+
+/* 자동 되돌림 상자: 시스템이 이미 한 일. 닫기 없음 */
+.rolled { border: 2px dashed var(--rust); background: var(--paper); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0; font-size: var(--t-s); }
+.rolled .head { font-weight: 700; color: var(--rust); }
+
+/* 건강도: 칸별 점수(0~10)와 재지 못한 칸. 점수 하나로 묶지 않음 */
+.health { display: inline-flex; gap: 2px; align-items: stretch; font-size: var(--t-xs); vertical-align: middle; }
+.health span { border: 1px solid var(--mist); padding: 0 5px; background: var(--paper); color: var(--ink-2); white-space: nowrap; }
+.health span b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.health span.lo b { color: var(--rust); }
+.health span.na { border-style: dashed; color: var(--slate); }
+
+/* 세 색 등급: 꼭 필요 · 추천 · 있으면 좋음. 색과 글자 둘 다 */
+.tier { display: inline-block; font-size: var(--t-xs); font-weight: 700; border-radius: var(--r-badge); padding: 1px 6px; white-space: nowrap; border: 1.5px solid currentColor; }
+.tier.must { color: #fff; background: var(--pine); border-color: var(--pine); }
+.tier.rec { color: var(--pine); background: var(--pine-2); }
+.tier.nice { color: var(--ink-2); border-style: dashed; background: var(--paper); }
+
+/* 출처 구절 펼치기: 문장마다 어느 쪽의 어느 구절에서 왔나 */
+.quote { font-size: var(--t-xs); color: var(--ink-2); border-left: 3px solid var(--pine); background: var(--pine-2); padding: 4px 8px; margin: 4px 0 0; }
+.quote cite { display: block; font-style: normal; color: var(--haze); }
+button.srcq { font: inherit; font-size: var(--t-xs); background: none; border: 0; color: var(--pine); cursor: pointer; padding: 0 2px; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 레이더 보기: 고리 넷(쓰기·시험·살펴보기·미룸)과 칸(자리) */
+.radar { width: 100%; max-width: 520px; aspect-ratio: 1; display: block; }
+.radar text { font-family: var(--font); }
+.nextver { display: inline-block; font-size: var(--t-xs); color: var(--slate); border: 1.5px dashed var(--slate); border-radius: var(--r-badge); padding: 0 6px; margin-left: 6px; font-weight: 700; vertical-align: 2px; }
+
+</style>
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--t-s); margin: var(--s-4) 0 0; padding: 0; list-style: none; }
+  .sec { margin-top: var(--s-8); }
+  .sec > h2 { margin-top: 0; padding-top: var(--s-3); border-top: 2px solid var(--ink); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--s-3); }
+  .sw-card { background: var(--paper); border-radius: var(--r-panel); overflow: hidden; border: 1px solid var(--mist-2); font-size: var(--t-s); }
+  .sw-card .chip { height: 64px; }
+  .sw-card div.t { padding: var(--s-2) var(--s-3); }
+  .sw-card b { display: block; }
+  .sw-card code { font-size: var(--t-xs); color: var(--haze); }
+  .typescale div { display: grid; grid-template-columns: 110px 1fr; gap: var(--s-4); align-items: baseline; padding: var(--s-2) 0; border-bottom: 1px solid var(--mist-2); }
+  .typescale span.m { font-size: var(--t-xs); color: var(--haze); }
+  .spacing { display: flex; gap: var(--s-4); align-items: flex-end; flex-wrap: wrap; }
+  .spacing div { font-size: var(--t-xs); color: var(--haze); text-align: center; }
+  .spacing i { display: block; background: var(--ink); margin: 0 auto var(--s-1); }
+  .demo { background: var(--paper); border-radius: var(--r-panel); padding: var(--s-5); border: 1px solid var(--mist-2); margin: var(--s-3) 0; }
+  .demo.fog { background: var(--fog); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: var(--s-3); margin-top: var(--s-3); }
+  .rules > div { background: var(--paper); border-radius: var(--r-panel); padding: var(--s-4); font-size: var(--t-s); border: 1px solid var(--mist-2); }
+  .rules h3 { margin: 0 0 var(--s-2); font-size: var(--t-m); }
+  .dont { border-left: 4px solid var(--rust); }
+  .do { border-left: 4px solid var(--pine); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--s-3); }
+  .badge-row { display: grid; grid-template-columns: 150px 1fr 1fr; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--mist-2); font-size: var(--t-s); align-items: start; }
+  .from { font-size: var(--t-xs); color: var(--indigo); margin-top: var(--s-2); }
+  .from::before { content: "빌린 곳 "; color: var(--haze); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html" aria-current="page">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html">셋업</a>
+    <a href="화면5_새판승격.html">새 판 승격</a>
+    <a href="화면6_조직서가.html">조직 서가</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>안개지도 스타일 가이드</h1>
+  <p class="lead">다 보이되 쓸 것은 진하게, 나머지는 안개처럼 연하게. 이 한 가지가 색과 글자, 부품 모양을 모두 정합니다.</p>
+  <ul class="toc">
+    <li><a href="#color">색</a></li><li><a href="#type">글자</a></li><li><a href="#space">간격과 모서리</a></li>
+    <li><a href="#badge">근거 배지</a></li><li><a href="#fade">진하게·연하게</a></li><li><a href="#parts">부품</a></li><li><a href="#parts3">3판에서 더한 부품</a></li>
+    <li><a href="#words">말 쓰는 법</a></li><li><a href="#not">하지 않는 것</a></li><li><a href="#borrow">빌린 것과 바꾼 것</a></li>
+  </ul>
+
+  <!-- 색 -->
+  <section class="sec" id="color">
+    <h2>색</h2>
+    <p>바탕은 차가운 안개 회색, 진한 것은 먹색, 고른 것은 짙은 소나무색입니다. 나머지 색은 근거 배지와 상태에만 씁니다. 장식에 색을 쓰지 않습니다.</p>
+    <div class="swatches">
+      <div class="sw-card"><div class="chip" style="background:var(--fog)"></div><div class="t"><b>안개</b>화면 바탕<br><code>#EDF0F2</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--paper)"></div><div class="t"><b>종이</b>판, 카드<br><code>#FFFFFF</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--ink)"></div><div class="t"><b>먹</b>진한 글, 주 단추, 머리 띠<br><code>#18212B</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--haze)"></div><div class="t"><b>옅은 먹</b>연하게 둔 것의 글. 흰 바탕 대비 4.8:1<br><code>#6B7682</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--mist)"></div><div class="t"><b>안개 선</b>연한 테두리, 꽂이<br><code>#C9D0D6</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--pine)"></div><div class="t"><b>소나무</b>고른 것, 확인, 통과<br><code>#0E5A4A</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--indigo)"></div><div class="t"><b>쪽빛</b>추론, 읽고 안 고름<br><code>#34449C</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--rust)"></div><div class="t"><b>녹</b>미확인, 막힘, 실패<br><code>#A2441C</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--violet)"></div><div class="t"><b>보라</b>모델 기억<br><code>#66399B</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--amber)"></div><div class="t"><b>호박</b>갱신 제안, 반영 전<br><code>#7D5300</code></div></div>
+      <div class="sw-card"><div class="chip" style="background:var(--slate)"></div><div class="t"><b>잿빛</b>잠긴 단추<br><code>#56616C</code></div></div>
+    </div>
+    <p class="hint" style="margin-top:var(--s-3)">색만으로 뜻을 전하지 않습니다. 모든 상태는 글자나 무늬(채움, 빗금, 점선, 빈칸)를 함께 씁니다.</p>
+  </section>
+
+  <!-- 글자 -->
+  <section class="sec" id="type">
+    <h2>글자</h2>
+    <p>바깥 인터넷 없이 열리도록 시스템 글꼴 하나(맑은 고딕, 없으면 Apple SD 산돌고딕 Neo·Noto Sans KR)만 씁니다. 개성은 글꼴이 아니라 굵기 차이로 냅니다. 고른 것은 굵게, 연하게 둔 것은 보통 굵기입니다. 숫자는 자릿수를 맞춥니다.</p>
+    <div class="typescale demo">
+      <div><span class="m">36 · 첫 문장</span><span style="font-size:var(--t-3xl);font-weight:800;letter-spacing:-.03em;line-height:1.2">55개를 찾아 15개를 골랐습니다</span></div>
+      <div><span class="m">28 · 화면 제목</span><span style="font-size:var(--t-2xl);font-weight:700">고른 것으로 만든 셋업</span></div>
+      <div><span class="m">22 · 절 제목</span><span style="font-size:var(--t-xl);font-weight:700">어떻게 줄였나</span></div>
+      <div><span class="m">18 · 소제목</span><span style="font-size:var(--t-l);font-weight:700">정거장 위치 자료</span></div>
+      <div><span class="m">15 · 본문</span><span>가입 없이 받을 수 있고, 한 번 받으면 앞뒤로 지나갈 길까지 계산할 수 있어서</span></div>
+      <div><span class="m">13 · 보조</span><span style="font-size:var(--t-s);color:var(--ink-2)">상자를 누르면 그 단계에 든 것이 펼쳐집니다</span></div>
+      <div><span class="m">12 · 배지, 표 머리</span><span style="font-size:var(--t-xs);color:var(--haze)">찾은 길 · 검색한 말 · 사이트</span></div>
+    </div>
+    <p class="hint">줄 길이는 72자 안쪽, 줄 간격 1.6. 한국어는 낱말 단위로 줄을 바꿉니다(word-break: keep-all).</p>
+  </section>
+
+  <!-- 간격 -->
+  <section class="sec" id="space">
+    <h2>간격과 모서리</h2>
+    <p>간격은 4의 배수 여덟 단계. 모서리는 위계마다 다릅니다: 판 6, 단추 4, 꽂이·칩 3, 배지 2. 그림자는 쓰지 않고 선과 면으로 나눕니다.</p>
+    <div class="spacing demo">
+      <div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div>
+      <div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div>
+      <div><i style="width:48px;height:48px"></i>48</div><div><i style="width:64px;height:64px"></i>64</div>
+    </div>
+  </section>
+
+  <!-- 배지 -->
+  <section class="sec" id="badge">
+    <h2>근거 배지</h2>
+    <p>항목·카드·부품마다 반드시 붙습니다. 숨기는 설정이 없고, 누르면 출처 경로가 열립니다. 넷은 색이 아니라 테두리 꼴로도 구분됩니다.</p>
+    <div class="demo">
+      <div class="badge-row"><span class="b b-ok">확인</span><span>열어 본 쪽이 붙음. 고를 수 있는 것은 이것뿐</span><span class="hint">꽉 찬 소나무색, 흰 점</span></div>
+      <div class="badge-row"><span class="b b-inf">추론</span><span>안개지도가 보탠 판단(이유, 범위안, 확신)</span><span class="hint">쪽빛 점선 테두리, 빈 점</span></div>
+      <div class="badge-row"><span class="b b-unv">미확인</span><span>확인한 쪽이 없거나 출처 고리가 끊김</span><span class="hint">녹색 빗금 바탕, 물음표</span></div>
+      <div class="badge-row"><span class="b b-mem">모델 기억</span><span>언어 모델이 알던 것. 씨앗으로 쓰되 다른 배지와 겹쳐 붙음</span><span class="hint">보라 점 테두리, 마름모</span></div>
+      <div class="badge-row"><span class="b b-inf">추론</span><span>뺀 것에 붙으면 빼기 판단이 추론이라는 뜻. 이름과 소개만 보고 뺌</span><span class="hint">버린 쪽 다시 보기에서 열어 맞게 뺀 것을 확인했으면 확인</span></div>
+      <div class="badge-row"><span><span class="b b-mem">모델 기억</span> <span class="b b-unv">미확인</span></span><span>모델이 말했지만 아직 열어 본 쪽이 없음. 근거로 쓰지 않음</span><span class="hint">겹쳐 붙인 예</span></div>
+    </div>
+    <p class="from">Scite의 근거 갈래 배지. 내용의 입장이 아니라 확인했는지로 바꿈</p>
+  </section>
+
+  <!-- 진하게 연하게 -->
+  <section class="sec" id="fade">
+    <h2>진하게·연하게</h2>
+    <p>결과에는 다섯 상태가 있습니다. 진하게는 고른 것 하나뿐이고, 나머지 넷은 연하게 남깁니다. 어느 상태도 숨기지 않습니다.</p>
+    <div class="grid2 demo fog">
+      <div class="cand chosen"><span class="name">CelesTrak 궤도 자료</span><span class="why"><b>고른 까닭</b>가입 없이 받고 앞뒤 길까지 계산</span><div class="meta"><span class="b b-ok">확인</span></div></div>
+      <div class="cand faded"><span class="name">CesiumJS</span><span class="why"><b>고르지 않은 까닭</b>기본 지구 사진을 쓰려면 가입이 필요하고, 점 하나 그리기에는 너무 큼</span><div class="meta"><span class="b b-ok">확인</span></div><div class="acts"><button class="btn small quiet" type="button">이것도 가져오기</button></div></div>
+      <div class="cand faded" style="border-style:dashed"><span class="name">Skyfield</span><span class="why"><b>읽지 않은 까닭</b>계산을 맡기는 안쪽 도구를 대신 읽어서</span><div class="meta"><span class="b b-unv">미확인</span></div><div class="acts"><button class="btn small quiet" type="button">이것도 가져오기</button></div></div>
+      <div class="cand dropped"><span class="name">새 계산법 성능 발표</span><span class="why"><b>뺀 까닭</b>우리가 쓰는 계산법이 아니라서. 이름과 소개만 보고 뺌</span><div class="meta"><span class="b b-inf">추론</span></div></div>
+      <div class="cand unverified"><span class="name">궤도 올리기</span><span class="why"><b>아직 못 씀</b>확인한 쪽이 없음</span><div class="meta"><span class="b b-mem">모델 기억</span><span class="b b-unv">미확인</span></div><div class="acts"><button class="btn small" type="button" aria-disabled="true">고르기</button></div><p class="lockwhy">열어 본 쪽이 붙지 않은 것은 고를 수 없음</p></div>
+    </div>
+    <div class="rules">
+      <div class="do"><h3>진하게</h3>고른 것만. 꽉 찬 소나무색 면, 흰 굵은 글, 고른 까닭 한 줄.</div>
+      <div class="do"><h3>연하게</h3>흰 바탕에 옅은 먹 글, 보통 굵기, 까닭은 늘 함께. 눌러서 자세히 볼 수 있고 가져올 수 있음.</div>
+      <div class="do"><h3>렌즈</h3>무엇을 진하게 볼지 바꿔도 맞지 않는 것은 흐려지기만(불투명도 28%) 하고 자리를 지킴.</div>
+      <div class="dont"><h3>하지 않음</h3>"고른 것만 보기", "더 보기"로 접기, 확신 높은 N개만. 접힌 쪽은 사실상 숨김.</div>
+    </div>
+    <p class="from">ResearchRabbit의 필터에 맞는 것 진하게·나머지 흐리게, 점 모양 네 상태</p>
+  </section>
+
+  <!-- 부품 -->
+  <section class="sec" id="parts">
+    <h2>부품</h2>
+
+    <h3>진행 레일</h3>
+    <p class="hint">사용자 흐름 화면 맨 위(새 판 승격·조직 서가에는 없음). 퍼센트 대신 단계와 막힌 곳. 들르지 않아도 되는 단계는 점선. 앞 칸이 끝나지 않았다고 칸을 잠그지 않습니다.</p>
+    <ol class="rail">
+      <li class="done">구상과 범위<b>확인함</b></li><li class="done">모으고 고르기<b>끝남</b><span class="sub">못 본 곳 4</span></li>
+      <li class="optional">과정 보기<b>들르지 않아도 됨</b></li><li class="now">개념 익히기<b>지금</b></li><li class="blocked">셋업<b>검사 1개 실패</b></li>
+    </ol>
+    <ol class="rail">
+      <li class="auto">구상과 범위<b>스스로 정함</b><span class="sub">건너뛴 이유 보기</span></li><li class="now">모으고 고르기<b>모으는 중</b><span class="sub">못 본 곳 2</span></li>
+      <li class="optional">과정 보기<b>들르지 않아도 됨</b></li><li class="optional">개념 익히기<b>들르지 않아도 됨</b></li><li>셋업<b>고른 결과가 있어야 함</b></li>
+    </ol>
+    <p class="hint">둘째 줄: 범위안 확신이 높아 사람 확인을 건너뛴 경우. 쪽빛 점선 칸에 "스스로 정함"과 건너뛴 이유가 남습니다.</p>
+    <p class="from">Elicit의 보고서 단계 막대. 스스로 정함 표시와 칸 안 못 본 곳 수는 UI/UX 설계서</p>
+
+    <h3>판 표시</h3>
+    <div class="ver"><span class="chip strong">결과 첫째 판</span><span class="chip">범위안 첫째 판으로 찾음</span><span class="chip update">갱신 제안 있음</span></div>
+    <p class="from">Elicit의 판 선택기. 덮어쓰지 않고 기댄 판을 함께 보이게 바꿈</p>
+
+    <h3>순서도 상자</h3>
+    <p class="hint">누르면 그 단계에 든 항목 이름이 펼쳐짐. 빠진 것은 옆 점선 상자에 이유 묶음과 수.</p>
+    <div class="flow">
+      <button class="stage" type="button"><span class="n">44</span>개 볼 만함<span class="src">이름과 소개로 거름</span></button><div></div>
+      <div class="arrow"></div><div class="out"><b>읽지 않고 미룸 22</b><ul><li>비슷한 것을 먼저 읽음 16</li><li>덜 급해서 미룸 4</li><li>열리지 않거나 글이 안 보임 2</li></ul></div>
+      <button class="stage chosen-stage" type="button"><span class="n">15</span>개 고름<span class="src">자리마다 첫째와 함께 쓸 것</span></button><div></div>
+    </div>
+    <p class="from">PRISMA 2020 흐름도, Covidence 제외 이유 목록</p>
+
+    <h3>서가</h3>
+    <section class="shelf">
+      <div class="label"><h3>3D 지구 그리기</h3><p>화면에 둥근 지구를 그리는 부품과 사진</p><span class="count">13개 가운데 2개</span></div>
+      <div>
+        <div class="front"><div class="cand chosen"><span class="name">Globe.gl</span><span class="why">설치도 가입도 없이 한 줄로 불러 쓸 수 있어서</span></div><div class="cand chosen"><span class="name">NASA 지구 사진</span><span class="why">누구나 쓸 수 있는 사진이라서</span></div></div>
+        <div class="back"><span class="hint">고르지 않은 11개</span><button class="spine read" type="button">CesiumJS</button><button class="spine read" type="button">NASA WorldWind</button><button class="spine unread" type="button">three.js</button><button class="spine unread" type="button">OrbitsGL</button><button class="spine brought" type="button">GlobWeb</button></div>
+      </div>
+    </section>
+    <div class="legend"><span><i class="sw chosen"></i>고름</span><span><i class="sw read"></i>읽고 고르지 않음</span><span><i class="sw unread"></i>읽지 않음</span><span><i class="sw out"></i>처음에 뺌</span><span><span class="spine brought" style="padding:0 6px">굵은 초록 테두리</span>가져올 것에 넣음</span></div>
+    <p class="from">ResearchRabbit의 목록과 지도. 인용 축 대신 자리(서가 칸)로 묶음</p>
+
+    <h3>출처 경로 서랍</h3>
+    <div class="grid2">
+      <div class="drawer" style="position:static">
+        <span class="state"><i class="sw chosen"></i>고름 <span class="b b-ok">확인</span></span>
+        <h3>satellite.js</h3>
+        <ol class="path">
+          <li><span class="lvl">찾은 길</span>웹 검색</li>
+          <li><span class="lvl">검색한 말</span>웹에서 위성 위치 계산하는 부품</li>
+          <li><span class="lvl">사이트</span>github.com</li>
+          <li><span class="lvl">읽은 쪽</span>shashwatak/satellite-js</li>
+          <li class="end"><span class="lvl">항목</span>satellite.js</li>
+        </ol>
+      </div>
+      <div class="drawer" style="position:static">
+        <span class="state"><i class="sw unread"></i>읽지 않음 <span class="b b-unv">미확인</span></span>
+        <h3>Skyfield</h3>
+        <ol class="path">
+          <li><span class="lvl">찾은 길</span>우주 도메인 부품 초안의 궤도 갈래</li>
+          <li><span class="lvl">검색한 말</span>검색 없이 목록에서 읽음</li>
+          <li><span class="lvl">사이트</span>rhodesmill.org</li>
+          <li class="gap"><span class="lvl">읽은 쪽</span>읽지 않음, 이어 그리지 않음</li>
+          <li class="end"><span class="lvl">항목</span>Skyfield</li>
+        </ol>
+      </div>
+    </div>
+    <p class="from">dbt Catalog의 계보와 오른쪽 상세 판. 끊긴 고리는 점선, 이어 그리지 않음</p>
+
+    <h3>숫자 셋과 못 본 곳</h3>
+    <p class="hint">칸마다 세 상태 가운데 하나: 값, 셀 수 없음(계산할 수 없음), 자료 없음(아직 정하지 않음). 0이나 빈칸, 회색 자리표시로 채우지 않습니다. 못 본 곳은 숫자 셋 바로 아래.</p>
+    <div class="tally">
+      <div><div class="k">볼 만한 것 가운데 읽은 것</div><div class="v">22 <small>/ 44</small></div><div class="x">값</div></div>
+      <div><div class="k">남이 만든 목록과 견줌</div><div class="v cant">셀 수 없음<span class="state">막힘</span></div><div class="x">견줄 다른 조사 기록이 없음. 0이 아닙니다</div></div>
+      <div><div class="k">이름만 알고 안 본 곳</div><div class="v nodata">자료 없음</div><div class="x">이 조사는 안 본 곳을 적지 않았음</div></div>
+    </div>
+    <ul class="unseen"><li>Space-Track 계정 뒤 자료 <span class="r">가입해야 보임</span></li></ul>
+    <div class="wall item system"><span class="tag">막힘</span>견줄 다른 조사 기록이 없어 겹침을 셀 수 없습니다. 기록이 들어오면 스스로 다시 셉니다. <button class="btn small" type="button" aria-disabled="true">겹친 목록 보기</button></div>
+    <p class="from">세 상태와 바로 아래 못 본 곳은 UI/UX 설계서</p>
+
+    <h3>막힘 상자</h3>
+    <p class="hint">막힌 일은 사라지지 않고 잠긴 단추와 이유로 남습니다. 막힘마다 단추를 하나 이상 잠그고, 무엇이·누가 풀 수 있나·잠긴 것·다음 할 일을 한 묶음으로 둡니다. 닫기 단추가 없고, 풀리면 기록에 남습니다. 누가 풀 수 있느냐에 따라 넷으로 나뉩니다.</p>
+    <div class="grid2">
+      <div class="wall" style="margin:0">
+        <div class="head"><span class="tag">막힘</span>내가 풀 수 있음</div>
+        <dl><dt>무엇이</dt><dd>검사를 통과하지 못한 부품이 있음</dd><dt>누가 풀 수 있나</dt><dd>나</dd><dt>잠긴 것</dt><dd>받는 단추 셋</dd></dl>
+        <div class="acts"><button class="btn primary" type="button">다른 후보로 다시 검사</button><button class="btn" type="button" aria-disabled="true">도커 컴포즈 받기</button></div>
+      </div>
+      <div class="wall" style="margin:0">
+        <div class="head"><span class="tag">막힘</span>다른 사람이 풀어야 함</div>
+        <dl><dt>무엇이</dt><dd>열람 권한이 없는 서가</dd><dt>누가 풀 수 있나</dt><dd>서가 주인</dd><dt>잠긴 것</dt><dd>겹쳐 보기</dd></dl>
+        <div class="acts"><button class="btn primary" type="button">열람 요청 보내기</button></div>
+      </div>
+      <div class="wall" style="margin:0">
+        <div class="head"><span class="tag">막힘</span>풀 사람이 정해지지 않음</div>
+        <dl><dt>누가 풀 수 있나</dt><dd>자료 없음</dd><dt>잠긴 것</dt><dd>겹쳐 보기, 요청 보내기</dd></dl>
+        <div class="acts"><button class="btn" type="button" aria-disabled="true">열람 요청 보내기</button></div>
+        <p class="lockwhy">요청을 받을 사람이 정해지지 않았습니다</p>
+      </div>
+      <div class="wall system" style="margin:0">
+        <div class="head"><span class="tag">막힘</span>시스템이 풂</div>
+        <dl><dt>무엇이</dt><dd>관문을 넘지 못한 새 판</dd><dt>누가 풀 수 있나</dt><dd>다음 판을 다시 채점(사람이 누를 단추 없음)</dd><dt>잠긴 것</dt><dd>올리기</dd></dl>
+        <div class="acts"><button class="btn" type="button" aria-disabled="true">올리기</button></div>
+      </div>
+    </div>
+    <h3>행 안 막힘</h3>
+    <div class="cand faded" style="max-width:520px"><span class="name">궤도 올리기</span><div class="meta"><span class="b b-mem">모델 기억</span><span class="b b-unv">미확인</span></div>
+      <div class="acts"><button class="btn small" type="button" aria-disabled="true">고르기</button><button class="btn small quiet" type="button">이것도 가져오기</button></div>
+      <p class="lockwhy">읽고 판정하지 않은 항목이라 고를 수 없습니다. 가져와서 다음 조사에서 읽으면 고를 수 있습니다.</p></div>
+    <p class="hint">"그래도 고르기" 같은 강행 단추는 두지 않습니다. 가져오기는 옅은 보조 단추라 막힘을 푸는 주 행동으로 권하지 않습니다.</p>
+    <h3>막힘이 아닌 것</h3>
+    <div class="hold" style="max-width:640px"><b>무중단 배포는 올릴 곳이 정해지면</b> 결정을 기다리는 기능입니다. 막힘(녹빛 실선)과 헷갈리지 않게 잿빛 점선으로 둡니다. 다른 분류라 따로 둔 서가도 막힘 모양을 쓰지 않습니다. 운영자 승인을 기다리는 것은 황토빛 승인 대기 상자(3판 부품).</div>
+    <p class="hint">잠긴 단추도 키보드로 닿고, 화면 글과 단추에 머물렀을 때 나오는 글이 같습니다.</p>
+    <p class="from">잠긴 단추 + 이유 + 풀 수 있는 사람의 틀은 UI/UX 설계서. 막힘과 보류를 다른 모양으로 나눈 것은 안개지도</p>
+
+    <h3>상태 글자와 견주는 표</h3>
+    <div style="display:flex;gap:var(--s-2);flex-wrap:wrap;margin-bottom:var(--s-3)"><span class="stt live">올라감</span><span class="stt ok">승격 후보</span><span class="stt wait">운영자 결정 기다림</span><span class="stt held">승격 보류</span><span class="stt stop">승격 멈춤</span><span class="stt paused">멈춤</span></div>
+    <p class="hint">승격 보류는 재면 풀리는 상태라 보류 상자와 같은 잿빛 점선, 멈춤은 운영자가 끝낸 결정이라 잿빛 실선으로 나눕니다.</p>
+    <table class="plain cmp" style="max-width:560px"><tr><th>항목</th><th>지금 쓰는 판</th><th>새 판</th></tr>
+      <tr><td>범용 정답률</td><td>62%</td><td class="up">64%</td></tr>
+      <tr><td>확인 요청 수(덜 묻기)</td><td>3</td><td class="up">2</td></tr>
+      <tr><td>쓴 양</td><td>38</td><td class="down">52</td></tr>
+      <tr><td>묻지 않은 실수</td><td>1</td><td class="nobase">1 <span class="hint">기준 자료 없음</span></td></tr></table>
+    <p class="hint">나아짐·나빠짐은 색만이 아니라 글자로도 적습니다. 숫자는 예시입니다.</p>
+
+    <h3>겹친 서가 칸</h3>
+    <table class="grid-org" style="max-width:560px"><tr><th>자리</th><th>김**</th><th>이**</th><th>모두</th></tr>
+      <tr><th>궤도 자료</th><td class="done">조사함</td><td class="gap">-</td><td>조사됨</td></tr>
+      <tr class="gaprow"><th>위험 판정</th><td class="gap">-</td><td class="gap">-</td><td><b>빈 곳</b></td></tr></table>
+
+    <h3>셋업 부품 표</h3>
+    <table class="parts">
+      <thead><tr><th>자리</th><th>부품</th><th>고른 이유</th><th>조각</th><th>띄워 보기 검사</th></tr></thead>
+      <tbody>
+        <tr><td>위치 계산하는 법</td><td class="part"><b>satellite.js</b></td><td>서버 없이 브라우저가 계산 <span class="b b-ok">확인</span></td><td><span class="reuse">전에 검증된 조각</span></td><td><span class="ck pass">통과</span></td></tr>
+        <tr class="fail"><td>위치 계산하는 법</td><td class="part"><b>satellite.js 새 판</b></td><td>갱신 제안 <span class="b b-unv">미확인</span> <span class="hint">조사에서 읽지 않은 부품</span></td><td><span class="reuse">바꾼 조각</span></td><td><span class="ck fail">실패</span></td></tr>
+        <tr><td>세상에 올리기</td><td class="part"><b>GitHub Pages</b></td><td>서버 없이 올림 <span class="b b-ok">확인</span></td><td><span class="reuse new">이번에 새로</span></td><td><span class="ck none">하지 않음</span></td></tr>
+      </tbody>
+    </table>
+    <p class="from">Railway의 부품 판과 탭, Dev Containers의 부품 표 칸</p>
+
+    <h3>체험 실행과 내려받기 단추</h3>
+    <div class="grid2">
+      <div class="launch ready"><p class="hint" style="margin-top:0">검사를 통과한 순간 판 고정됨</p><div class="row"><button class="btn trial" type="button">체험 실행</button><button class="btn" type="button">도커 컴포즈 내려받기</button><button class="btn quiet" type="button">자기 클러스터용 파일 받기</button></div></div>
+      <div class="launch"><p class="hint" style="margin-top:0">검사 실패, 판 고정 안 함</p><div class="row"><button class="btn trial" type="button" aria-disabled="true">체험 실행</button><button class="btn" type="button" aria-disabled="true">도커 컴포즈 내려받기</button><button class="btn quiet" type="button" aria-disabled="true">자기 클러스터용 파일 받기</button></div><p class="lockwhy">체험 실행과 내려받기는 같은 판에 묶여 함께 잠깁니다. 검사를 통과하지 않은 판은 띄우지도 내려받지도 않습니다.</p></div>
+    </div>
+    <p class="from">Render의 검토 화면(오류가 있으면 배포 대신 오류). 숨기지 않고 잠근 채 이유</p>
+
+    <h3>갱신 제안</h3>
+    <div class="update">
+      <span class="tag">갱신 제안</span>
+      <h3>위치 계산 부품 새 판</h3>
+      <div class="badges4" style="display:flex;gap:var(--s-2);flex-wrap:wrap;margin-bottom:var(--s-3)">
+        <span class="chip" style="border:1px solid var(--mist);padding:2px 8px;font-size:var(--t-xs)">나온 지 9일</span><span class="chip" style="border:1px solid var(--mist);padding:2px 8px;font-size:var(--t-xs)">이미 올린 곳 12%</span><span class="chip" style="border:1px solid var(--mist);padding:2px 8px;font-size:var(--t-xs)">올렸을 때 검사 통과 71%</span><span class="chip" style="border:1px solid var(--mist);padding:2px 8px;font-size:var(--t-xs)">믿을 만함 낮음</span>
+      </div>
+      <dl><dt>무엇이 바뀌나</dt><dd class="diff"><del>5.x</del> → <ins>6.0</ins></dd><dt>우리 검사</dt><dd><span class="ck fail">실패</span></dd><dt>안 바꾸면</dt><dd>알려진 위험 없음</dd><dt>영향받는 자리</dt><dd>위치 계산하는 법 하나</dd></dl>
+      <button class="btn" type="button">초안 판 보기</button> <button class="btn quiet" type="button">이 판은 건너뛰기</button>
+    </div>
+    <p class="hint">판 번호와 수는 모양을 보이려는 예시입니다.</p>
+    <p class="from">Dependabot의 변경 기록·호환 점수, Renovate의 네 배지. "안 바꾸면"과 "영향받는 자리"를 더함</p>
+
+    <h2 style="margin-top:var(--s-7)" id="parts3">3판에서 더한 부품</h2>
+    <p class="hint">받는 방식, 범위안 그림, 체험 실행, 운영자 승인을 화면에 넣으며 더한 일곱 가지입니다. 숫자는 모두 예시입니다.</p>
+
+    <h3>점선 짐작</h3>
+    <p class="hint">사람이 적지 않은 꼭 필요한 값은 비워 두지 않고 짐작으로 채워 보이고, 누르면 바꿉니다. 쪽빛 점선은 추론 배지와 같은 뜻입니다. 사람이 고치면 실선 "고침"으로 바뀝니다.</p>
+    <div class="demo"><span style="font-size:var(--t-s)">누가 쓰나 </span><button class="guess" type="button">나 혼자, 개인 공부용</button> <span style="font-size:var(--t-s)">  올릴 곳 </span><button class="guess fixed" type="button">GitHub Pages</button>
+      <p class="hint" style="margin:var(--s-2) 0 0">짐작입니다, 틀리면 누르세요.</p></div>
+    <p class="from">ChatGPT deep research의 시작 전 계획 고치기. 빈칸 대신 짐작을 먼저 보이는 것은 안개지도</p>
+
+    <h3>되묻기 카드</h3>
+    <p class="hint">답에 따라 범위가 크게 바뀌고 짐작하기 어려운 것만 묻습니다. 한 번에 다섯까지, 답마다 추천 답이 있고 "모름"도 답입니다. 묻거나 확인받은 횟수는 판마다 줄어야 할 수로 남습니다.</p>
+    <div class="clarify"><span class="n">되묻기 1 / 2</span><span class="q">정거장 위치는 몇 km까지 틀려도 되나요?</span>
+      <div class="imp">답에 따라 바뀌는 것: 위치 계산 방법과 견줄 자료가 달라짐</div>
+      <div class="opts"><button type="button">100 m 안</button><button type="button" class="rec">몇 km 안</button><button type="button">대략 대륙 위</button><button type="button">모름</button></div></div>
+    <span class="askcount">묻거나 확인받은 횟수 <b>2</b> 지난 판 3</span>
+    <p class="from">ASReview의 확신 낮은 것만 사람에게 보이기, 묻는 개수 한도는 Spec Kit의 되묻기 방식</p>
+
+    <h3>여섯 칸 띠</h3>
+    <p class="hint">범위안을 흐름 단계 여섯 칸으로 그립니다. 칸마다 볼 곳(초록 줄)과 안 볼 곳(흐린 점선)을 사이트 이름·링크·거기서 볼 내용·이유와 함께. 짐작으로 넣은 곳은 쪽빛 점선 줄입니다.</p>
+    <div class="band6">
+      <div class="cell"><b>목표<small>1</small></b><span class="site guessed"><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a><span class="what">자료 이용 조건</span><span class="why">웹에 올려도 되는지</span></span></div>
+      <div class="cell"><b>자료<small>2</small></b><span class="site"><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak</a><span class="what">정거장 궤도 자료</span><span class="why">가입 없이 받음</span></span><span class="site skip"><a href="https://www.space-track.org/" target="_blank" rel="noopener">Space-Track</a><span class="why">계정이 필요해 안 봄</span></span></div>
+      <div class="cell"><b>방법<small>1</small></b><span class="site">궤도 계산 원전 문서<span class="what"><span class="term" title="받은 궤도 자료를 지금 위치로 바꾸는 계산">궤도 전파</span></span></span></div>
+      <div class="cell"><b>만들기<small>2</small></b><span class="site"><a href="https://www.npmjs.com/" target="_blank" rel="noopener">npm</a><span class="what">3D 지구 부품</span></span></div>
+      <div class="cell"><b>검증<small>1</small></b><span class="site">공개 추적 사이트<span class="what">위치 견주기</span></span></div>
+      <div class="cell"><b>내놓기<small>1</small></b><span class="site"><a href="https://docs.github.com/pages" target="_blank" rel="noopener">GitHub Pages</a><span class="what">올리는 법</span></span></div>
+    </div>
+    <p class="from">흐름 단계 띠는 안개지도(사람이 정함). 안 볼 곳을 흐리게 남기는 것은 ResearchRabbit의 진하게·흐리게</p>
+
+    <h3>사유별 숫자 상자</h3>
+    <p class="hint">순서도에서 빠진 것을 정해진 사유 목록으로 나누고 사유마다 수를 붙입니다. 사유 목록은 조사마다 새로 짓지 않습니다.</p>
+    <div class="flow" style="grid-template-columns:minmax(0,320px)"><div class="out"><b>처음에 뺌 11</b><ul class="reasons"><li>하려는 일과 다름<span class="c">5</span></li><li>가입이나 열쇠가 필요함<span class="c">2</span></li><li>다른 것을 다시 소개한 글<span class="c">2</span></li><li>내 서버나 설치가 필요함<span class="c">2</span></li></ul></div></div>
+    <p class="from">PRISMA 2020 흐름도의 단계별 제외 사유와 수</p>
+
+    <h3>범위 숫자</h3>
+    <p class="hint">추정한 값은 한 숫자로 쓰지 않고 구간으로 씁니다. 가운데 금은 가장 그럴듯한 값, 빗금은 구간. 한계 문구는 접지 않습니다.</p>
+    <div class="tally" style="grid-template-columns:1fr;max-width:340px"><div><div class="k">아직 못 찾았을 수</div><div class="v">약 9 <small>4~15</small></div>
+      <span class="range"><span class="bar"><i style="left:16%;width:44%"></i><em style="left:36%"></em></span><span class="ends"><span>0</span><span>25</span></span></span>
+      <div class="x">두 찾은 길이 함께 찾은 수로 추정. 두 길이 서로 기대면 적게 나올 수 있습니다</div></div></div>
+    <p class="from">정보검색 평가의 겹침으로 못 찾은 수 추정(포획-재포획). 한 숫자 대신 구간은 안개지도</p>
+
+    <h3>체험 실행 버튼과 남은 시간</h3>
+    <p class="hint">버튼 하나로 먼저 띄워 봅니다. 모든 사용자에게 시간과 자원이 정해져 있어 남은 시간을 늘 보이고, 막히면 내려받기로 이어 씁니다. 목표는 누른 뒤 1분 안에 브라우저가 열리는 것.</p>
+    <div class="demo" style="display:flex;gap:var(--s-3);flex-wrap:wrap;align-items:center">
+      <button class="btn trial" type="button">체험 실행</button><span class="left">남은 시간 28분</span><span class="left low">남은 시간 4분</span><span class="left off">체험 끝남</span>
+      <button class="btn" type="button">도커 컴포즈 내려받기</button></div>
+    <p class="from">Railway의 한 번에 띄우기, Render의 오류가 있으면 버튼 대신 오류. 남은 시간 표시는 안개지도</p>
+
+    <h3>승인 대기 상자</h3>
+    <p class="hint">되돌릴 수 없는 일은 관문을 넘어도 운영자가 승인해야 진행합니다. 막힘(녹빛)이 아니라 결정을 기다리는 상태라 황토빛입니다. 운영자에게만 보이고, 승인·거절 모두 결정 기록에 남습니다.</p>
+    <div class="approve" style="max-width:640px"><div class="head"><span class="tag">승인 대기</span>되돌릴 수 없는 일이 들어 있어 운영자 승인을 기다립니다</div>
+      <dl><dt>무엇이</dt><dd>지난 조사 기록의 형식을 바꿈</dd><dt>누가 정하나</dt><dd>운영자</dd></dl>
+      <div class="acts"><button class="btn primary" type="button">승인</button><button class="btn" type="button">거절</button></div></div>
+    <div class="rolled" style="max-width:640px"><div class="head">이전 판으로 스스로 되돌렸습니다</div>올린 뒤 정답률이 기준 아래로 떨어져 일곱째 판으로 되돌렸습니다. 다음 판이 관문을 넘어야 다시 올라갑니다.</div>
+    <p class="from">Railway·Render의 되돌리기, Renovate의 체크해야 만들어지는 승인. 승인과 막힘을 다른 색으로 나눈 것은 안개지도</p>
+
+    <h3>세 색 등급과 건강도</h3>
+    <div class="demo"><span class="tier must">꼭 필요</span> <span class="tier rec">추천</span> <span class="tier nice">있으면 좋음</span>
+      <span style="margin-left:var(--s-4)" class="health" aria-label="건강도"><span>지금도 관리 <b>10</b></span><span>코드 검토 <b>8</b></span><span class="lo">알려진 취약점 <b>3</b></span><span class="na">서명한 배포 재지 못함</span></span></div>
+    <p class="hint">건강도는 칸마다 0~10 점수로, 하나로 합치지 않습니다. 재지 못한 칸은 0이 아니라 점선으로 "재지 못함".</p>
+    <p class="from">OpenSSF Scorecard의 칸별 점수(0~10). 세 색은 기술 레이더의 고리를 셋업 고르기에 맞게 줄임</p>
+  </section>
+
+  <!-- 말 -->
+  <section class="sec" id="words">
+    <h2>말 쓰는 법</h2>
+    <div class="rules">
+      <div class="do"><h3>쉬운 말</h3>"API" 대신 "부르면 답해 주는 곳", "TLE" 대신 "궤도 자료". 원래 이름은 괄호나 개념 카드에.</div>
+      <div class="do"><h3>내부 번호 숨김</h3>조사 번호, 관문 번호, 칸 번호, 화면 번호를 사람용 화면에 쓰지 않음. AI용 파일에만.</div>
+      <div class="do"><h3>제목은 명사형</h3>"어떻게 줄였나", "고른 것으로 만든 셋업". 대시나 콜론으로 부제를 달지 않음.</div>
+      <div class="do"><h3>단추는 하는 일 그대로</h3>"이 범위로 조사 시작", "이것도 가져오기", "도커 컴포즈 받기". 누른 뒤 알림도 같은 말.</div>
+      <div class="do"><h3>까닭은 늘 한 줄</h3>고른 까닭, 고르지 않은 까닭, 뺀 까닭, 읽지 않은 까닭. 상태마다 이름을 다르게.</div>
+      <div class="do"><h3>모르면 모른다고</h3>빈칸 대신 "모름, 적어 주면 고르는 데 씀", "기록 없음", "견줄 목록 없음".</div>
+    </div>
+  </section>
+
+  <!-- 하지 않는 것 -->
+  <section class="sec" id="not">
+    <h2>하지 않는 것</h2>
+    <table class="plain">
+      <tr><th>흔한 선택</th><th>하지 않는 이유</th></tr>
+      <tr><td>확신 높은 N개만 보이고 나머지는 "더 보기"로 접기</td><td>접힌 쪽은 사실상 숨김이고, 인기 도구 쏠림을 화면이 만듦</td></tr>
+      <tr><td>"모두 고르기" 한 번에 선택</td><td>확인 안 된 것이 섞여 들어갈 통로가 됨</td></tr>
+      <tr><td>막힘을 잠깐 뜨는 알림이나 닫을 수 있는 띠로</td><td>닫으면 진행할 수 있어 보임</td></tr>
+      <tr><td>"모두 확인됨" 같은 묶음 배지</td><td>항목마다의 표시를 한 줄 요약이 덮어 과신을 부름</td></tr>
+      <tr><td>모으는 중 퍼센트 막대</td><td>볼 곳 전체 수를 모름</td></tr>
+      <tr><td>빈칸을 회색 자리표시로 채우기</td><td>"아직 안 채움"과 "채우면 안 됨"이 구분되지 않음</td></tr>
+      <tr><td>셋업을 새 근거로 자동 갱신</td><td>조용히 덮어쓰면 고른 이유 추적과 재현이 끊김</td></tr>
+      <tr><td>확인 안 된 후보를 "그래도 고르기"로 강행</td><td>확인하고 쓴다는 원칙이 화면 한 번 누름으로 무너짐. 가져와 다음 조사에서 읽은 뒤에만 고름</td></tr>
+      <tr><td>범위 확인 뒤 조사 시작을 한 번 더 누르게 함</td><td>같은 뜻의 확인을 두 번 받음. 범위 확인이 곧 조사 시작</td></tr>
+      <tr><td>앞 칸이 끝나지 않았다고 진행 레일 칸을 잠금</td><td>들르지 않아도 되는 칸까지 막혀 보임. 잠그는 것은 막힘 상자의 일</td></tr>
+      <tr><td>판을 받거나 띄울 때 고정</td><td>검사한 판과 나간 판이 달라질 틈이 생김. 검사를 통과한 순간 고정</td></tr>
+      <tr><td>추정한 값을 한 숫자로</td><td>과신을 부름. 구간과 한계 문구를 함께</td></tr>
+      <tr><td>건강도를 종합 점수 하나로</td><td>재지 못한 칸이 낮은 점수에 섞여 보임. 칸마다 점수, 재지 못한 칸은 "재지 못함"</td></tr>
+      <tr><td>모든 후보를 사람에게 하나씩 묻기</td><td>묻는 것도 비용. 확신이 낮은 것만, 한 번에 다섯까지</td></tr>
+      <tr><td>체험이 막히면 기다리라고만 함</td><td>내려받기로 이어 쓰는 길을 막힘 상자에 함께 둠</td></tr>
+      <tr><td>서버 셋업을 발표용 보여 주기로 부르기</td><td>서비스가 목적이라 서버 셋업은 모든 사용자의 시간·자원을 제한한 체험 실행</td></tr>
+    </table>
+  </section>
+
+  <!-- 빌린 것 -->
+  <section class="sec" id="borrow">
+    <h2>빌린 것과 바꾼 것</h2>
+    <p>모범 서비스 셋(Elicit, ResearchRabbit, Railway)과 보조 서비스(3판에서 ASReview, Backstage, 기술 레이더, OpenSSF Scorecard를 더함)에서 빌린 것, 그리고 안개지도의 의도(과정 증명, 연하게 남김, 바로잡기는 열어 둔 길)에 맞게 바꾼 것입니다. 근거와 출처는 <a href="모범서비스_조사.md">모범서비스_조사.md</a>.</p>
+    <div class="scroll"><!--빌린표-->
+<table class="plain">
+<tr><th>서비스</th><th>빌린 것</th><th>우리 화면</th><th>바꾼 것</th><th>왜 바꿨나</th></tr>
+<tr><td>Elicit</td><td>지금 단계를 보이는 막대</td><td>모든 화면 위 진행 레일</td><td>퍼센트 없이 단계와 막힌 곳만. 과정 보기·개념 익히기는 &quot;들르지 않아도 됨&quot; 점선 칸</td><td>볼 곳 전체 수를 모르니 퍼센트는 거짓이 됨. 사용자가 할 일은 셋뿐이라 들를 곳과 안 들러도 될 곳을 나눔</td></tr>
+<tr><td>Elicit</td><td>판정마다 이유와 근거 인용</td><td>후보 카드의 까닭, 출처 경로 서랍</td><td>이유에 더해 찾은 길 → 검색한 말 → 사이트 → 읽은 쪽 → 항목 다섯 고리. 끊긴 고리는 점선과 &quot;기록 없음&quot;으로, 이어 그리지 않음</td><td>과정 증명. 이유만으로는 &quot;어디서 왔나&quot;를 확인할 수 없음</td></tr>
+<tr><td>Elicit</td><td>사람이 판정을 뒤집기</td><td>&quot;이것도 가져오기&quot;</td><td>바로 고르지 않고 가져올 것에 넣어 다음 조사에서 열어 읽은 뒤에만 고름. 되돌리기 있음</td><td>확인하고 쓴다. 바로잡기는 열어 둔 길이라 단추는 있지만 화면이 누르라고 권하지 않고, 가져온 수는 줄어야 할 수로 기록</td></tr>
+<tr><td>Elicit</td><td>판 선택기, 앞 단계로 돌아가 다시 돌리기</td><td>판 표시(범위안·결과·셋업)</td><td>다시 돌리면 덮어쓰지 않고 새 판. 화면 머리에 자기 판과 기댄 판을 함께</td><td>고른 이유를 나중에도 추적</td></tr>
+<tr><td>Elicit</td><td>노력 수준 다섯 칸 슬라이더</td><td>구상과 범위의 방법론 손잡이</td><td>하나가 아니라 명세·설계와 검증 둘. 바꾸면 더해지는 일과 드는 시간이 바로 나옴</td><td>AI 시대에는 명세는 가볍게, 검증은 무겁게가 흔해 하나로 묶지 않음</td></tr>
+<tr><td>ChatGPT deep research</td><td>시작 전 계획 고치기</td><td>범위안 확인</td><td>보지 않을 자리도 지우지 않고 이유와 함께 연하게. 자리를 바꾸려면 이유를 적어야 함</td><td>연하게 남김. 범위를 왜 그렇게 정했는지도 과정</td></tr>
+<tr><td>Covidence, PRISMA 2020</td><td>제외 이유 목록, 단계마다 줄어드는 흐름도</td><td>조사 과정의 순서도</td><td>상자를 누르면 그 단계의 항목 이름이 상태별로 펼쳐짐. 빠진 것은 옆 점선 상자에 쉬운 말 이유 묶음. 버린 쪽 다시 보기 결과(잘못 버려 되돌린 것)도 순서도 아래에</td><td>숫자만이 아니라 무엇이 빠졌나가 보여야 함. AI가 버린 것이라 다시 본 결과로 버린 판단을 증명</td></tr>
+<tr><td>ResearchRabbit</td><td>필터에 맞는 것은 진하게, 나머지는 흐리게</td><td>서가의 렌즈</td><td>&quot;고른 것만 보기&quot; 같은 숨김 필터를 두지 않음. 렌즈는 흐리게만 함</td><td>연하게 남김. 숨기면 인기 도구 쏠림을 화면이 만듦</td></tr>
+<tr><td>ResearchRabbit</td><td>점 모양으로 시드·추천·새로 들어옴·저장함 구분</td><td>서가 꽂이의 네 표시</td><td>고름·읽고 안 고름·읽지 않음·처음에 뺌. 색만이 아니라 채움·빗금·빈칸 무늬로도 구분. 인용 수 축 대신 자리(서가 칸)</td><td>비전문가에게 인용 수는 뜻이 없음. 색을 못 가리는 사람도 읽어야 함</td></tr>
+<tr><td>ResearchRabbit</td><td>목록과 지도를 나란히, 고른 것의 상세</td><td>서가와 오른쪽 서랍</td><td>서랍에 고른 까닭·맡은 자리·출처 경로. 서랍 안에서는 고르지 않음</td><td>보기와 고르기를 섞지 않음</td></tr>
+<tr><td>Litmaps</td><td>추천마다 가져오기·버리기 한 번에</td><td>서랍의 &quot;이것도 가져오기&quot;, 아래 띠의 되돌리기</td><td>버리기 단추는 없음. 버린 것은 이미 이유와 함께 연하게 있음</td><td>버림은 사람이 아니라 조사가 하고, 그 이유를 남기는 것이 우리 일</td></tr>
+<tr><td>dbt Catalog</td><td>고른 것의 위만·아래만 길을 다시 맞추기</td><td>서랍의 &quot;같은 검색에서 온 것 진하게&quot;</td><td>검색창 문법 대신 단추 하나</td><td>사람용 화면에 내부 문법을 보이지 않음</td></tr>
+<tr><td>Scite</td><td>근거 갈래마다 배지</td><td>근거 배지 넷(확인·추론·미확인·모델 기억)</td><td>내용의 입장(지지·반대)이 아니라 열어 확인했는지. 숨기기 설정 없음. 모델 기억은 다른 배지와 겹쳐 붙음. &quot;모두 확인됨&quot; 같은 묶음 배지 없음</td><td>모르면 모른다고 보임. 한 줄 요약이 항목별 표시를 덮어 과신을 부르지 않게</td></tr>
+<tr><td>Railway</td><td>부품을 판(캔버스) 위 상자로, 누르면 탭</td><td>셋업 판</td><td>상자마다 부품과 검사 결과, 탭은 부품·고른 이유·검사</td><td>셋업도 과정 증명. 부품마다 어느 조사에서 왜 골랐나를 잇는다</td></tr>
+<tr><td>Railway</td><td>반영 전 바뀐 것을 다른 색과 개수로, 견주어 보기</td><td>둘째 판 초안 탭, &quot;반영 전&quot; 표시와 견주기</td><td>반영해도 첫째 판이 남고, 바꾼 것 하나씩 뺄 수 있음</td><td>판은 덮어쓰지 않음</td></tr>
+<tr><td>Railway, Render</td><td>되돌리기(그때의 이미지·설정까지)</td><td>판 기록</td><td>되돌리기는 옛 판 내용으로 새 판을 하나 더 만드는 일(Render와 같음)</td><td>재현과 추적이 끊기지 않게</td></tr>
+<tr><td>Render</td><td>검토 화면에 오류가 있으면 배포 단추 대신 오류</td><td>받는 방법 세 단추와 막힘 상자</td><td>단추를 숨기지 않고 셋을 함께 잠근 채 이유를 붙임. 막힘 상자에는 닫기가 없고 누가 풀 수 있는지와 다음 할 일 하나</td><td>검사를 통과한 판만 나감. 사라지는 경고는 벽이 아님</td></tr>
+<tr><td>Dependabot, Renovate</td><td>무엇이 바뀌나·변경 기록·호환 점수, 나온 지·쓰는 곳·통과율·확신 네 배지, 사람이 체크해야 만들어짐</td><td>갱신 제안 카드</td><td>&quot;우리 검사&quot;, &quot;안 바꾸면&quot;, &quot;영향받는 자리&quot; 칸을 더함. 받아들여도 자동으로 덮어쓰지 않고 초안 판을 만듦. 3판에서 &quot;왜 알리나&quot;에 근거 출처 고리</td><td>갱신은 제안일 뿐. 영향받는 자리만 다시 보고, 쓰던 판은 그대로</td></tr>
+<tr><td>ASReview</td><td>한 번에 한 건씩 관련·무관 버튼, 답할 때마다 다음 순서를 다시 매김, &quot;마지막 관련 뒤 무관 N개&quot; 멈춤 기준</td><td>조사 과정의 &quot;확신이 낮아 여쭙는 것&quot;, 구상과 범위의 되묻기 카드</td><td>모든 후보가 아니라 확신이 낮은 것만, 한 번에 다섯까지, 추천 답과 &quot;모름&quot;. 묻거나 확인받은 횟수를 늘 보이고 판마다 줄어야 할 수로 기록</td><td>사람이 할 일은 셋뿐. 묻는 것도 비용이라 덜 묻는 판이 좋은 판</td></tr>
+<tr><td>PRISMA 2020</td><td>단계별 제외 사유와 사유마다의 수</td><td>순서도의 사유별 숫자 상자</td><td>사유 목록을 조사마다 새로 짓지 않음. 버린 쪽 다시 보기 결과는 그대로 둠</td><td>AI가 버린 판단을 사유별 숫자와 다시 본 결과로 함께 증명</td></tr>
+<tr><td>정보검색 평가의 겹침 추정(포획-재포획)</td><td>두 경로가 함께 찾은 수로 아직 못 찾은 수 추정</td><td>어디까지 봤나의 넷째 숫자</td><td>한 숫자 대신 구간, &quot;두 길이 서로 기대면 적게 나올 수 있음&quot; 한계 문구를 접지 않음</td><td>한 숫자는 과신을 부름. 계산 도구가 없는 동안은 예시 표시</td></tr>
+<tr><td>OpenSSF Scorecard</td><td>점검마다 0~10 점수, 지금도 관리되나(최근 90일 활동) 같은 점검 이름</td><td>셋업 구성 미리보기와 후보 견주기의 건강도</td><td>칸별 점수를 하나로 합치지 않음. 재지 못한 칸은 0이 아니라 점선 &quot;재지 못함&quot;</td><td>종합 점수 하나는 과신을 부르고, 모르는 것을 낮은 점수로 오해하게 함</td></tr>
+<tr><td>Backstage</td><td>소유자·수명 단계(시험·쓰는 중·그만 씀)를 가진 카탈로그, 템플릿으로 만들기</td><td>셋업 조각 모음</td><td>검증 상태와 쓴 프로젝트 수 칸을 더함. 그만 쓴 조각도 지우지 않고 연하게</td><td>조각을 다시 쓰는 까닭(전에 검증됨)이 보여야 함</td></tr>
+<tr><td>Thoughtworks Technology Radar</td><td>고리 넷(Adopt·Trial·Assess·Caution), 칸 넷, 새로 들어옴·옮김 표시</td><td>조직 서가의 레이더 보기(다음 판)</td><td>고리 이름을 쉬운 말(쓰기·시험·살펴보기·조심)로, 점을 누르면 서가 항목으로 이어짐. 이번 판은 선택 탭, &quot;다음 판&quot; 표시</td><td>이번 판 캔버스에서 뺀 것이라, 넣더라도 다음 판 표시로</td></tr>
+</table>
+<!--/빌린표--></div>
+  </section>
+</main>
+</body>
+</html>

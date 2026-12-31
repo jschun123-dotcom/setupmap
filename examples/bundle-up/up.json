@@ -1,0 +1,7 @@
+{
+ "record": "record.jsonl",
+ "definition": "definition.json",
+ "probe_image": "curlimages/curl:8.24.0",
+ "wait_seconds": 90,
+ "checks": [{"service": "whoami", "port": 80, "path": "/health", "expect": 200}]
+}

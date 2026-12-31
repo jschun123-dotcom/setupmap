@@ -1,0 +1,21 @@
+/* 모델 변화(이슈 #637). 색은 tokens.css 의 이름만 쓴다 */
+.model-change { max-width: 820px; }
+.model-change > .panel { margin: var(--s-5) 0; padding: var(--s-6); }
+.model-change > details { color: var(--ink-2); font-size: var(--t-s); }
+.model-change summary { cursor: pointer; }
+.model-change .up { color: var(--pine); }
+.model-change .down { color: var(--rust); }
+main table.versus { table-layout: fixed; margin-bottom: var(--s-5); }
+main table.versus th, main table.versus td { padding: var(--s-3); font-size: var(--t-m); vertical-align: top; }
+main table.versus thead td { width: 7em; border: 0; }
+.versus tbody th { white-space: nowrap; color: var(--haze); font-weight: 400; }
+.versus .score td { font-size: var(--t-xl); }
+.versus .gate ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; font-size: var(--t-s); }
+.versus .gate li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-2); padding: var(--s-1) 0; }
+.model-change .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.model-change .foot p { margin: 0; }
+@media (max-width: 640px) {
+  .model-change > .panel { padding: var(--s-4); }
+  main table.versus th, main table.versus td { padding: var(--s-2) var(--s-1); }
+  main table.versus thead td { width: 5em; }
+}

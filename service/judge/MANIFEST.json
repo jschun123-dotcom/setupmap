@@ -1,0 +1,392 @@
+{
+ "seed": 0,
+ "test_hash": "80dda6fd",
+ "pack": {
+  "data_hash": "7daac9f55787334e1cbb263b11c837ee19b4d149ef3f4694b0ce480a0aa9041d",
+  "before": "2024-01",
+  "from": "a8c177dee8a6fdeee31e47ae9f9e7bc24f275992243c6a9187856f1f404cf67c",
+  "files": {
+   "pairs.jsonl": {
+    "sha256": "6fa7f7f42bb8cc5fc3b81063615b51898e962edd8f54db43b3b6041c60281e22",
+    "count": 39178,
+    "papers": 2446,
+    "only_record": 1084,
+    "domains": {
+     "space": {
+      "papers": 691,
+      "taught": 7804,
+      "only_record": 111,
+      "about": 4386
+     },
+     "bio": {
+      "papers": 288,
+      "taught": 2081,
+      "only_record": 436,
+      "about": 1442
+     },
+     "traffic": {
+      "papers": 486,
+      "taught": 9461,
+      "only_record": 248,
+      "about": 3001
+     },
+     "language": {
+      "papers": 495,
+      "taught": 9238,
+      "only_record": 43,
+      "about": 1824
+     },
+     "medical": {
+      "papers": 486,
+      "taught": 9510,
+      "only_record": 246,
+      "about": 2800
+     }
+    },
+    "labels4": {
+     "used": 11210,
+     "unknown": 27968
+    }
+   },
+   "devset.jsonl": {
+    "sha256": "80dda6fdc432a5f747d0d49f4958f75649ec0e402ae761c9a112544305a8df19",
+    "count": 561,
+    "papers": 420,
+    "kinds": {
+     "package": 146,
+     "method": 38,
+     "task": 377
+    },
+    "domains": {
+     "space": {
+      "questions": 172,
+      "papers": 155
+     },
+     "bio": {
+      "questions": 101,
+      "papers": 69
+     },
+     "traffic": {
+      "questions": 96,
+      "papers": 65
+     },
+     "language": {
+      "questions": 98,
+      "papers": 66
+     },
+     "medical": {
+      "questions": 94,
+      "papers": 65
+     }
+    },
+    "labels4": {
+     "used": 2245,
+     "unknown": 8975
+    }
+   },
+   "exclude_ids.json": {
+    "sha256": "280d998ee2e96297080ee05cf829571191fb314b16c2a9657aa08ee9e14140cb",
+    "count": 797,
+    "sources": {
+     "devset": {
+      "status": "ready",
+      "count": 419,
+      "repos": 419,
+      "sha256": "4e56b4e88fcbfff5eb9e82059d032dd1195aff8be2944ff878f3b6b8993ff27d",
+      "no_address": 0,
+      "unresolved": 0
+     },
+     "eval_repos": {
+      "status": "ready",
+      "count": 67,
+      "repos": 18,
+      "sha256": "dc36e95edc38c01d316ef98e055f8c2c901cf7c126f3675af74f2b308eae25ae",
+      "no_address": 0,
+      "unresolved": 0
+     },
+     "final_test": {
+      "status": "ready",
+      "count": 99,
+      "repos": 22,
+      "sha256": "bbccff5c3cf0e62ada6090a012bac4efa2cb86bdfcb61118157e32780a337d3b",
+      "no_address": 0,
+      "unresolved": 0
+     },
+     "hand_labels": {
+      "status": "ready",
+      "count": 212,
+      "repos": 15,
+      "sha256": "e2c67d2d15050cb3fb726e8ea666869df97e8daa33ef3e7334f3eb87c41e0d63",
+      "no_address": 3,
+      "unresolved": 0
+     },
+     "human_eval": {
+      "status": "confirmed_empty",
+      "count": 0,
+      "repos": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "no_address": 0,
+      "unresolved": 0
+     }
+    }
+   }
+  },
+  "quality": {
+   "sources": {
+    "GitHub 의존성": {
+     "pairs": 15594,
+     "used": 4849
+    },
+    "Papers with Code": {
+     "pairs": 23584,
+     "used": 6361
+    }
+   },
+   "duplicate_pairs_left": 0,
+   "label_conflicts": 0,
+   "cleaning": {
+    "space": {
+     "names_merged": 12,
+     "same_answer_twice": 118,
+     "broad_answers_removed": 837
+    },
+    "other_domains_and_exam": {
+     "renamed": 37,
+     "same_answer_twice": 1,
+     "broad_answers_removed": 368
+    }
+   },
+   "personal_data_found": {
+    "email": 0,
+    "phone": 0,
+    "address": 0,
+    "account": 0
+   },
+   "purpose_writers": {
+    "model": "Claude Opus 5.6 (claude-opus-5-6)",
+    "parts": [
+     "space",
+     "bio",
+     "traffic",
+     "language",
+     "medical",
+     "시험 묶음"
+    ],
+    "guide": "docs의 판정모델_판_기록.md '목적 글 다시 쓰기' 절(2026-12-22), judge_purpose_guide.md 1판. 네 도메인과 시험 묶음도 같은 규칙",
+    "reproducible": false,
+    "note": "시드가 없는 생성이라 다시 만들어도 같은 글이 나오지 않음. 그래서 글이 든 파일의 해시로 고정함"
+   },
+   "groups": {
+    "papers_sharing_a_repository": 135,
+    "papers_moved_to_one_fold": 62
+   },
+   "official_tools": {
+    "bio": {
+     "papers": 36,
+     "answers": 533,
+     "papers_changed": 14
+    },
+    "language": {
+     "papers": 50,
+     "answers": 1092,
+     "papers_read": 170
+    },
+    "medical": {
+     "papers": 58,
+     "answers": 1502,
+     "papers_read": 170
+    },
+    "space": {
+     "papers": 58,
+     "answers": 428,
+     "papers_changed": 27
+    },
+    "traffic": {
+     "papers": 57,
+     "answers": 1294,
+     "papers_read": 170
+    }
+   },
+   "exam_dropped": [
+    {
+     "domains": {
+      "bio": 3,
+      "medical": 3,
+      "space": 2,
+      "traffic": 1
+     },
+     "from_test": "0dff6e418a1159751cfdc30028258972e6109de4083573ac133aec709e71bd9b",
+     "kinds": {
+      "package": 9
+     },
+     "questions": 9,
+     "why": "논문에 이어진 저장소가 저자의 공식 저장소가 아니라(보관본의 is_official) 도구 정답을 믿을 수 없음. 논문에 적힌 저장소 3문제는 둠. 첫 배포 전, 시험 점수를 재기 전에 뺌(2026-12-23)"
+    }
+   ],
+   "known_limits": {
+    "tool_answers_of_new_domains": {
+     "why": "교통, 언어, 의료는 도메인마다 공식 저장소가 있는 논문 170편을 읽은 때(2026-12-23 22:37)에 멈추고 묶음. 도구를 둘 이상 읽은 논문만 정답이 됨. 읽지 않은 논문에는 도구 정답이 없음(안 쓴 것이 아니라 모름)",
+     "removed": "거의 모든 논문이 쓰는 도구 서른은 새 도메인에서 뺌(시험 묶음과 같은 목록)"
+    },
+    "public_descriptions": {
+     "why": "새로 넣은 도구 가운데 공개 설명(about)을 모으지 않은 것은 빈칸. R3의 두 피처는 이 칸을 쓰지 않음"
+    }
+   }
+  }
+ },
+ "shape": {
+  "now": {
+   "data_version": "7daac9f5",
+   "rows": 39178,
+   "studies": 2446,
+   "missing": {
+    "about": {
+     "count": 25725,
+     "rate": 0.6566
+    },
+    "candidate": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "domain": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "fold": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "group": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "kind": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "label": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "label4": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "month": {
+     "count": 23,
+     "rate": 0.0006
+    },
+    "paper": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "purpose": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "repo": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "sure": {
+     "count": 0,
+     "rate": 0.0
+    }
+   },
+   "purpose_chars": {
+    "q1": 131.0,
+    "median": 139.0,
+    "q3": 146.0,
+    "max": 304
+   }
+  },
+  "before": {
+   "data_version": "cf816155",
+   "rows": 14140,
+   "studies": 2465,
+   "missing": {
+    "about": {
+     "count": 7464,
+     "rate": 0.5279
+    },
+    "candidate": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "domain": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "fold": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "group": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "kind": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "label": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "label4": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "month": {
+     "count": 23,
+     "rate": 0.0016
+    },
+    "paper": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "purpose": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "repo": {
+     "count": 0,
+     "rate": 0.0
+    },
+    "sure": {
+     "count": 0,
+     "rate": 0.0
+    }
+   },
+   "purpose_chars": {
+    "q1": 131.0,
+    "median": 139.0,
+    "q3": 146.0,
+    "max": 304
+   }
+  },
+  "change": {
+   "missing_rate": {
+    "about": 0.1287,
+    "candidate": 0.0,
+    "domain": 0.0,
+    "fold": 0.0,
+    "group": 0.0,
+    "kind": 0.0,
+    "label": 0.0,
+    "label4": 0.0,
+    "month": -0.001,
+    "paper": 0.0,
+    "purpose": 0.0,
+    "repo": 0.0,
+    "sure": 0.0
+   },
+   "purpose_chars": {
+    "q1": 0.0,
+    "median": 0.0,
+    "q3": 0.0,
+    "max": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시작 · 안개지도 스타일 가이드</title>
+<link rel="stylesheet" href="fogmap.css">
+<style>
+  .list { list-style: none; padding: 0; margin: var(--s-5) 0 0; border-top: 2px solid var(--ink); }
+  .list li { display: grid; grid-template-columns: 220px 1fr; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--mist); }
+  .list a { font-weight: 700; font-size: var(--t-l); }
+  .list p { margin: 0; font-size: var(--t-s); color: var(--ink-2); }
+  .list .src { font-size: var(--t-xs); color: var(--haze); display: block; margin-top: 2px; }
+  @media (max-width: 640px) { .list li { grid-template-columns: 1fr; gap: var(--s-1); } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html">셋업</a>
+    <a href="화면5_새판승격.html">새 판 승격</a>
+    <a href="화면6_조직서가.html">조직 서가</a>
+  </nav>
+</header>
+<main class="wrap">
+  <h1>모범 서비스를 본뜬 안개지도 화면</h1>
+  <p class="lead">조사·선별은 Elicit, 진하게·흐리게 보기는 ResearchRabbit, 셋업 구성과 띄우기는 Railway를 본떴습니다. 둘째 판은 수업의 UI/UX 설계서에 화면을 맞췄고, 셋째 판은 UI/UX 5판과 모범사례 아이디어(ASReview, Backstage, 기술 레이더, OpenSSF Scorecard)를 넣었습니다. 예시는 실제 조사 기록 하나(국제우주정거장을 3D 지구 위에 보여 주는 웹)입니다.</p>
+  <p class="hint">인터넷 없이 열립니다. 본 화면이 아니라 모양과 쓰임을 보이는 시안이라, 단추를 눌러도 저장되지 않습니다.</p>
+  <ul class="list">
+    <li><a href="스타일가이드.html">스타일 가이드</a><p>색, 글자, 간격, 근거 배지, 진하게·연하게 규칙, 부품, 말 쓰는 법, 빌린 것과 바꾼 것<span class="src">모든 화면이 같은 fogmap.css를 씀</span></p></li>
+    <li><a href="화면1_구상과범위.html">구상과 범위</a><p>세 줄 받기와 선택 네 칸, 점선 짐작, 되묻기 카드(다섯까지, 추천 답), 여섯 칸 띠(볼 곳·안 볼 곳의 사이트·링크·볼 내용·이유), 방법론 무게 손잡이 둘, 미리 아는 못 볼 곳, 묻거나 확인받은 횟수<span class="src">ChatGPT deep research의 시작 전 계획 고치기, Elicit의 노력 수준, ASReview의 확신 낮은 것만 묻기</span></p></li>
+    <li><a href="화면2_조사과정.html">조사 과정</a><p>결과 고르기와 과정 보기를 한 화면에. 누르면 펼쳐지는 순서도(되살린 것·버린 쪽 다시 보기 포함), 자리별 서가와 렌즈, 출처 경로 서랍, 확신 낮은 것만 묻기, 사유별 숫자, 출처 구절, 읽고 판정한 것만 고르기, 어디까지 봤나(넷째 숫자는 구간)<span class="src">나눠 열기: <a href="화면2_조사과정.html#결과고르기">결과 고르기만</a> · <a href="화면2_조사과정.html#조사과정">조사 과정만</a></span></p></li>
+    <li><a href="화면3_개념카드.html">개념 카드</a><p>쉬운 한 줄, 이 일에서 왜, 예, 출처, 확인 문제, 처음 봄·들어 봄·써 봄<span class="src">확인 안 된 모델 기억 카드는 잠긴 모양으로</span></p></li>
+    <li><a href="화면4_셋업.html">셋업</a><p>구성 미리보기(추천 체크, 세 색 등급, 근거 배지, 건강도), 검사, 체험 실행과 남은 시간, 띄운 채로 빼고 더함(경고), 도커 컴포즈 내려받기, 자원이 모자랄 때 내려받기, 후보 견주기, 갱신 제안, 셋업 조각 모음, 판 기록<span class="src">Railway, Render, Dependabot·Renovate, OpenSSF Scorecard, Backstage. 둘째 판 초안 탭에서 잠긴 모양을 봄</span></p></li>
+    <li><a href="화면5_새판승격.html">새 판 승격</a><p>서비스 운영자용. 새 판 목록과 상태, 채점표 견주기(덜 묻기, 사람이 도운 경우와 견줌), 관문, 승인 대기(승인·거절), 승격 멈춤, 이전 판으로 되돌리기, 자동 되돌림, 결정 기록<span class="src">사용자 흐름 밖이라 진행 레일 없음</span></p></li>
+    <li><a href="화면6_조직서가.html">조직 서가</a><p>구성원 보기(겹친 서가, 빈 곳과 가려져 빈 것처럼 보이는 곳, 빈 곳만 조사 맡기기, 열람 요청), 관리자 보기(볼 수 있는 사람·보관 기간, 열람 요청 허용·거절), 레이더 보기(다음 판)<span class="src">나눠 열기: <a href="화면6_조직서가.html#관리자">관리자 보기</a> · <a href="화면6_조직서가.html#레이더">레이더 보기</a></span></p></li>
+  </ul>
+  <h2>함께 읽을 문서</h2>
+  <ul>
+    <li><a href="모범서비스_조사.md">모범서비스_조사.md</a> 후보 열여덟, 고른 셋과 고르지 않은 이유, 3판에서 더 본 넷, 기능마다 확인 표시</li>
+    <li><a href="빌린것과_바꾼것.md">빌린것과_바꾼것.md</a> 무엇을 빌려 우리 의도에 맞게 어떻게 바꿨나</li>
+  </ul>
+</main>
+</body>
+</html>

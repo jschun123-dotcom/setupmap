@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tools": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${FOGMAP_PACKAGE:-git+https://github.com/OWNER/setupmap}",
+        "setupmap-mcp"
+      ],
+      "env": {
+        "GIT_TERMINAL_PROMPT": "0",
+        "GCM_INTERACTIVE": "never"
+      }
+    }
+  }
+}

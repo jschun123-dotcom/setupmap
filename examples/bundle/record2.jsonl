@@ -1,0 +1,13 @@
+{"seq": 1, "run": "example-bundle-2", "step": "scope", "result": "written", "by": "human:tester", "source": "https://example.org/libs", "at": "2026-12-16", "plan": {"purpose": "예시: 화면 코드에 넣을 별 위치 계산 라이브러리 고르기(지어낸 기록, 실제 웹 글 없음)", "sources": ["라이브러리 목록 L"], "verify_lists": ["V"], "stop_rule": "목록 끝까지 봄", "unexplored": ["사내 코드"]}}
+{"seq": 2, "run": "example-bundle-2", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "item": 1, "name": "별 위치 계산 라이브러리", "from": ["L"]}
+{"seq": 3, "run": "example-bundle-2", "step": "collect", "result": "candidate", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "item": 2, "name": "옛 그래프 도구", "from": ["L"]}
+{"seq": 4, "run": "example-bundle-2", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "item": 1, "stage": 1}
+{"seq": 5, "run": "example-bundle-2", "step": "filter", "result": "pass", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "item": 2, "stage": 1}
+{"seq": 6, "run": "example-bundle-2", "step": "crosscheck", "result": "found", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "list": "V", "entry": "별 위치 계산 라이브러리", "entry_id": "V1", "item": 1}
+{"seq": 7, "run": "example-bundle-2", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/libs/star-calc", "at": "2026-12-16", "item": 1}
+{"seq": 8, "run": "example-bundle-2", "step": "read", "result": "read", "by": "ai:model-x(1)", "source": "https://example.org/libs/old-graph", "at": "2026-12-16", "item": 2}
+{"seq": 9, "run": "example-bundle-2", "step": "judge", "result": "A", "by": "ai:model-x(1)", "source": "https://example.org/libs", "at": "2026-12-16", "item": 1, "useful": true}
+{"seq": 10, "run": "example-bundle-2", "step": "judge", "result": "0", "by": "ai:model-x(1)", "source": "https://example.org/libs", "at": "2026-12-16", "item": 2, "useful": false}
+{"seq": 11, "run": "example-bundle-2", "step": "pick", "result": "picked", "by": "human:tester", "source": "https://example.org/libs", "at": "2026-12-16", "item": 1, "reason": "브라우저에서 별 위치를 바로 계산함"}
+{"seq": 12, "run": "example-bundle-2", "step": "target", "result": "confirmed", "by": "human:tester", "source": "https://registry.npmjs.org/star-calc/2.1.0", "at": "2026-12-16", "item": 1, "target": "star-calc", "note": "묶음에 담을 때 설치 대상 확인(지어낸 예)"}
+{"seq": 13, "run": "example-bundle-2", "step": "stop", "result": "stopped", "by": "rule:test", "source": "https://example.org/libs", "at": "2026-12-16", "reason": "목록 끝까지 봄"}

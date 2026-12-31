@@ -1,0 +1,25 @@
+/* 남에게 건네는 종이: 어느 판에서 인쇄해도 흰 종이에 검은 글.
+   브라우저는 보통 칠한 면을 인쇄하지 않으므로, 면을 모두 희게 하고 그 위의 글(--on-○○)도 검게 한다. 상태는 글과 테두리로 남는다 */
+@media print {
+  :root:root[data-look] {
+    color-scheme: light;
+    --fog: #ffffff; --paper: #ffffff; --mist-2: #ffffff; --pine-2: #ffffff; --rust-2: #ffffff; --amber-2: #ffffff; --slate-2: #ffffff;
+    --ink: #000000; --ink-2: #222222; --haze: #444444; --mist: #bbbbbb; --edge: #666666;
+    --pine: #000000; --pine-3: #222222; --indigo: #222222; --rust: #000000; --violet: #222222; --amber: #222222; --slate: #444444;
+    --go: #ffffff; --zone-1: #666666; --zone-2: #666666; --zone-3: #666666; --zone-1-2: #ffffff; --zone-2-2: #ffffff; --zone-3-2: #ffffff; --won: #000000; --going: #444444; --left: #666666;
+    --on-ink: #000000; --on-pine: #000000; --on-go: #000000; --on-rust: #000000; --on-amber: #000000; --on-slate: #000000;
+  }
+  /* 칠한 면에 쓰던 색이 글에도 쓰인다. 면만 희게 */
+  .b-ok, .cand.chosen, .tier.must, .stt.live, .mnum, .wall .tag, .approve .head .tag, .follow .to-chosen .box, .knob input:checked + label, .clarify .opts button[aria-pressed="true"] { background: #ffffff; }
+  .top, .tourbar, .viewtabs, .skip-link, .rail, .btn, .lockable, .isles-panel { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .scroll { overflow: visible; }
+  /* zmap.css 가 이 파일 뒤에 와서, 이기도록 한 겹 더 적는다 */
+  /* 상세 판은 숨기므로 그 열도 없앤다 */
+  .isles-box .isles-stand.with-panel { display: block; margin-bottom: 0; }
+  .isles .isle { min-height: 0; border-color: #666666; }
+  .isles .isle.is-clear { border: 2px solid #000000; }
+  .isles .isle .won { padding: 0; font-weight: 700; }
+  .isles-box .isles-legend i { border-color: #666666; }
+  tr, .isles .isle, .found-row, .cell { break-inside: avoid; }
+}

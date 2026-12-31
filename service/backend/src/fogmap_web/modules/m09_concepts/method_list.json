@@ -1,0 +1,4360 @@
+{
+ "lists": {
+  "jones": {
+   "title": "개발 방법론 60개를 견준 책의 차례",
+   "url": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "count": 60
+  },
+  "babok": {
+   "title": "사업분석 안내서(BABOK)의 기법 50개",
+   "url": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "count": 50
+  },
+  "opl": {
+   "title": "Open Practice Library 266개",
+   "url": "https://openpracticelibrary.com/",
+   "count": 266
+  },
+  "sdt": {
+   "title": "Service Design Tools 47개",
+   "url": "https://servicedesigntools.org/tools",
+   "count": 47
+  },
+  "reviews": {
+   "title": "문헌고찰의 종류 14개",
+   "url": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "count": 14
+  },
+  "datascience": {
+   "title": "데이터 과학 방법론 19개",
+   "url": "https://arxiv.org/abs/2106.07287",
+   "count": 19
+  }
+ },
+ "asked": {
+  "money": {
+   "label": "돈이 걸리나",
+   "stage": "plan",
+   "values": {
+    "yes": "돈이 걸림",
+    "no": "돈은 걸리지 않음"
+   }
+  },
+  "users": {
+   "label": "쓸 사람이 나 말고 있나",
+   "stage": "plan",
+   "values": {
+    "yes": "쓸 사람이 따로 있음",
+    "no": "나만 씀"
+   }
+  },
+  "ask": {
+   "label": "물어볼 사람이 있나",
+   "stage": "plan",
+   "values": {
+    "yes": "물어볼 사람이 있음",
+    "no": "물어볼 사람이 없음"
+   }
+  },
+  "complex": {
+   "label": "가장 복잡한 것",
+   "stage": "design",
+   "values": {
+    "screen": "화면",
+    "data": "자료",
+    "rules": "규칙",
+    "links": "주고받기",
+    "none": "없음"
+   }
+  },
+  "size": {
+   "label": "만들 것의 크기",
+   "stage": "design",
+   "values": {
+    "small": "작음",
+    "middle": "보통",
+    "large": "큼"
+   }
+  },
+  "hardware": {
+   "label": "장비가 들어가나",
+   "stage": "design",
+   "values": {
+    "yes": "장비가 들어감",
+    "no": "소프트웨어만"
+   }
+  },
+  "data": {
+   "label": "자료를 분석하거나 배우게 하나",
+   "stage": "run",
+   "values": {
+    "yes": "자료를 분석하거나 배우게 함",
+    "no": "자료 분석은 아님"
+   }
+  },
+  "existing": {
+   "label": "이미 도는 것이 있나",
+   "stage": "run",
+   "values": {
+    "yes": "이미 도는 것을 고침",
+    "no": "새로 만듦"
+   }
+  },
+  "question": {
+   "label": "묻는 것",
+   "stage": "study",
+   "values": {
+    "none": "새로 알아낼 것은 없음",
+    "known": "무엇이 알려졌나",
+    "why": "왜 그런가",
+    "effect": "효과가 있나",
+    "build": "만들면 되나"
+   }
+  },
+  "measure": {
+   "label": "새로 재야 하나",
+   "stage": "study",
+   "values": {
+    "yes": "새로 재거나 실험함",
+    "no": "이미 있는 자료로 봄"
+   }
+  }
+ },
+ "not_asked": {
+  "goal": {
+   "label": "이루려는 것이 숫자나 한 문장으로 있나",
+   "values": {
+    "yes": "이루려는 것이 정해져 있음",
+    "no": "이루려는 것이 아직 흐릿함"
+   }
+  },
+  "steps": {
+   "label": "일의 단계가 많은가",
+   "values": {
+    "many": "많음",
+    "few": "적음"
+   }
+  },
+  "many": {
+   "label": "다룰 것이나 후보가 많은가",
+   "values": {
+    "yes": "다룰 것이 많음",
+    "no": "다룰 것이 적음"
+   }
+  },
+  "publish": {
+   "label": "논문이나 보고서로 내나",
+   "values": {
+    "yes": "논문이나 보고서로 냄",
+    "no": "글로 내지 않음"
+   }
+  }
+ },
+ "general": [
+  {
+   "key": "analytics-canvas",
+   "stage": "plan",
+   "name": "분석 캔버스",
+   "name_en": "Analytics Canvas",
+   "form": "틀",
+   "summary": "분석의 쓰임, 자료의 처리, 구조를 층으로 한 장에 그림",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "backcasting",
+   "stage": "plan",
+   "name": "거꾸로 계획하기",
+   "name_en": "Backcasting",
+   "form": "방법",
+   "summary": "바라는 끝에서 오늘까지 거꾸로 짚어 옴",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/future-backcasting",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "sdt"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "balanced-scorecard",
+   "stage": "plan",
+   "name": "균형 성과표",
+   "name_en": "Balanced Scorecard",
+   "form": "틀",
+   "summary": "성과를 돈 말고도 여러 눈으로 나눠 잼",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "goal": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "big-data-canvas",
+   "stage": "plan",
+   "name": "빅데이터 관리 캔버스",
+   "name_en": "Big Data Management Canvas",
+   "form": "틀",
+   "summary": "자료를 다루는 일과 얻을 값을 한 장에 놓고 봄",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "business-case",
+   "stage": "plan",
+   "name": "사업 타당성 검토",
+   "name_en": "Business Case",
+   "form": "틀",
+   "summary": "들 돈과 얻을 것을 견줘 할지 말지를 적음",
+   "fits": {
+    "money": [
+     "yes"
+    ],
+    "outside": [
+     "documents",
+     "contract",
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "money": [
+     "no"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "business-model-canvas",
+   "stage": "plan",
+   "name": "비즈니스 모델 캔버스",
+   "name_en": "Business Model Canvas",
+   "form": "틀",
+   "summary": "사업이 돌아가는 길을 아홉 칸에 적음",
+   "fits": {
+    "money": [
+     "yes"
+    ],
+    "users": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "money": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/business-model-canvas",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok",
+    "sdt"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "design-sprint",
+   "stage": "plan",
+   "name": "디자인 스프린트",
+   "name_en": "Design Sprint",
+   "form": "방법",
+   "summary": "며칠을 정해 놓고 문제에서 시험까지 한 번에 감",
+   "fits": {
+    "people": [
+     "team",
+     "many"
+    ],
+    "period": [
+     "weeks"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/design-sprint",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "design_thinking",
+   "stage": "plan",
+   "name": "디자인 씽킹",
+   "name_en": "Design Thinking",
+   "form": "방법",
+   "summary": "쓸 사람을 살펴 문제부터 다시 정함",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "familiarity": [
+     "known"
+    ]
+   },
+   "source": "https://designthinking.ideo.com/faq",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "diary-study",
+   "stage": "plan",
+   "name": "일기 조사",
+   "name_en": "Diary Study",
+   "form": "방법",
+   "summary": "며칠에서 몇 주 동안 스스로 적게 함",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/diary-study",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "sdt"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "double-diamond",
+   "stage": "plan",
+   "name": "더블 다이아몬드",
+   "name_en": "Double Diamond",
+   "form": "방법",
+   "summary": "문제를 넓혔다 좁히고, 해결책을 넓혔다 좁힘",
+   "fits": {
+    "familiarity": [
+     "new"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ],
+    "users": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "familiarity": [
+     "known"
+    ],
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/double-diamond",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "empathy-map",
+   "stage": "plan",
+   "name": "공감 지도",
+   "name_en": "Empathy Map",
+   "form": "틀",
+   "summary": "쓸 사람이 보고 듣고 느끼는 것을 칸에 나눠 적음",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/empathy-map",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl",
+    "sdt"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "focus-group",
+   "stage": "plan",
+   "name": "표적 집단 면담",
+   "name_en": "Focus Groups",
+   "form": "방법",
+   "summary": "여러 사람을 한자리에 모아 이야기를 들음",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "impact-mapping",
+   "stage": "plan",
+   "name": "영향 지도",
+   "name_en": "Impact Mapping",
+   "form": "방법",
+   "summary": "목표에서 사람, 달라질 행동, 만들 것으로 내려감",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "users": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "goal": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/impact-mapping",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "interviews",
+   "stage": "plan",
+   "name": "인터뷰",
+   "name_en": "Interviews",
+   "form": "방법",
+   "summary": "아는 사람이나 쓸 사람에게 정해 둔 물음을 물음",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/interview-guide",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl",
+    "sdt"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "jobs-to-be-done",
+   "stage": "plan",
+   "name": "할 일 이론",
+   "name_en": "Jobs to Be Done",
+   "form": "방법",
+   "summary": "사람이 무슨 일을 해내려고 그것을 쓰는지 찾음",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/jobs-to-be-done",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "journey-map",
+   "stage": "plan",
+   "name": "여정 지도",
+   "name_en": "Journey Map",
+   "form": "틀",
+   "summary": "겪는 일을 시간 차례로 놓고 막히는 곳을 찾음",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "steps": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/journey-map",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl",
+    "sdt"
+   ],
+   "seen": 4
+  },
+  {
+   "key": "kano",
+   "stage": "plan",
+   "name": "카노 모델",
+   "name_en": "Kano Model",
+   "form": "방법",
+   "summary": "기능마다 있으면 좋은지 없으면 싫은지 물어 나눔",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/kano-model",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "lean-canvas",
+   "stage": "plan",
+   "name": "린 캔버스",
+   "name_en": "Lean Canvas",
+   "form": "틀",
+   "summary": "새 사업의 문제와 해결책을 한 장에 적음",
+   "fits": {
+    "money": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "money": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/lean-canvas",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "lean-inception",
+   "stage": "plan",
+   "name": "린 인셉션",
+   "name_en": "Lean Inception",
+   "form": "방법",
+   "summary": "여럿이 모여 처음 내놓을 것을 정함",
+   "fits": {
+    "people": [
+     "team",
+     "many"
+    ],
+    "familiarity": [
+     "some"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/lean-inception",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "lean-value-tree",
+   "stage": "plan",
+   "name": "린 가치 나무",
+   "name_en": "Lean Value Tree",
+   "form": "틀",
+   "summary": "이루려는 것에서 할 일까지를 나무로 이음",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/lean-value-tree",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "north-star",
+   "stage": "plan",
+   "name": "북극성 지표",
+   "name_en": "North Star Framework",
+   "form": "틀",
+   "summary": "가장 중요한 지표 하나와 그것을 움직이는 것을 정함",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/north-star-framework",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "observation",
+   "stage": "plan",
+   "name": "현장 관찰",
+   "name_en": "Observation",
+   "form": "방법",
+   "summary": "일하는 자리에서 지켜보고 적음",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "existing": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/observation-notes",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl",
+    "sdt"
+   ],
+   "seen": 4
+  },
+  {
+   "key": "okr",
+   "stage": "plan",
+   "name": "목표와 핵심 결과",
+   "name_en": "OKR",
+   "form": "틀",
+   "summary": "목표 하나에 잴 수 있는 결과 몇 개를 붙임",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/objectives-key-results-okrs",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "opportunity-tree",
+   "stage": "plan",
+   "name": "기회 해결책 나무",
+   "name_en": "Opportunity Solution Tree",
+   "form": "방법",
+   "summary": "이루려는 것 밑에 기회와 해결책과 시험을 가지로 붙임",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/opportunity-solution-tree",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "outcome-mapping",
+   "stage": "plan",
+   "name": "성과 매핑",
+   "name_en": "Outcome Mapping",
+   "form": "방법",
+   "summary": "누구의 행동이 어떻게 달라지길 바라는지부터 정함",
+   "fits": {
+    "goal": [
+     "yes"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/outcome-mapping",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "personas",
+   "stage": "plan",
+   "name": "페르소나",
+   "name_en": "Personas",
+   "form": "틀",
+   "summary": "쓸 사람의 무리를 한 사람의 모습으로 적음",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/personas",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl",
+    "sdt"
+   ],
+   "seen": 6
+  },
+  {
+   "key": "pestel",
+   "stage": "plan",
+   "name": "바깥 환경 여섯",
+   "name_en": "PESTEL Analysis",
+   "form": "틀",
+   "summary": "정치, 경제, 사회 같은 바깥 요인을 나눠 살핌",
+   "fits": {
+    "outside": [
+     "documents",
+     "contract",
+     "regulated"
+    ],
+    "money": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/pestel-analysis",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "pre-mortem",
+   "stage": "plan",
+   "name": "미리 부검하기",
+   "name_en": "Pre-mortem",
+   "form": "방법",
+   "summary": "이미 실패했다고 치고 까닭을 찾아 막음",
+   "fits": {
+    "risk": [
+     "some",
+     "high"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/strategic-pre-mortem",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "prioritization",
+   "stage": "plan",
+   "name": "우선순위 매기기(MoSCoW 등)",
+   "name_en": "Prioritization",
+   "form": "틀",
+   "summary": "꼭, 되도록, 나중, 안 함으로 나눠 할 것을 줄임",
+   "fits": {
+    "many": [
+     "yes"
+    ],
+    "period": [
+     "weeks"
+    ]
+   },
+   "unfits": {
+    "many": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/moscow-method",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl"
+   ],
+   "seen": 8
+  },
+  {
+   "key": "root-cause",
+   "stage": "plan",
+   "name": "근본 원인 찾기",
+   "name_en": "Root Cause Analysis",
+   "form": "방법",
+   "summary": "까닭의 까닭을 거슬러 올라감",
+   "fits": {
+    "existing": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "existing": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/five-whys-5-whys",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "service-blueprint",
+   "stage": "plan",
+   "name": "서비스 청사진",
+   "name_en": "Service Blueprint",
+   "form": "틀",
+   "summary": "손님이 보는 것과 뒤에서 하는 일을 나란히 그림",
+   "fits": {
+    "steps": [
+     "many"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "screen"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/service-blueprint",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl",
+    "sdt"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "stakeholder-map",
+   "stage": "plan",
+   "name": "이해관계자 지도",
+   "name_en": "Stakeholder Map",
+   "form": "틀",
+   "summary": "얽힌 사람과 관계를 그림으로 놓음",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "outside": [
+     "documents",
+     "contract",
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/stakeholders-map",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl",
+    "sdt"
+   ],
+   "seen": 4
+  },
+  {
+   "key": "survey",
+   "stage": "plan",
+   "name": "설문",
+   "name_en": "Survey or Questionnaire",
+   "form": "방법",
+   "summary": "같은 물음을 여러 사람에게 물어 셈",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "swot",
+   "stage": "plan",
+   "name": "강점 약점 기회 위협",
+   "name_en": "SWOT Analysis",
+   "form": "틀",
+   "summary": "안과 밖의 좋은 점과 나쁜 점을 네 칸에 적음",
+   "fits": {
+    "money": [
+     "yes"
+    ],
+    "outside": [
+     "documents",
+     "contract",
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "money": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/swot-analysis-strengths-weaknesses-opportunities-threats",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "system-map",
+   "stage": "plan",
+   "name": "체계 지도",
+   "name_en": "System Map",
+   "form": "틀",
+   "summary": "사람과 물건과 돈이 오가는 길을 한 장에 그림",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "steps": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/system-map",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl",
+    "sdt"
+   ],
+   "seen": 4
+  },
+  {
+   "key": "user-story-mapping",
+   "stage": "plan",
+   "name": "사용자 이야기 지도",
+   "name_en": "User Story Mapping",
+   "form": "방법",
+   "summary": "쓰는 사람의 할 일을 차례로 놓고 밑에 기능을 붙임",
+   "fits": {
+    "complex": [
+     "screen"
+    ],
+    "users": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "data",
+     "rules",
+     "links",
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/user-story-mapping",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl",
+    "sdt"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "value-proposition-canvas",
+   "stage": "plan",
+   "name": "가치 제안 캔버스",
+   "name_en": "Value Proposition Canvas",
+   "form": "틀",
+   "summary": "쓸 사람의 불편과 내놓을 것을 마주 놓고 맞춰 봄",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "money": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/value-proposition-canvas",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "sdt"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "value-stream-mapping",
+   "stage": "plan",
+   "name": "가치 흐름 지도",
+   "name_en": "Value Stream Mapping",
+   "form": "방법",
+   "summary": "지금 하는 일의 차례와 기다림을 재서 줄임",
+   "fits": {
+    "existing": [
+     "yes"
+    ],
+    "steps": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "existing": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/vsm-and-mbpm",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl"
+   ],
+   "seen": 4
+  },
+  {
+   "key": "wardley-map",
+   "stage": "plan",
+   "name": "워들리 지도",
+   "name_en": "Wardley Mapping",
+   "form": "방법",
+   "summary": "필요한 것을 늘어놓고 직접 만들지 가져다 쓸지 봄",
+   "fits": {
+    "money": [
+     "yes"
+    ],
+    "existing": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "money": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/wardley-mapping",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "c4-model",
+   "stage": "design",
+   "name": "C4 그림",
+   "name_en": "C4 Architecture",
+   "form": "틀",
+   "summary": "구조를 멀리서 가까이로 네 층의 그림으로 적음",
+   "fits": {
+    "size": [
+     "middle",
+     "large"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/c4-architecture",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "card-sorting",
+   "stage": "design",
+   "name": "카드 나누기",
+   "name_en": "Card Sorting",
+   "form": "방법",
+   "summary": "쓸 사람이 카드를 묶게 해서 메뉴의 짜임을 정함",
+   "fits": {
+    "complex": [
+     "screen"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://servicedesigntools.org/tools/card-sorting",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "sdt"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "contract-first",
+   "stage": "design",
+   "name": "약속 먼저 개발",
+   "name_en": "Contract-First Development",
+   "form": "방법",
+   "summary": "주고받는 꼴을 먼저 정하고 양쪽을 따로 만듦",
+   "fits": {
+    "complex": [
+     "links"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "screen"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/contract-first-development",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "data-modeling",
+   "stage": "design",
+   "name": "자료 모형 그리기",
+   "name_en": "Data Modeling",
+   "form": "방법",
+   "summary": "다룰 것과 서로의 관계를 그려 표의 꼴을 정함",
+   "fits": {
+    "complex": [
+     "data"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "screen"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "decision-modeling",
+   "stage": "design",
+   "name": "판단 규칙 그리기",
+   "name_en": "Decision Modeling",
+   "form": "방법",
+   "summary": "무엇을 보고 어떻게 정하는지를 표나 나무로 적음",
+   "fits": {
+    "complex": [
+     "rules"
+    ],
+    "risk": [
+     "some",
+     "high"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "screen"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "domain-driven",
+   "stage": "design",
+   "name": "도메인 주도 설계",
+   "name_en": "Domain-Driven Design",
+   "form": "방법",
+   "summary": "그 일의 말과 규칙을 그대로 코드의 구조로 옮김",
+   "fits": {
+    "complex": [
+     "rules"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://martinfowler.com/bliki/DomainDrivenDesign.html",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "domain-storytelling",
+   "stage": "design",
+   "name": "업무 이야기 그리기",
+   "name_en": "Domain Storytelling",
+   "form": "방법",
+   "summary": "아는 사람의 이야기를 그림으로 받아 적음",
+   "fits": {
+    "ask": [
+     "yes"
+    ],
+    "complex": [
+     "rules"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/domain-storytelling",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "event-modeling",
+   "stage": "design",
+   "name": "이벤트 모델링",
+   "name_en": "Event Modeling",
+   "form": "방법",
+   "summary": "화면과 명령과 일어난 일을 한 줄로 이어 그림",
+   "fits": {
+    "complex": [
+     "rules",
+     "screen"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/event-modeling",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "event-storming",
+   "stage": "design",
+   "name": "이벤트 스토밍",
+   "name_en": "Event Storming",
+   "form": "방법",
+   "summary": "일어나는 일을 시간 차례로 붙여 규칙과 경계를 찾음",
+   "fits": {
+    "complex": [
+     "rules"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/event-storming",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "example-mapping",
+   "stage": "design",
+   "name": "예시로 명세하기",
+   "name_en": "Specification by Example",
+   "form": "방법",
+   "summary": "규칙마다 예를 들어 맞춘 뒤 그 예를 시험으로 씀",
+   "fits": {
+    "complex": [
+     "rules"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/example-mapping",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones",
+    "opl"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "heuristic-evaluation",
+   "stage": "design",
+   "name": "원칙으로 화면 살피기",
+   "name_en": "Heuristic Evaluation",
+   "form": "방법",
+   "summary": "알려진 원칙에 비추어 화면의 흠을 찾음",
+   "fits": {
+    "complex": [
+     "screen"
+    ],
+    "ask": [
+     "no"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "data"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/heuristic-evaluation",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "information-engineering",
+   "stage": "design",
+   "name": "정보공학",
+   "name_en": "Information Engineering",
+   "form": "방법",
+   "summary": "회사 전체의 업무와 자료를 함께 설계함",
+   "fits": {
+    "size": [
+     "large"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "merise",
+   "stage": "design",
+   "name": "메리즈",
+   "name_en": "Merise",
+   "form": "방법",
+   "summary": "자료와 처리를 개념, 논리, 물리의 층으로 나눠 설계함",
+   "fits": {
+    "complex": [
+     "data"
+    ],
+    "size": [
+     "large"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "model-driven",
+   "stage": "design",
+   "name": "모델 기반 개발",
+   "name_en": "Model-Based Development",
+   "form": "방법",
+   "summary": "모델을 먼저 만들고 거기서 코드를 이끌어 냄",
+   "fits": {
+    "size": [
+     "large"
+    ],
+    "risk": [
+     "high"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "object-oriented",
+   "stage": "design",
+   "name": "객체지향 분석과 설계",
+   "name_en": "Object-Oriented Development",
+   "form": "방법",
+   "summary": "맡은 일이 다른 부품으로 나누고 주고받는 것을 정함",
+   "fits": {
+    "size": [
+     "large"
+    ],
+    "complex": [
+     "rules"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "process-modeling",
+   "stage": "design",
+   "name": "업무 흐름 그리기",
+   "name_en": "Process Modeling",
+   "form": "방법",
+   "summary": "일의 차례와 갈림길을 정해진 그림으로 그림",
+   "fits": {
+    "steps": [
+     "many"
+    ],
+    "existing": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "steps": [
+     "few"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "prototyping",
+   "stage": "design",
+   "name": "버리는 시제품",
+   "name_en": "Disposable Prototyping",
+   "form": "방법",
+   "summary": "거친 것을 만들어 보고 배운 뒤 버림",
+   "fits": {
+    "familiarity": [
+     "new"
+    ],
+    "complex": [
+     "screen"
+    ]
+   },
+   "unfits": {
+    "familiarity": [
+     "known"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok",
+    "jones",
+    "sdt"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "quality-requirements",
+   "stage": "design",
+   "name": "품질 요구 정하기",
+   "name_en": "Non-Functional Requirements Analysis",
+   "form": "방법",
+   "summary": "빠르기와 안전처럼 기능이 아닌 바람을 숫자로 정함",
+   "fits": {
+    "size": [
+     "middle",
+     "large"
+    ],
+    "risk": [
+     "some",
+     "high"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/non-functional-requirements-map",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "babok",
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "reengineering",
+   "stage": "design",
+   "name": "고쳐 만들기",
+   "name_en": "Software Reengineering",
+   "form": "방법",
+   "summary": "있는 것을 뜯어 이해한 뒤 짜임을 다시 세움",
+   "fits": {
+    "existing": [
+     "yes"
+    ],
+    "size": [
+     "middle",
+     "large"
+    ]
+   },
+   "unfits": {
+    "existing": [
+     "no"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "sdd",
+   "stage": "design",
+   "name": "스펙 주도 개발",
+   "name_en": "Spec-Driven Development",
+   "form": "방법",
+   "summary": "설명서를 자세히 쓰고 AI가 그것을 보고 만듦",
+   "fits": {
+    "familiarity": [
+     "known"
+    ],
+    "ai_share": [
+     "most"
+    ]
+   },
+   "unfits": {
+    "familiarity": [
+     "new"
+    ]
+   },
+   "source": "https://github.com/github/spec-kit",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "structured-analysis",
+   "stage": "design",
+   "name": "구조적 분석과 설계",
+   "name_en": "Structured Analysis and Design",
+   "form": "방법",
+   "summary": "자료가 들어와 나가는 길을 그리며 잘게 나눔",
+   "fits": {
+    "complex": [
+     "data"
+    ],
+    "size": [
+     "middle",
+     "large"
+    ]
+   },
+   "unfits": {
+    "size": [
+     "small"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok",
+    "jones"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "systems-engineering",
+   "stage": "design",
+   "name": "시스템 공학",
+   "name_en": "Systems Engineering",
+   "form": "방법",
+   "summary": "장비가 든 큰 일을 요구, 설계, 확인의 처리로 이끎",
+   "fits": {
+    "hardware": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "hardware": [
+     "no"
+    ]
+   },
+   "source": "https://www.nasa.gov/reference/2-1-the-common-technical-processes-and-the-se-engine/",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "threat-modeling",
+   "stage": "design",
+   "name": "위협 모형",
+   "name_en": "Threat Modeling",
+   "form": "방법",
+   "summary": "나쁜 사람이 어디를 노릴지 미리 짚어 막음",
+   "fits": {
+    "risk": [
+     "some",
+     "high"
+    ],
+    "outside": [
+     "documents",
+     "contract",
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/threat-modeling",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "usability-testing",
+   "stage": "design",
+   "name": "사용성 시험",
+   "name_en": "Usability Testing",
+   "form": "방법",
+   "summary": "쓸 사람에게 시켜 보고 막히는 곳을 봄",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "complex": [
+     "screen"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/usability-testing",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "use-case",
+   "stage": "design",
+   "name": "유스케이스",
+   "name_en": "Use Cases and Scenarios",
+   "form": "방법",
+   "summary": "누가 무엇을 하면 어떻게 되는지와 안 될 때를 적음",
+   "fits": {
+    "complex": [
+     "screen",
+     "rules"
+    ],
+    "size": [
+     "small",
+     "middle"
+    ]
+   },
+   "unfits": {
+    "complex": [
+     "data"
+    ]
+   },
+   "source": "https://www.watermarklearning.com/blog/babok-techniques/",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "babok",
+    "sdt"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "user-centered",
+   "stage": "design",
+   "name": "사용자 중심 설계",
+   "name_en": "User-Centered Design",
+   "form": "방법",
+   "summary": "쓸 사람을 살피고 만들고 시험하기를 되풀이함",
+   "fits": {
+    "users": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://www.interaction-design.org/literature/topics/user-centered-design",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "cleanroom",
+   "stage": "run",
+   "name": "클린룸",
+   "name_en": "Clean-Room Development",
+   "form": "방법",
+   "summary": "고치기보다 처음부터 틀리지 않게 증명하며 만듦",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "outside": [
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "crisp-dm",
+   "stage": "run",
+   "name": "CRISP-DM",
+   "name_en": "CRISP-DM",
+   "form": "방법",
+   "summary": "업무 이해, 자료 이해, 준비, 모델, 평가, 배치를 오감",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "familiarity": [
+     "new",
+     "some"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://www.kde.cs.uni-kassel.de/wp-content/uploads/lehre/ws2012-13/kdd/files/CRISPWP-0800.pdf",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "crisp-ml-q",
+   "stage": "run",
+   "name": "CRISP-ML(Q)",
+   "name_en": "CRISP-ML(Q)",
+   "form": "방법",
+   "summary": "기계학습의 처음부터 지켜보기까지 단계마다 품질을 확인함",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2003.05155",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "crystal",
+   "stage": "run",
+   "name": "크리스털",
+   "name_en": "Crystal Development",
+   "form": "방법",
+   "summary": "사람 수와 위험에 맞춰 규칙의 무게를 달리함",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "risk": [
+     "none",
+     "some"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "high"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "devops",
+   "stage": "run",
+   "name": "데브옵스",
+   "name_en": "DevOps",
+   "form": "방법",
+   "summary": "만드는 일과 돌리는 일을 한 흐름으로 잇고 자동으로 내보냄",
+   "fits": {
+    "period": [
+     "keep"
+    ],
+    "people": [
+     "team",
+     "many"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones",
+    "opl"
+   ],
+   "seen": 5
+  },
+  {
+   "key": "disciplined-agile",
+   "stage": "run",
+   "name": "규율 있는 애자일 전달",
+   "name_en": "Disciplined Agile Delivery",
+   "form": "방법",
+   "summary": "여러 팀의 시작부터 운영까지를 고르게 맞춤",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "domino",
+   "stage": "run",
+   "name": "도미노 데이터 과학 수명 주기",
+   "name_en": "Domino Data Science Lifecycle",
+   "form": "방법",
+   "summary": "데이터 과학의 처음부터 지켜보기까지를 팀의 일로 나눔",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "people": [
+     "team"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "dsdm",
+   "stage": "run",
+   "name": "동적 체계 개발",
+   "name_en": "DSDM",
+   "form": "방법",
+   "summary": "시간과 돈을 묶어 두고 기능의 양을 조절함",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "outside": [
+     "contract"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "dual-track",
+   "stage": "run",
+   "name": "두 갈래 개발",
+   "name_en": "Dual Track Development",
+   "form": "방법",
+   "summary": "찾아보는 일과 만드는 일을 나란히 돌림",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/dual-track-development",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "emc-lifecycle",
+   "stage": "run",
+   "name": "데이터 분석 생애 주기",
+   "name_en": "EMC Data Analytics Lifecycle",
+   "form": "방법",
+   "summary": "발견에서 운영까지 여섯 단계로 분석을 이끎",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "people": [
+     "team"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "evo",
+   "stage": "run",
+   "name": "진화적 전달",
+   "name_en": "Evolutionary Development (EVO)",
+   "form": "방법",
+   "summary": "잴 수 있는 목표를 두고 작은 조각씩 내보내며 배움",
+   "fits": {
+    "familiarity": [
+     "new"
+    ],
+    "period": [
+     "months"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "contract"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "evolutionary-prototyping",
+   "stage": "run",
+   "name": "고쳐 가는 시제품",
+   "name_en": "Evolutionary Prototyping",
+   "form": "방법",
+   "summary": "거친 것을 먼저 띄우고 보면서 고쳐 완성함",
+   "fits": {
+    "people": [
+     "solo"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "regulated"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "fdd",
+   "stage": "run",
+   "name": "기능 주도 개발",
+   "name_en": "Feature-Driven Development",
+   "form": "방법",
+   "summary": "기능 목록을 만들고 하나씩 설계하고 만듦",
+   "fits": {
+    "people": [
+     "team",
+     "many"
+    ],
+    "familiarity": [
+     "known"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "fmds",
+   "stage": "run",
+   "name": "데이터 과학 기초 방법론",
+   "name_en": "Foundational Methodology for Data Science",
+   "form": "방법",
+   "summary": "물음에서 시작해 되먹임까지 열 단계로 감",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "hybrid",
+   "stage": "run",
+   "name": "애자일과 폭포수 섞기",
+   "name_en": "Hybrid Agile/Waterfall",
+   "form": "방법",
+   "summary": "큰 단계는 미리 정하고 안에서는 주기로 돎",
+   "fits": {
+    "people": [
+     "team",
+     "many"
+    ],
+    "outside": [
+     "documents",
+     "contract"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "iterative",
+   "stage": "run",
+   "name": "반복 개발",
+   "name_en": "Iterative Development",
+   "form": "방법",
+   "summary": "전체를 거칠게 만들고 여러 번 돌며 다듬음",
+   "fits": {
+    "familiarity": [
+     "new",
+     "some"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "contract"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "kanban",
+   "stage": "run",
+   "name": "칸반",
+   "name_en": "Kanban",
+   "form": "방법",
+   "summary": "할 일을 칸에 두고 하나씩 당겨 처리함",
+   "fits": {
+    "people": [
+     "solo"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "contract"
+    ]
+   },
+   "source": "https://kanbanguides.org/english/",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "opl"
+   ],
+   "seen": 3
+  },
+  {
+   "key": "kdd",
+   "stage": "run",
+   "name": "데이터베이스의 지식 발견",
+   "name_en": "KDD Process",
+   "form": "방법",
+   "summary": "고르기, 다듬기, 바꾸기, 찾기, 풀이로 이어짐",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "familiarity": [
+     "some",
+     "known"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1230",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "lean",
+   "stage": "run",
+   "name": "린 개발",
+   "name_en": "Lean Development",
+   "form": "방법",
+   "summary": "낭비를 찾아 줄이며 작은 것부터 내보냄",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "regulated"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "mlops",
+   "stage": "run",
+   "name": "MLOps",
+   "name_en": "Machine Learning Operations",
+   "form": "방법",
+   "summary": "모델의 학습, 배치, 지켜보기를 자동으로 되풀이함",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2205.02302",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "msf",
+   "stage": "run",
+   "name": "마이크로소프트 솔루션 프레임워크",
+   "name_en": "Microsoft Solutions Framework",
+   "form": "방법",
+   "summary": "팀의 역할과 단계를 정해 두고 만듦",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "prince2",
+   "stage": "run",
+   "name": "프린스2",
+   "name_en": "PRINCE2",
+   "form": "방법",
+   "summary": "단계마다 계속할지를 정해진 역할이 승인함",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "outside": [
+     "documents",
+     "contract"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "product-line",
+   "stage": "run",
+   "name": "제품 계열 공학",
+   "name_en": "Product Line Engineering",
+   "form": "방법",
+   "summary": "닮은 제품 여럿을 함께 쓰는 부품으로 만듦",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "rad",
+   "stage": "run",
+   "name": "빠른 개발",
+   "name_en": "Rapid Application Development",
+   "form": "방법",
+   "summary": "시제품을 거듭 고치며 짧은 기간에 만듦",
+   "fits": {
+    "period": [
+     "weeks",
+     "months"
+    ],
+    "people": [
+     "team"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "high"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "ramsys",
+   "stage": "run",
+   "name": "램시스",
+   "name_en": "RAMSYS",
+   "form": "방법",
+   "summary": "멀리 떨어진 여러 팀이 자료 분석을 나눠 함",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "rup",
+   "stage": "run",
+   "name": "통합 프로세스",
+   "name_en": "Rational Unified Process",
+   "form": "방법",
+   "summary": "네 단계를 돌며 구조와 위험부터 잡음",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "safe",
+   "stage": "run",
+   "name": "확장 애자일",
+   "name_en": "Scaled Agile Framework (SAFe)",
+   "form": "방법",
+   "summary": "여러 팀의 애자일을 한 박자로 맞춤",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://framework.scaledagile.com/",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "scrum",
+   "stage": "run",
+   "name": "스크럼",
+   "name_en": "Scrum",
+   "form": "방법",
+   "summary": "한 달 안쪽의 주기마다 목표를 정하고 보여 줌",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "familiarity": [
+     "new",
+     "some"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://scrumguides.org/scrum-guide.html",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "jones",
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "shapeup",
+   "stage": "run",
+   "name": "Shape Up",
+   "name_en": "Shape Up",
+   "form": "방법",
+   "summary": "들일 시간을 먼저 정하고 그 안에서 끝낼 만큼만 함",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "period": [
+     "months"
+    ]
+   },
+   "unfits": {
+    "outside": [
+     "regulated"
+    ]
+   },
+   "source": "https://basecamp.com/shapeup/0.3-chapter-01",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "spiral",
+   "stage": "run",
+   "name": "나선형",
+   "name_en": "Spiral Development",
+   "form": "방법",
+   "summary": "한 바퀴마다 가장 큰 위험부터 풂",
+   "fits": {
+    "risk": [
+     "some",
+     "high"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "tdd",
+   "stage": "run",
+   "name": "시험 먼저 개발",
+   "name_en": "Test-Driven Development",
+   "form": "방법",
+   "summary": "실패하는 시험을 먼저 쓰고 통과시킨 뒤 다듬음",
+   "fits": {
+    "ai_share": [
+     "half",
+     "most"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/test-driven-development",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "jones",
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "tdsp",
+   "stage": "run",
+   "name": "팀 데이터 과학 프로세스",
+   "name_en": "Team Data Science Process",
+   "form": "방법",
+   "summary": "데이터 과학을 팀의 역할과 산출물로 나눠 진행함",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "people": [
+     "team"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2106.07287",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "datascience"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "team-software-process",
+   "stage": "run",
+   "name": "팀과 개인 소프트웨어 프로세스",
+   "name_en": "TSP/PSP",
+   "form": "방법",
+   "summary": "개인과 팀이 시간과 결함을 재며 일함",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "risk": [
+     "high"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "v-model",
+   "stage": "run",
+   "name": "V 모델",
+   "name_en": "V-Model",
+   "form": "방법",
+   "summary": "만드는 단계마다 짝이 되는 시험을 미리 정함",
+   "fits": {
+    "outside": [
+     "regulated",
+     "contract"
+    ],
+    "risk": [
+     "high"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://www.routledge.com/Software-Methodologies-A-Quantitative-Guide/Jones/p/book/9781138033085",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "waterfall",
+   "stage": "run",
+   "name": "폭포수",
+   "name_en": "Waterfall",
+   "form": "방법",
+   "summary": "앞 단계를 다 끝내고 다음으로 감",
+   "fits": {
+    "familiarity": [
+     "known"
+    ],
+    "outside": [
+     "contract"
+    ]
+   },
+   "unfits": {
+    "familiarity": [
+     "new"
+    ]
+   },
+   "source": "https://martinfowler.com/articles/newMethodology.html",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "xp",
+   "stage": "run",
+   "name": "익스트림 프로그래밍",
+   "name_en": "Extreme Programming",
+   "form": "방법",
+   "summary": "시험부터 적고 자주 합치며 만듦",
+   "fits": {
+    "people": [
+     "team"
+    ],
+    "period": [
+     "keep"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://martinfowler.com/bliki/ExtremeProgramming.html",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "jones"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "ab-testing",
+   "stage": "study",
+   "name": "A/B 시험",
+   "name_en": "Split Testing",
+   "form": "방법",
+   "summary": "사람을 나눠 두 가지를 보이고 결과를 견줌",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "users": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "users": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/split-testing-a-b-testing",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 2
+  },
+  {
+   "key": "cohort-analysis",
+   "stage": "study",
+   "name": "무리별 추적",
+   "name_en": "Cohort Analysis",
+   "form": "방법",
+   "summary": "같은 때 시작한 무리끼리 시간에 따라 견줌",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "existing": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "existing": [
+     "no"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/cohort-analysis",
+   "helper": true,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "critical-review",
+   "stage": "study",
+   "name": "비평적 문헌고찰",
+   "name_en": "Critical Review",
+   "form": "방법",
+   "summary": "중요한 글을 깊이 따져 새 생각의 틀을 냄",
+   "fits": {
+    "question": [
+     "why"
+    ],
+    "publish": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "design-of-experiments",
+   "stage": "study",
+   "name": "실험 계획법",
+   "name_en": "Design of Experiments",
+   "form": "방법",
+   "summary": "바꿀 조건과 횟수를 미리 짜서 무엇이 영향을 주는지 가림",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "measure": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "measure": [
+     "no"
+    ]
+   },
+   "source": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri1.htm",
+   "helper": false,
+   "direct": true,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "design-science",
+   "stage": "study",
+   "name": "설계과학 연구",
+   "name_en": "Design Science Research",
+   "form": "방법",
+   "summary": "문제를 풀 물건을 만들고 평가해 지식으로 남김",
+   "fits": {
+    "question": [
+     "build"
+    ],
+    "publish": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "question": [
+     "known"
+    ]
+   },
+   "source": "https://wise.vub.ac.be/sites/default/files/thesis_info/Design_Science_Research_Methodology_2008.pdf",
+   "helper": false,
+   "direct": true,
+   "lists": [],
+   "seen": 0
+  },
+  {
+   "key": "literature-review",
+   "stage": "study",
+   "name": "서술적 문헌고찰",
+   "name_en": "Literature Review",
+   "form": "방법",
+   "summary": "알려진 것을 읽고 이야기로 정리함",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "period": [
+     "weeks"
+    ]
+   },
+   "unfits": {
+    "publish": [
+     "yes"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "mapping-review",
+   "stage": "study",
+   "name": "문헌 지도",
+   "name_en": "Mapping Review",
+   "form": "방법",
+   "summary": "연구를 갈래로 나눠 놓고 빈 곳을 찾음",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "many": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "question": [
+     "effect"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "meta-analysis",
+   "stage": "study",
+   "name": "메타분석",
+   "name_en": "Meta-analysis",
+   "form": "방법",
+   "summary": "여러 연구의 숫자를 통계로 합침",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "many": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "many": [
+     "no"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "mixed-review",
+   "stage": "study",
+   "name": "섞은 문헌고찰",
+   "name_en": "Mixed Studies Review",
+   "form": "방법",
+   "summary": "숫자 연구와 질적 연구를 함께 묶어 봄",
+   "fits": {
+    "question": [
+     "why"
+    ],
+    "many": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "monte-carlo",
+   "stage": "study",
+   "name": "무작위로 많이 돌려 보기",
+   "name_en": "Monte Carlo Simulation",
+   "form": "방법",
+   "summary": "우연을 넣어 수없이 돌려 나올 수 있는 범위를 봄",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "measure": [
+     "no"
+    ]
+   },
+   "unfits": {
+    "measure": [
+     "yes"
+    ]
+   },
+   "source": "https://openpracticelibrary.com/practice/monte-carlo-simulation",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "opl"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "qualitative-review",
+   "stage": "study",
+   "name": "질적 문헌고찰",
+   "name_en": "Qualitative Systematic Review",
+   "form": "방법",
+   "summary": "면담 같은 질적 연구를 모아 공통된 뜻을 찾음",
+   "fits": {
+    "question": [
+     "why"
+    ],
+    "publish": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "question": [
+     "effect"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "rapid-review",
+   "stage": "study",
+   "name": "빠른 문헌고찰",
+   "name_en": "Rapid Review",
+   "form": "방법",
+   "summary": "체계적 고찰의 일부를 줄여 짧은 때에 마침",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "period": [
+     "weeks"
+    ]
+   },
+   "unfits": {
+    "publish": [
+     "yes"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "scoping-review",
+   "stage": "study",
+   "name": "범위 문헌고찰",
+   "name_en": "Scoping Review",
+   "form": "방법",
+   "summary": "무엇이 얼마나 연구됐는지 넓게 훑음",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "familiarity": [
+     "new"
+    ]
+   },
+   "unfits": {
+    "question": [
+     "effect"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "search-and-review",
+   "stage": "study",
+   "name": "두루 찾아 비평하기",
+   "name_en": "Systematic Search and Review",
+   "form": "방법",
+   "summary": "빠짐없이 찾는 법과 비평을 합침",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "period": [
+     "months",
+     "keep"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "state-of-art-review",
+   "stage": "study",
+   "name": "최신 동향 고찰",
+   "name_en": "State-of-the-Art Review",
+   "form": "방법",
+   "summary": "요즘 나온 것에 집중해 지금 어디까지 왔는지 봄",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "familiarity": [
+     "known"
+    ]
+   },
+   "unfits": {
+    "question": [
+     "effect"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "systematic-review",
+   "stage": "study",
+   "name": "체계적 문헌고찰",
+   "name_en": "Systematic Review",
+   "form": "방법",
+   "summary": "정한 규칙으로 빠짐없이 찾아 거르고 종합함",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "publish": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "systematized-review",
+   "stage": "study",
+   "name": "줄여서 하는 체계적 고찰",
+   "name_en": "Systematized Review",
+   "form": "방법",
+   "summary": "혼자서 체계적 고찰의 일부만 갖춤",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "people": [
+     "solo"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "many"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  },
+  {
+   "key": "umbrella-review",
+   "stage": "study",
+   "name": "고찰의 고찰",
+   "name_en": "Umbrella Review",
+   "form": "방법",
+   "summary": "이미 나온 고찰들을 모아 견줌",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "many": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "many": [
+     "no"
+    ]
+   },
+   "source": "https://cs.uwaterloo.ca/~jhoey/teaching/cs886-affect/papers/GrantBooth-Survey2009.pdf",
+   "helper": false,
+   "direct": false,
+   "lists": [
+    "reviews"
+   ],
+   "seen": 1
+  }
+ ],
+ "domain": [
+  {
+   "key": "blinding",
+   "stage": "study",
+   "name": "결과를 가리고 분석하기",
+   "name_en": "Blinding",
+   "form": "방법",
+   "summary": "분석의 결정이 끝날 때까지 결과 값을 숨김",
+   "fits": {
+    "question": [
+     "known"
+    ],
+    "publish": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "measure": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1911.05929",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "injection-recovery",
+   "stage": "study",
+   "name": "신호를 넣어 되찾기",
+   "name_en": "Injection and Recovery",
+   "form": "방법",
+   "summary": "가짜 신호를 넣고 몇 개나 찾아내는지로 빠짐을 잼",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "data": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1605.05729",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "mock-data-challenge",
+   "stage": "study",
+   "name": "모의 자료 시험",
+   "name_en": "Mock Data Challenge",
+   "form": "방법",
+   "summary": "답을 아는 꾸민 자료를 여러 팀이 분석해 방법을 견줌",
+   "fits": {
+    "question": [
+     "build"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1201.3563",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "citizen-classification",
+   "stage": "study",
+   "name": "시민과 함께 나누기",
+   "name_en": "Citizen Science Classification",
+   "form": "방법",
+   "summary": "많은 사람이 눈으로 나눈 것을 모아 목록을 만듦",
+   "fits": {
+    "many": [
+     "yes"
+    ],
+    "complex": [
+     "screen"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://arxiv.org/abs/0804.4483",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "concurrent-engineering",
+   "stage": "design",
+   "name": "동시 공학 설계",
+   "name_en": "Concurrent Engineering",
+   "form": "방법",
+   "summary": "여러 분야 전문가가 한자리에서 임무를 함께 설계함",
+   "fits": {
+    "hardware": [
+     "yes"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "hardware": [
+     "no"
+    ]
+   },
+   "source": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/CDF/What_is_the_CDF",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "space-systems-engineering",
+   "stage": "design",
+   "name": "시스템 공학(우주)",
+   "name_en": "NASA Systems Engineering Processes",
+   "form": "방법",
+   "summary": "공통 기술 처리 열일곱으로 요구에서 확인까지 이끎",
+   "fits": {
+    "hardware": [
+     "yes"
+    ],
+    "outside": [
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "hardware": [
+     "no"
+    ]
+   },
+   "source": "https://www.nasa.gov/reference/2-1-the-common-technical-processes-and-the-se-engine/",
+   "helper": false,
+   "direct": true,
+   "domain": "우주"
+  },
+  {
+   "key": "scenario-testing",
+   "stage": "study",
+   "name": "장면으로 시험하기",
+   "name_en": "Scenario-Based Testing",
+   "form": "방법",
+   "summary": "도로 장면을 말에서 숫자까지 층으로 적어 시험함",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "question": [
+     "effect"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1801.08598",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "stpa",
+   "stage": "design",
+   "name": "시스템 이론 위험 분석",
+   "name_en": "STPA",
+   "form": "방법",
+   "summary": "부품 고장이 아니라 잘못된 조종에서 위험을 찾음",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "hardware": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1703.03657",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "safe-system",
+   "stage": "plan",
+   "name": "안전 시스템 접근",
+   "name_en": "Safe System Approach",
+   "form": "방법",
+   "summary": "사람은 실수한다고 보고 죽거나 크게 다치지 않게 길을 짬",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/39444979/",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "eb-before-after",
+   "stage": "study",
+   "name": "경험적 베이즈 전후 비교",
+   "name_en": "Empirical Bayes Before-After",
+   "form": "방법",
+   "summary": "바꾸기 전후의 사고를 우연과 흐름을 덜어 내고 견줌",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "existing": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "existing": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/28934703/",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "naturalistic-driving",
+   "stage": "study",
+   "name": "평소 운전 관찰",
+   "name_en": "Naturalistic Driving Study",
+   "form": "방법",
+   "summary": "차에 장치를 달아 평소처럼 운전하는 모습을 오래 모음",
+   "fits": {
+    "question": [
+     "why"
+    ],
+    "measure": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "period": [
+     "weeks"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/29782312/",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "mqm",
+   "stage": "study",
+   "name": "오류 표시로 평가하기",
+   "name_en": "MQM Error Annotation",
+   "form": "방법",
+   "summary": "전문가가 틀린 곳과 종류를 표시해 번역을 매김",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2104.14478",
+   "helper": false,
+   "direct": true,
+   "domain": "언어와 글"
+  },
+  {
+   "key": "checklist",
+   "stage": "study",
+   "name": "행동 시험(CheckList)",
+   "name_en": "Behavioral Testing",
+   "form": "방법",
+   "summary": "할 줄 알아야 하는 것마다 작은 시험을 만들어 돌림",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "ai_share": [
+     "most"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2005.04118",
+   "helper": false,
+   "direct": true,
+   "domain": "언어와 글"
+  },
+  {
+   "key": "participatory-corpus",
+   "stage": "run",
+   "name": "함께 만드는 말뭉치",
+   "name_en": "Participatory Research",
+   "form": "방법",
+   "summary": "그 말을 쓰는 사람들이 자료 모으기부터 평가까지 함께함",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "data": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2010.02353",
+   "helper": false,
+   "direct": true,
+   "domain": "언어와 글"
+  },
+  {
+   "key": "metrics-reloaded",
+   "stage": "study",
+   "name": "문제에 맞춘 지표 고르기",
+   "name_en": "Metrics Reloaded",
+   "form": "방법",
+   "summary": "문제의 특징을 적고 그에 맞는 평가 지표를 골라 감",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "data": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/2206.01653",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "mrmc",
+   "stage": "study",
+   "name": "여러 판독자 시험",
+   "name_en": "Multireader Multicase Study",
+   "form": "방법",
+   "summary": "여러 판독자가 여러 사례를 읽게 해 방법을 견줌",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/29795776/",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "double-reading",
+   "stage": "run",
+   "name": "둘이 따로 읽고 맞추기",
+   "name_en": "Double Reading with Arbitration",
+   "form": "방법",
+   "summary": "둘이 따로 읽고 다르면 다른 사람들이 정함",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "people": [
+     "team"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/15044742/",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "silent-trial",
+   "stage": "study",
+   "name": "조용한 시험 운영",
+   "name_en": "Silent Trial",
+   "form": "방법",
+   "summary": "진료에 영향을 주지 않고 뒤에서 돌려 본 뒤 씀",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "question": [
+     "effect"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/36052317/",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "ideal",
+   "stage": "run",
+   "name": "IDEAL 단계",
+   "name_en": "IDEAL Framework",
+   "form": "방법",
+   "summary": "새 시술을 생각에서 오래 지켜보기까지 단계로 평가함",
+   "fits": {
+    "risk": [
+     "high"
+    ],
+    "outside": [
+     "regulated"
+    ]
+   },
+   "unfits": {
+    "risk": [
+     "none"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/19782876/",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "human-in-the-loop-labeling",
+   "stage": "run",
+   "name": "사람이 끼어 표시하기",
+   "name_en": "Human-in-the-Loop Annotation",
+   "form": "방법",
+   "summary": "모델이 헷갈리는 것부터 전문가가 표시하며 배움",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://arxiv.org/abs/1910.02923",
+   "helper": false,
+   "direct": true,
+   "domain": "의료 영상"
+  },
+  {
+   "key": "dbtl",
+   "stage": "run",
+   "name": "설계 제작 시험 학습 고리",
+   "name_en": "Design-Build-Test-Learn",
+   "form": "방법",
+   "summary": "생물을 설계하고 만들고 재고 배운 것으로 다시 설계함",
+   "fits": {
+    "question": [
+     "build"
+    ],
+    "measure": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "measure": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/36736693/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "dmta",
+   "stage": "run",
+   "name": "설계 합성 시험 분석 고리",
+   "name_en": "Design-Make-Test-Analyse",
+   "form": "방법",
+   "summary": "약 후보를 가설로 설계하고 만들어 재고 분석함",
+   "fits": {
+    "question": [
+     "build"
+    ],
+    "measure": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "measure": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/21963616/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "hit-to-lead",
+   "stage": "run",
+   "name": "후보 좁히기",
+   "name_en": "Hit-to-Lead",
+   "form": "방법",
+   "summary": "표적에서 시작해 많은 후보를 단계마다 걸러 냄",
+   "fits": {
+    "many": [
+     "yes"
+    ],
+    "measure": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "many": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/21091654/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "blind-prediction",
+   "stage": "study",
+   "name": "답을 숨긴 예측 대회",
+   "name_en": "CASP Blind Assessment",
+   "form": "방법",
+   "summary": "발표 안 된 구조를 맞히게 하고 남이 채점함",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/34533838/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "variant-calling",
+   "stage": "study",
+   "name": "변이 찾기 처리 차례",
+   "name_en": "GATK Variant Discovery Workflow",
+   "form": "분석 순서",
+   "summary": "읽은 서열을 맞추고 다듬어 변이를 가려냄",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "question": [
+     "known"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/25431634/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "rnaseq-workflow",
+   "stage": "study",
+   "name": "전사체 분석 차례",
+   "name_en": "RNA-seq Analysis Workflow",
+   "form": "분석 순서",
+   "summary": "실험 설계부터 품질, 맞춤, 정량, 차이 찾기로 감",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "question": [
+     "effect"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/26813401/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "scrna-workflow",
+   "stage": "study",
+   "name": "단일 세포 분석 차례",
+   "name_en": "Single-Cell RNA-seq Workflow",
+   "form": "분석 순서",
+   "summary": "세포를 거르고 고르게 맞춘 뒤 무리와 표지를 찾음",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "many": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "data": [
+     "no"
+    ]
+   },
+   "source": "https://pubmed.ncbi.nlm.nih.gov/31217225/",
+   "helper": false,
+   "direct": true,
+   "domain": "생명과학"
+  },
+  {
+   "key": "sump",
+   "stage": "plan",
+   "name": "지속가능한 도시 이동 계획",
+   "name_en": "Sustainable Urban Mobility Planning (SUMP)",
+   "form": "방법",
+   "summary": "네 단계의 고리로 도시의 이동을 계획하고 고침",
+   "fits": {
+    "people": [
+     "many"
+    ],
+    "goal": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://zenodo.org/record/3888371",
+   "helper": false,
+   "direct": true,
+   "domain": "교통과 도시"
+  },
+  {
+   "key": "shared-task",
+   "stage": "study",
+   "name": "공동 과제",
+   "name_en": "Shared Task",
+   "form": "방법",
+   "summary": "같은 자료와 지표를 내놓고 여러 팀이 함께 풀어 견줌",
+   "fits": {
+    "question": [
+     "effect"
+    ],
+    "people": [
+     "many"
+    ]
+   },
+   "unfits": {
+    "people": [
+     "solo"
+    ]
+   },
+   "source": "https://aclanthology.org/W17-1608/",
+   "helper": false,
+   "direct": true,
+   "domain": "언어와 글"
+  },
+  {
+   "key": "coder-agreement",
+   "stage": "study",
+   "name": "여럿이 표시하고 맞는 정도 재기",
+   "name_en": "Inter-Coder Agreement",
+   "form": "방법",
+   "summary": "같은 글을 여럿이 따로 표시하고 얼마나 같은지 숫자로 봄",
+   "fits": {
+    "data": [
+     "yes"
+    ],
+    "ask": [
+     "yes"
+    ]
+   },
+   "unfits": {
+    "ask": [
+     "no"
+    ]
+   },
+   "source": "https://aclanthology.org/J08-4004/",
+   "helper": false,
+   "direct": true,
+   "domain": "언어와 글"
+  }
+ ],
+ "domain_words": {
+  "교통과 도시": [
+   "교통",
+   "도로",
+   "버스",
+   "지하철",
+   "자율주행",
+   "자율 주행",
+   "운전",
+   "보행",
+   "신호등",
+   "주차",
+   "도시 계획",
+   "통행"
+  ],
+  "언어와 글": [
+   "번역",
+   "말뭉치",
+   "문장",
+   "자연어",
+   "언어 모델",
+   "글쓰기",
+   "맞춤법",
+   "챗봇",
+   "요약"
+  ],
+  "의료 영상": [
+   "엑스레이",
+   "x-ray",
+   "mri",
+   "ct ",
+   "초음파",
+   "판독",
+   "병변",
+   "의료 영상",
+   "내시경",
+   "영상 진단"
+  ],
+  "생명과학": [
+   "유전자",
+   "유전체",
+   "단백질",
+   "세포",
+   "미생물",
+   "신약",
+   "효소",
+   "rna",
+   "dna",
+   "서열"
+  ]
+ }
+}

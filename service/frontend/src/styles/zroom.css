@@ -1,0 +1,27 @@
+/* 조직 서가의 방(결정 087, #411). 그림은 scripts/map_art.mjs 가 미리 그린 도트이고, 여기서는 늘어놓는 법과 이름표만 정한다. 위의 수와 읽는 법은 지도(zmap.css)와 같은 것을 쓴다 */
+.rooms-box { margin: var(--s-4) 0; }
+.rooms { container-type: inline-size; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-3) 0; padding: var(--s-3); border-radius: var(--r-panel); background: #46515c; }
+.room { position: relative; display: block; font: inherit; font-size: clamp(11px, 1.15cqw, 14px); line-height: 1.25; padding: 0 3px 4px; border: 0; background: var(--land, #5b6874); color: #fff; cursor: pointer; text-align: center; scroll-margin: 80px 0; }
+.room.goal { --land: #48703a; } .room.data { --land: #75642f; } .room.method { --land: #39694f; } .room.build { --land: #855532; } .room.verify { --land: #5a678f; } .room.release { --land: #4a6d6a; }
+.room-stage { display: flex; gap: 5px; align-items: center; height: 2em; font-weight: 700; white-space: nowrap; }
+.room-stage b { background: #ffd98a; color: #18212b; border-radius: 50%; width: 1.5em; height: 1.5em; display: grid; place-items: center; font-size: .9em; }
+.room-art { display: block; position: relative; aspect-ratio: 70 / 106; overflow: hidden; }
+.room-art i { position: absolute; image-rendering: pixelated; background-repeat: no-repeat; }
+.room-shade { position: absolute; inset: 1%; background: #0a1118d6; }
+/* 가려진 방: 셔터가 방 안을 덮는다 */
+.room.is-hidden .room-shade { background: repeating-linear-gradient(#7d8894 0 3%, #6a7580 3% 6%); }
+.room-name { position: absolute; left: 50%; top: calc(2em + 5px); transform: translateX(-50%); width: max-content; max-width: calc(100% - 8px); padding: 2px 7px; border-radius: var(--r-chip); background: #18212b; font-weight: 700; }
+.room.is-empty .room-name { background: #dfe4e8; color: #18212b; }
+.room-tags { position: absolute; left: 4px; right: 4px; bottom: 5px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.room-tags em { font-style: normal; padding: 1px 7px; border-radius: 999px; background: #fff; color: #18212b; max-width: 100%; overflow-wrap: anywhere; }
+.room-tags em.gap { background: #18212b; color: #fff; border: 1px dashed #aebbc6; }
+.room-tags i { font-style: normal; margin-right: 3px; }
+.seat0 { color: #234878; } .seat1 { color: #94531a; } .seat2 { color: #523676; }
+.room:hover .room-name { text-decoration: underline; }
+.room[aria-expanded="true"] { box-shadow: 0 0 0 3px #ffd24a; z-index: 1; }
+.room:focus-visible { outline: 3px solid #fff; outline-offset: 0; box-shadow: 0 0 0 6px var(--focus); z-index: 2; }
+.room-panel { margin-bottom: var(--s-4); scroll-margin: 72px 0 var(--s-4); }
+.room-panel h2 { outline: none; }
+.room-panel .bar { float: right; }
+@media (max-width: 960px) { .rooms { grid-template-columns: repeat(5, minmax(0, 1fr)); } .room { font-size: 12px; } }
+@media (max-width: 720px) { .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--s-2); } .room { font-size: clamp(11px, 3.1cqw, 14px); } }

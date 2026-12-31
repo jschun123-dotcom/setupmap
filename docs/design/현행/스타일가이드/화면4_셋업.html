@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>셋업 · 안개지도</title>
+<link rel="stylesheet" href="fogmap.css">
+<style>
+  .vtabs { display: flex; gap: 0; border-bottom: 2px solid var(--ink); margin: var(--s-4) 0 0; flex-wrap: wrap; }
+  .vtabs button { font: inherit; font-size: var(--t-m); background: none; border: 0; padding: var(--s-2) var(--s-4); cursor: pointer; color: var(--ink-2); border-bottom: 4px solid transparent; margin-bottom: -2px; }
+  .vtabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--ink); }
+  .vtabs .st { font-size: var(--t-xs); margin-left: 6px; font-weight: 400; }
+  .staged { display: none; align-items: center; gap: var(--s-3); flex-wrap: wrap; background: var(--amber-2); color: var(--amber); padding: var(--s-2) var(--s-4); font-size: var(--t-s); }
+  .staged.show { display: flex; }
+
+  /* 셋업 판: 부품 상자를 판 위에 */
+  .board { position: relative; background: var(--paper); background-image: radial-gradient(var(--mist) 1px, transparent 1px); background-size: 16px 16px; border: 1px solid var(--mist); border-radius: 0 0 var(--r-panel) var(--r-panel); padding: var(--s-6) var(--s-5) var(--s-4); }
+  .board svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .nodes { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-7); }
+  .node { font: inherit; text-align: left; background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); cursor: pointer; position: relative; z-index: 1; }
+  .node:hover { box-shadow: 0 0 0 3px var(--mist-2); }
+  .node[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+  .node .kind { font-size: var(--t-xs); color: var(--haze); display: block; }
+  .node .title { font-weight: 700; display: block; margin-bottom: var(--s-1); }
+  .node ul { list-style: none; padding: 0; margin: var(--s-2) 0 0; font-size: var(--t-s); }
+  .node li { display: flex; justify-content: space-between; gap: var(--s-2); padding: 2px 0; border-top: 1px dotted var(--mist); }
+  .node.changed { border-color: var(--amber); border-style: dashed; }
+  .node.changed::after { content: "반영 전"; position: absolute; top: -10px; right: 10px; background: var(--amber); color: #fff; font-size: var(--t-xs); padding: 0 6px; border-radius: var(--r-chip); }
+  .node.failed { border-color: var(--rust); background: var(--rust-2); }
+  .node .ck { font-size: var(--t-xs); }
+  @media (max-width: 860px) { .nodes { grid-template-columns: 1fr; } .board svg { display: none; } }
+
+  .tabs2 { display: flex; gap: var(--s-1); margin: var(--s-3) 0; }
+  .tabs2 button { font: inherit; font-size: var(--t-s); padding: 4px 10px; border: 1px solid var(--mist); background: var(--paper); border-radius: var(--r-btn); cursor: pointer; }
+  .tabs2 button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .side .tab { display: none; font-size: var(--t-s); }
+  .side .tab.on { display: block; }
+  .side dl { display: grid; grid-template-columns: 90px 1fr; gap: var(--s-1) var(--s-3); margin: 0; }
+  .side dt { color: var(--haze); }
+  .side dd { margin: 0; }
+  .log { font-family: Consolas, "D2Coding", monospace; font-size: var(--t-xs); background: var(--ink); color: #d7dee5; padding: var(--s-3); border-radius: var(--r-btn); white-space: pre-wrap; margin: var(--s-2) 0 0; }
+  .log .ok { color: #8fd3b9; }
+  .log .bad { color: #f2a68a; }
+
+  .history { list-style: none; padding: 0; margin: 0; }
+  .history li { display: grid; grid-template-columns: 70px 1fr auto; gap: var(--s-3); padding: var(--s-3) 0; border-bottom: 1px solid var(--mist-2); font-size: var(--t-s); align-items: start; }
+  .history .v { font-weight: 700; }
+  .badges4 { display: flex; gap: var(--s-2); flex-wrap: wrap; margin: 0 0 var(--s-3); }
+  .badges4 div { border: 1px solid var(--mist); border-radius: var(--r-chip); padding: var(--s-1) var(--s-3); font-size: var(--t-xs); color: var(--ink-2); background: var(--paper); }
+  .badges4 b { display: block; font-size: var(--t-m); color: var(--ink); }
+  .build { list-style: none; padding: 0; margin: var(--s-2) 0; counter-reset: b; }
+  .build li { counter-increment: b; position: relative; padding: var(--s-2) 0 var(--s-2) var(--s-6); border-bottom: 1px solid var(--mist-2); font-size: var(--t-s); }
+  .build li::before { content: counter(b); position: absolute; left: 0; top: var(--s-2); width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: var(--t-xs); display: grid; place-items: center; }
+  #parts td:nth-child(2) { min-width: 6.5em; }
+  #parts td:nth-child(3) { min-width: 8em; }
+  #parts td:nth-child(6) { min-width: 6em; }
+  #parts td:nth-child(4) .reuse { white-space: normal; }
+  #parts td:nth-child(5) { min-width: 6.5em; }
+  .example { font-size: var(--t-xs); color: var(--haze); border: 1px dashed var(--mist); padding: 2px 8px; border-radius: var(--r-chip); display: inline-block; }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html" aria-current="page">셋업</a>
+    <a href="화면5_새판승격.html">새 판 승격</a>
+    <a href="화면6_조직서가.html">조직 서가</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <ol class="rail" aria-label="진행">
+    <li class="auto"><a href="화면1_구상과범위.html">구상과 범위<b>스스로 정함</b><span class="sub">건너뛴 이유: 맡길 때 범위 확인을 건너뛰라고 지시함</span></a></li>
+    <li class="done">모으고 고르기<b>끝남</b></li>
+    <li class="done"><a href="화면2_조사과정.html">과정 보기<b>봄</b></a></li>
+    <li class="optional"><a href="화면3_개념카드.html">개념 익히기<b>들르지 않아도 됨</b></a></li>
+    <li class="now" id="railSetup">셋업<b>지금</b></li>
+  </ol>
+
+  <p class="ask">국제우주정거장이 지금 어디 있는지 3D 지구 위에 보여 주는 웹을, 설치 없이</p>
+  <h1>고른 것으로 만든 셋업</h1>
+  <p class="lead">추천 부품을 미리 골라 두었습니다. 살펴보고 버튼 하나로 먼저 띄워 본 뒤, 띄운 채로 빼고 더하고, 계속 쓰려면 도커 컴포즈로 내려받습니다. 판은 덮어쓰지 않고 바뀌면 새 판으로 쌓입니다.</p>
+  <ol class="build" style="display:flex;gap:var(--s-5);flex-wrap:wrap;border:0">
+    <li style="border:0">구성 미리보기</li><li style="border:0">검사</li><li style="border:0">체험 실행</li><li style="border:0">띄운 채로 빼고 더함</li><li style="border:0">컴포즈 내려받기</li>
+  </ol>
+  <span class="example">이 화면의 판 번호·부품 판·검사 수·건강도·근거 수·브라우저가 열리기까지 걸린 시간·남은 시간·자원 상한은 모양을 보이려는 예시입니다</span>
+
+  <div role="tablist" class="vtabs" aria-label="셋업 판">
+    <button role="tab" aria-selected="true" data-v="1">첫째 판<span class="st">쓰는 중 · 검사 통과</span></button>
+    <button role="tab" aria-selected="false" data-v="2">둘째 판 초안<span class="st">갱신 제안 반영 · 검사 1개 실패</span></button>
+  </div>
+  <div class="staged" id="staged">
+    <b>반영 전 바뀐 것 2개</b>
+    <span>위치 계산 부품 판 올림, 궤도 자료 받는 주기 바꿈</span>
+    <button class="btn small" type="button" id="showDiff">바뀌기 전과 견주기</button>
+  </div>
+
+  <div class="cols" style="margin-top:0">
+    <section>
+      <div class="board" id="board">
+        <svg aria-hidden="true" id="wires"></svg>
+        <div class="nodes" id="nodes"></div>
+        <p class="hint" style="position:relative;margin:var(--s-4) 0 0">선은 궤도 자료가 가는 길입니다. 궤도 자료 받기 칸이 받은 자료를 웹 화면과 위치 오차 검사가 함께 씁니다. 상자를 누르면 오른쪽에 부품·고른 이유·검사 기록이 나옵니다.</p>
+      </div>
+
+      <div class="wall row" id="envWall">
+        <b style="color:var(--rust)">내 환경과 다른 부품 하나</b> 위치 오차 검사는 Python으로 돕니다. 내 환경의 언어는 JavaScript라, 이 부품은 검사 칸 안에서만 쓰고 화면 코드에는 섞지 않습니다.
+        <div style="margin-top:var(--s-2); display:flex; gap:var(--s-2); flex-wrap:wrap">
+          <button class="btn small primary" type="button" id="envOk">검사 칸에서만 쓰기</button>
+          <button class="btn small" type="button">이 검사 빼고 진행</button>
+        </div>
+      </div>
+
+      <h2>구성 미리보기</h2>
+      <p class="hint">추천은 미리 체크했습니다. 등급은 꼭 필요·추천·있으면 좋음 셋, 색과 글자로 함께 보입니다. 근거 배지는 이 부품을 믿을 까닭, 건강도는 부품을 만드는 곳이 지금도 관리하는지와 보안 점검 점수(칸마다 0~10)입니다. "조사에서 보기"를 누르면 그 부품이 어느 검색과 쪽에서 나왔는지 조사 과정 화면으로 갑니다.</p>
+      <p class="hint" id="pickCount"></p>
+      <div class="scroll">
+      <table class="parts" id="parts">
+        <thead><tr><th>포함</th><th>자리</th><th>부품</th><th>고른 이유와 근거</th><th>조각</th><th>띄워 보기 검사</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      </div>
+
+      <div class="wall" id="ctWall" hidden>
+        <div class="head"><span class="tag">막힘</span>띄워 보기 검사를 통과하지 못한 부품이 있어 둘째 판은 내보낼 수 없습니다</div>
+        <dl>
+          <dt>무엇이</dt><dd>위치 계산 부품 새 판에서 계산한 정거장 위치가 견줄 값과 3.8 km 다름(기준 1.5 km 이하)</dd>
+          <dt>누가 풀 수 있나</dt><dd>나. 검사를 통과하지 못한 부품을 빼거나(포함 체크 해제), 첫째 판의 부품 판으로 되돌리거나, 같은 자리의 다른 후보로 다시 검사</dd>
+          <dt>잠긴 것</dt><dd>체험 실행, 도커 컴포즈 내려받기, 자기 클러스터용 파일 받기. 통과하지 못한 부품이 체크되어 있는 동안 잠기고, 우회 단추는 없습니다</dd>
+        </dl>
+        <div class="acts">
+          <button class="btn primary" type="button" id="dropFailed">통과하지 못한 부품 빼기</button>
+          <button class="btn" type="button">다른 후보로 다시 검사</button>
+          <a class="btn" href="화면2_조사과정.html#결과고르기">결과 고르기로 돌아가 바꾸기</a>
+        </div>
+      </div>
+
+      <h2>어떻게 짰나</h2>
+      <p class="hint">고른 것에서 셋업이 되기까지 한 일입니다. 판마다 남습니다.</p>
+      <ol class="build" id="build"></ol>
+
+      <h2>체험 실행과 내려받기</h2>
+      <div class="launch" id="launch">
+        <p style="margin:0 0 var(--s-3)" id="launchNote"></p>
+        <div class="row">
+          <button class="btn trial" type="button" id="b1">체험 실행</button>
+          <span class="left" id="left" hidden>남은 시간 30분</span>
+          <button class="btn" type="button" id="b2">도커 컴포즈 내려받기</button>
+          <button class="btn quiet" type="button" id="b3">자기 클러스터용 파일 받기</button>
+        </div>
+        <p class="lockwhy" id="lockwhy" hidden>체험 실행과 내려받기는 같은 판에 묶여 함께 잠기고 함께 풀립니다. 검사를 통과하지 않은 판은 띄우지도 내려받지도 않습니다.</p>
+        <div id="trial" hidden style="margin-top:var(--s-3)">
+          <table class="plain" style="max-width:560px"><tr><th>체험</th><th>값</th></tr>
+            <tr><td>누른 뒤 브라우저가 열리기까지</td><td><b>41초</b> <span class="hint">예시 값, 목표 1분 안</span></td></tr>
+            <tr><td>쓸 수 있는 시간</td><td>30분, 끝나면 내려지고 판 기록은 남음</td></tr>
+            <tr><td>쓸 수 있는 자원</td><td>계산 1개, 메모리 512 MB. 모든 사용자가 같음</td></tr></table>
+          <p class="hint" style="margin-top:var(--s-2)">띄운 채로 위 표의 포함 체크를 바꾸면 다시 띄우지 않고 반영합니다. 판을 바꾸는 것처럼 다른 부품과 부딪칠 수 있는 것은 표에 경고 줄이 붙습니다. 경고는 막힘이 아니라 단추를 잠그지 않습니다.</p>
+        </div>
+        <p class="hint" style="margin:var(--s-3) 0 0">체험은 모든 사용자에게 시간과 자원이 정해진 맛보기입니다. 계속 쓰려면 도커 컴포즈로 내려받아 내 컴퓨터에서 띄웁니다. <button class="btn small quiet" type="button" id="busyDemo">자원이 모자랄 때 모양 보기</button></p>
+        <div class="wall" id="busyWall" hidden>
+          <div class="head"><span class="tag">막힘</span>지금은 체험 실행을 띄울 수 없습니다. 체험용 자원이 모두 쓰이는 중입니다</div>
+          <dl><dt>누가 풀 수 있나</dt><dd>나. 내려받아 내 컴퓨터에서 이어 씀</dd><dt>잠긴 것</dt><dd>체험 실행</dd></dl>
+          <div class="acts"><button class="btn primary" type="button">도커 컴포즈 내려받기</button><button class="btn" type="button" id="busyOff">돌아가기</button></div>
+        </div>
+      </div>
+
+      <h2>후보와 기준 견주기</h2>
+      <p class="hint">한 자리에 후보가 여럿이면 같은 기준 칸으로 견줍니다. 고르지 않은 후보도 지우지 않고 연하게 남깁니다.</p>
+      <div class="scroll"><table class="plain" style="max-width:820px">
+        <tr><th>3D 지구 그리기</th><th>가입·설치</th><th>라이선스</th><th>지금도 관리</th><th>휴대폰에서</th><th>결과</th></tr>
+        <tr><td><b>Globe.gl</b></td><td>없음, 한 줄로 불러 씀</td><td>MIT</td><td><span class="health"><span>관리 <b>9</b></span></span></td><td>됨 <span class="b b-inf">추론</span></td><td><span class="tier rec">추천</span> 고름</td></tr>
+        <tr class="is-faded"><td>CesiumJS</td><td>없음, 지도 열쇠는 선택</td><td>Apache-2.0</td><td><span class="health"><span>관리 <b>10</b></span></span></td><td>무거움 <span class="b b-inf">추론</span></td><td>안 고름, 정거장 하나에 너무 큼</td></tr>
+        <tr class="is-faded"><td>three.js</td><td>없음</td><td>MIT</td><td><span class="health"><span>관리 <b>10</b></span></span></td><td>됨 <span class="b b-inf">추론</span></td><td>안 고름, 지구를 손으로 짜야 함</td></tr>
+      </table></div>
+
+      <h2>셋업 조각 모음</h2>
+      <p class="hint">전에 검증된 조각을 다시 씁니다. 조각마다 맡은 곳, 판, 수명 단계, 검증 상태, 쓴 프로젝트 수를 둡니다.</p>
+      <div class="scroll"><table class="plain">
+        <tr><th>조각</th><th>맡은 곳</th><th>판</th><th>수명</th><th>검증</th><th>쓴 프로젝트</th></tr>
+        <tr><td><b>궤도 자료 받기</b></td><td>우주 분야 묶음</td><td>셋째 판</td><td><span class="stt live">쓰는 중</span></td><td><span class="ck pass">검사 통과</span></td><td>4</td></tr>
+        <tr><td><b>위치 오차 검사</b></td><td>우주 분야 묶음</td><td>둘째 판</td><td><span class="stt live">쓰는 중</span></td><td><span class="ck pass">검사 통과</span></td><td>3</td></tr>
+        <tr><td><b>3D 지구 화면</b></td><td>이번 조사</td><td>첫째 판</td><td><span class="stt wait">시험 중</span></td><td><span class="ck pass">검사 통과</span></td><td>1</td></tr>
+        <tr class="is-faded"><td>궤도 자료 받기(옛 방식)</td><td>우주 분야 묶음</td><td>첫째 판</td><td><span class="stt paused">그만 씀</span></td><td><span class="ck none">다시 검사 안 함</span></td><td>2</td></tr>
+      </table></div>
+
+      <h2>쓰는 자원 상한</h2>
+      <table class="plain" style="max-width:560px">
+        <tr><th>자원</th><th>상한</th><th>왜 이만큼</th></tr>
+        <tr><td>계산(CPU)</td><td>1개</td><td>화면은 보는 사람 브라우저가 계산하고, 셋업은 파일만 내줌</td></tr>
+        <tr><td>메모리</td><td>512 MB</td><td>궤도 자료 받기와 위치 오차 검사가 함께 돌 만큼</td></tr>
+        <tr><td>저장</td><td>1 GB</td><td>궤도 자료와 지구 사진</td></tr>
+        <tr><td>켜 두는 시간</td><td>자료 없음</td><td>쓰지 않을 때 내리는 기준을 아직 정하지 않음</td></tr>
+      </table>
+      <p class="hint">상한을 넘으면 셋업이 멈추고 판 기록에 남습니다. 상한을 올리는 것은 새 판입니다.</p>
+
+      <h2>갱신 제안</h2>
+      <div class="update">
+        <span class="tag">갱신 제안 1</span>
+        <h3>위치 계산 부품 새 판</h3>
+        <div class="badges4" aria-label="새 판을 얼마나 믿을까">
+          <div>나온 지<b>9일</b></div>
+          <div>이미 올린 곳<b>12%</b></div>
+          <div>올렸을 때 검사 통과<b>71%</b></div>
+          <div>믿을 만함<b>낮음</b></div>
+        </div>
+        <dl>
+          <dt>무엇이 바뀌나</dt><dd class="diff">위치 계산 부품 <del>5.x</del> → <ins>6.0</ins>, 불러오는 방식이 바뀜</dd>
+          <dt>왜 알리나</dt><dd>부품을 만든 곳이 새 판을 냈고, 안 바꾸면 앞으로 고쳐지는 오류를 받지 못함. 근거: <a href="https://github.com/shashwatak/satellite-js/releases" target="_blank" rel="noopener">부품을 만든 곳의 배포 기록</a></dd>
+          <dt>우리 검사</dt><dd><span class="ck fail">위치 오차 3.8 km, 기준 넘음</span> 화면 열림 <span class="ck pass">통과</span></dd>
+          <dt>안 바꾸면</dt><dd>지금은 위험이 알려진 것이 없음. 첫째 판을 그대로 써도 됨</dd>
+          <dt>영향받는 자리</dt><dd>위치 계산하는 법 하나만. 다른 자리는 다시 보지 않음</dd>
+        </dl>
+        <div class="row" style="display:flex; gap:var(--s-2); flex-wrap:wrap">
+          <button class="btn" type="button" data-v-go="2">둘째 판 초안 보기</button>
+          <button class="btn quiet" type="button">이 판은 건너뛰기</button>
+          <button class="btn quiet" type="button">큰 판 올림은 알리지 않기</button>
+        </div>
+      </div>
+
+      <h2>판 기록</h2>
+      <ul class="history">
+        <li><span class="v">둘째 판</span><span>초안. 갱신 제안을 받아 위치 계산 자리만 다시 짬. 검사 1개 실패</span><span class="ck fail">못 나감</span></li>
+        <li><span class="v">첫째 판</span><span>조사 결과 첫째 판으로 만듦. 부품 7개, 검사 4개 통과한 순간 고정. 도커 컴포즈로 받아 쓰는 중<br><button class="btn small quiet" type="button">이 판 다시 받기</button></span><span class="ck pass">쓰는 중</span></li>
+      </ul>
+      <p class="hint">판은 검사를 통과한 순간 고정됩니다. 받거나 띄울 때가 아닙니다. 되돌리기는 옛 판을 덮지 않고, 옛 판 내용으로 새 판을 하나 더 만듭니다.</p>
+    </section>
+
+    <aside class="side">
+      <div class="drawer" id="sidepanel"></div>
+    </aside>
+  </div>
+</main>
+
+<script src="조사기록_우주정거장.js"></script>
+<script>
+// 부품 줄의 근거: 조사 자료의 그 항목(8번째 칸, 항목 번호 목록)이 고른 것이고 읽은 쪽이 있을 때만 확인.
+// 조사에 없는 부품(갱신 제안으로 바뀐 새 판 등)은 미확인이고 조사 고리를 걸지 않음
+const I = (window.FOGMAP || {}).items || {};
+const evidence = ids => {
+  if (!ids || !ids.length) return '<span class="b b-unv">미확인</span> <span class="hint">조사에서 읽지 않은 부품</span>';
+  const ok = ids.every(k => I[k] && I[k].status === 'chosen' && I[k].pageUrl);
+  const links = ids.map(k => `<a href="화면2_조사과정.html#항목-${k}">${ids.length > 1 ? (I[k]?.name || k) + ' ' : ''}조사에서 보기</a>`).join(' ');
+  return (ok ? '<span class="b b-ok">확인</span>' : '<span class="b b-unv">미확인</span>') + ' ' + links;
+};
+const V = {
+  1: {
+    nodes: [
+      { id: 'web', kind: '띄우는 칸', title: '웹 화면', parts: [['Globe.gl', 'pass'], ['satellite.js', 'pass'], ['NASA 지구 사진', 'pass']] },
+      { id: 'data', kind: '띄우는 칸', title: '궤도 자료 받기', parts: [['CelesTrak 궤도 자료', 'pass'], ['두 시간에 한 번 받기', 'pass']] },
+      { id: 'check', kind: '검사 칸', title: '위치 오차 검사', parts: [['python sgp4', 'pass'], ['Astropy', 'pass']] },
+    ],
+    rows: [
+      // [자리, 부품, 고른 이유, 조각, 검사, 검사 글, 조사 항목, 등급, 근거 배지, 건강도[이름, 점수 또는 null]]
+      ['정거장 위치 자료', 'CelesTrak 궤도 자료', '가입 없이 받고, 한 번 받으면 앞뒤 길까지 계산', '전에 검증된 조각', 'pass', '같은 자료를 두 시간 안에 다시 받지 않음', ['1'], 'must', '같은 목적의 공개 프로젝트 8곳이 씀', null],
+      ['위치 계산하는 법', 'satellite.js', '서버 없이 보는 사람의 브라우저가 계산', '전에 검증된 조각', 'pass', '계산 시험 문제 통과', ['14'], 'must', '같은 목적의 공개 프로젝트 6곳이 씀', [['지금도 관리', 7], ['코드 검토', 6], ['알려진 취약점', 10]]],
+      ['3D 지구 그리기', 'Globe.gl', '설치도 가입도 없이 한 줄로 불러 씀', '이번에 새로', 'pass', '화면이 열리고 점이 움직임', ['18'], 'rec', '다른 고른 것과 같이 돌아감 확인', [['지금도 관리', 9], ['코드 검토', 4], ['서명한 배포', null]]],
+      ['3D 지구 그리기', 'NASA 지구 사진', '누구나 쓸 수 있는 사진', '이번에 새로', 'pass', '사진 쓰는 조건 확인', ['38'], 'rec', '같은 목적의 공개 프로젝트 5곳이 씀', null],
+      ['따라 해 볼 예시', 'Globe.gl 위성 예제', '정거장 하나로 바꾸면 되는 시작점', '이번에 새로', 'pass', '시작 코드로 들어감', ['32'], 'nice', '다른 고른 것과 같이 돌아감 확인', null],
+      ['맞는지 확인하기', 'python sgp4, Astropy', '화면 위치와 몇 km 다른지 따로 계산', '전에 검증된 조각', 'pass', '오차 0.9 km, 기준 1.5 km 이하', ['7', '43'], 'rec', '최근 논문 2편이 같은 계산을 씀', [['지금도 관리', 10], ['코드 검토', 8], ['알려진 취약점', 10]]],
+      ['세상에 올리기', 'GitHub Pages', '서버 없이 올림', '이번에 새로', 'none', '띄우기 검사 밖, 올릴 때 확인', ['47'], 'must', '내 환경의 지킬 조건', null],
+    ],
+  },
+};
+V[2] = JSON.parse(JSON.stringify(V[1]));
+V[2].nodes[0].parts[1] = ['satellite.js 새 판', 'fail'];
+V[2].nodes[0].changed = true; V[2].nodes[0].failed = true;
+V[2].nodes[1].parts[1] = ['한 시간에 한 번 받기', 'pass'];
+V[2].nodes[1].changed = true;
+V[2].nodes[2].parts[0] = ['python sgp4', 'fail'];
+V[2].rows[1] = ['위치 계산하는 법', 'satellite.js 새 판', '갱신 제안. 앞으로 고쳐지는 오류를 받으려고', '바꾼 조각', 'fail', '오차 3.8 km, 기준 1.5 km 넘음', [], 'must', '아직 쓰는 곳 적음', [['지금도 관리', 7], ['코드 검토', 6], ['알려진 취약점', null]]];
+V[2].rows[5] = ['맞는지 확인하기', 'python sgp4, Astropy', '화면 위치와 몇 km 다른지 따로 계산', '전에 검증된 조각', 'fail', '새 판 계산과 3.8 km 차이', ['7', '43'], 'rec', '최근 논문 2편이 같은 계산을 씀', [['지금도 관리', 10], ['코드 검토', 8], ['알려진 취약점', 10]]];
+
+const BUILD1 = [
+  ['고른 것 불러옴', '결과 첫째 판의 고른 것 15개 가운데 셋업에 들어갈 부품 7개(나머지는 자료 설명·논문이라 부품이 아님)', null],
+  ['내 환경과 맞춤', '언어 JavaScript, 서버 없음을 지킬 조건으로. 위치 오차 검사만 Python이라 검사 칸에 따로 둠', null],
+  ['전에 검증된 조각 다시 씀', '궤도 자료 받기, 위치 계산, 오차 검사 조각 셋을 이번 목적에 맞는지 다시 판정하고 씀', 'pass'],
+  ['판 맞추기', '지구 그리기 부품과 위성 예제가 같은 바탕 부품 판을 쓰도록 맞춤', 'pass'],
+  ['부품 목록과 취약점 검사', '들어간 부품 목록을 만들고 알려진 취약점을 찾음. 찾은 것 없음', 'pass'],
+  ['띄워 보기 검사', '화면 열림, 지구 그림, 위치 견주기(0.9 km), 같은 자료 다시 받지 않음', 'pass'],
+  ['판 고정', '검사를 통과한 순간 첫째 판으로 고정', 'pass'],
+];
+const BUILD2 = [
+  ['갱신 제안 받음', '위치 계산 부품 새 판. 영향받는 자리(위치 계산하는 법)만 다시 짬', null],
+  ['반영 전 바꾼 것 둘', '위치 계산 부품 판 올림, 궤도 자료 받는 주기 바꿈', null],
+  ['부품 목록과 취약점 검사', '새 판의 취약점 점검 칸은 아직 재지 못함', null],
+  ['띄워 보기 검사', '위치 견주기에서 3.8 km 다름, 기준 1.5 km 넘음', 'fail'],
+  ['판 고정 안 함', '검사를 통과하지 못해 초안으로 남음. 첫째 판은 그대로', null],
+];
+const ckLabel = { pass: '통과', fail: '실패', none: '하지 않음' };
+const TIER = { must: '꼭 필요', rec: '추천', nice: '있으면 좋음' };
+const health = h => '<span class="health" aria-label="건강도">' + h.map(([k, v]) => v === null ? `<span class="na">${k} 재지 못함</span>` : `<span class="${v < 5 ? 'lo' : ''}">${k} <b>${v}</b></span>`).join('') + '</span>';
+const OFF = { 1: new Set([4]), 2: new Set([4]) };   // 판마다 따로. 있으면 좋음은 미리 체크하지 않음
+const warns = {};
+let trialOn = false;
+// 띄운 채로 뺄 때: 다른 부품이 기대는 것이면 경고 줄(막힘 아님)
+const LEANS = { 1: '웹 화면이 이 부품으로 위치를 계산합니다. 빼면 정거장 점이 움직이지 않습니다', 2: '예시 코드가 이 부품을 씁니다. 빼면 예시도 함께 뺍니다' };
+const side = document.getElementById('sidepanel');
+let cur = 1;
+
+function render(v) {
+  cur = v;
+  const d = V[v];
+  const off = OFF[v];
+  document.querySelectorAll('.vtabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v == v));
+  document.getElementById('staged').classList.toggle('show', v === 2);
+  document.getElementById('nodes').innerHTML = d.nodes.map(n => `
+    <button type="button" class="node ${n.changed ? 'changed' : ''} ${n.failed ? 'failed' : ''}" data-node="${n.id}" aria-pressed="false">
+      <span class="kind">${n.kind}</span><span class="title">${n.title}</span>
+      <ul>${n.parts.map(([p, c]) => `<li><span>${p}</span><span class="ck ${c}">${ckLabel[c]}</span></li>`).join('')}</ul>
+    </button>`).join('');
+  document.querySelector('#parts tbody').innerHTML = d.rows.map((r, i) => `
+    <tr class="${r[4] === 'fail' ? 'fail' : ''}${off.has(i) ? ' out' : ''}" data-row="${i}">
+      <td><input type="checkbox" aria-label="${r[1]} 포함" data-inc="${i}" ${off.has(i) ? '' : 'checked'}></td>
+      <td>${r[0]}</td><td class="part"><b>${r[1]}</b> <span class="tier ${r[7]}">${TIER[r[7]]}</span></td>
+      <td>${r[2]}<br>${evidence(r[6])} <span class="reuse">${r[8]}</span>${r[9] ? '<br>' + health(r[9]) : ''}${warns[i] ? `<div class="wall item"><b>경고</b> ${warns[i]}</div>` : ''}</td>
+      <td><span class="reuse ${r[3] === '이번에 새로' ? 'new' : ''}">${r[3]}</span></td>
+      <td><span class="ck ${r[4]}">${ckLabel[r[4]]}</span><br><span class="hint">${r[5]}</span></td>
+    </tr>`).join('');
+  document.getElementById('pickCount').textContent = `포함 ${d.rows.length - off.size}개 / 후보 ${d.rows.length}개`;
+  // 잠금은 체크된 부품만으로 계산(불통과 부품을 빼면 풀림)
+  const fail = d.rows.some((r, i) => r[4] === 'fail' && !off.has(i));
+  const dropped = !fail && d.rows.some(r => r[4] === 'fail');
+  document.getElementById('ctWall').hidden = !fail;
+  ['b1', 'b2', 'b3'].forEach(id => document.getElementById(id).setAttribute('aria-disabled', fail));
+  if (fail) trialOn = false;
+  // 단추 글자·체험 표·남은 시간은 체험 상태를 따라감(판을 바꿔도 어긋나지 않게)
+  document.getElementById('b1').textContent = trialOn ? '체험 중' : '체험 실행';
+  document.getElementById('trial').hidden = !trialOn;
+  document.getElementById('left').hidden = !trialOn;
+  document.getElementById('build').innerHTML = (v === 2 ? BUILD2 : BUILD1).map(([t, d, c]) => `<li><b>${t}</b> ${d} ${c ? `<span class="ck ${c}">${ckLabel[c]}</span>` : ''}</li>`).join('');
+  document.getElementById('lockwhy').hidden = !fail;
+  document.getElementById('launch').classList.toggle('ready', !fail);
+  document.getElementById('launchNote').innerHTML = fail
+    ? '둘째 판 초안은 검사를 통과하지 못해 고정되지 않았고, 띄우지도 내려받지도 않습니다. 첫째 판은 그대로 쓸 수 있습니다.'
+    : dropped ? '검사를 통과하지 못한 부품을 빼서 잠금이 풀렸습니다. 뺀 부품 없이 띄우고 내려받습니다.'
+    : trialOn ? '체험 중입니다. 계속 쓰려면 도커 컴포즈로 내려받습니다.' : '첫째 판은 검사를 통과한 순간 고정됐습니다. 버튼 하나로 먼저 띄워 봅니다. 목표는 누른 뒤 1분 안에 브라우저가 열리는 것.';
+  const rail = document.getElementById('railSetup');
+  rail.className = fail ? 'blocked' : 'now';
+  rail.innerHTML = fail ? '셋업<b>검사 1개 실패</b>' : '셋업<b>지금</b>';
+  drawWires();
+  openNode(d.nodes[fail ? 0 : 0].id);
+}
+
+function drawWires() {
+  const svg = document.getElementById('wires');
+  const board = document.getElementById('board').getBoundingClientRect();
+  const c = id => { const r = document.querySelector(`[data-node="${id}"]`).getBoundingClientRect(); return { l: r.left - board.left, r: r.right - board.left, y: r.top - board.top + r.height / 2 }; };
+  const a = c('data'), b = c('web'), k = c('check');
+  const line = (p, q, label) => `<path d="M${p.r},${p.y} C${p.r + 30},${p.y} ${q.l - 30},${q.y} ${q.l},${q.y}" fill="none" stroke="#18212b" stroke-width="1.5"/>
+`;
+  svg.innerHTML = line(b, a, '궤도 자료') + line(a, k, '같은 자료로 견줌');
+}
+
+function openNode(id) {
+  const n = V[cur].nodes.find(x => x.id === id);
+  document.querySelectorAll('.node').forEach(x => x.setAttribute('aria-pressed', x.dataset.node === id));
+  const log = {
+    web: cur === 2
+      ? `<span class="ok">✓ 화면 열림</span>\n<span class="ok">✓ 지구 그림 불러옴</span>\n<span class="bad">✕ 정거장 위치 견주기: 3.8 km 다름 (기준 1.5 km)</span>`
+      : `<span class="ok">✓ 화면 열림</span>\n<span class="ok">✓ 지구 그림 불러옴</span>\n<span class="ok">✓ 정거장 위치 견주기: 0.9 km 다름 (기준 1.5 km)</span>`,
+    data: `<span class="ok">✓ 궤도 자료 받음</span>\n<span class="ok">✓ 같은 자료를 다시 받지 않음</span>`,
+    check: cur === 2 ? `<span class="bad">✕ 화면 위치와 3.8 km 다름</span>` : `<span class="ok">✓ 화면 위치와 0.9 km 다름</span>`,
+  }[id];
+  side.innerHTML = `
+    <span class="state">${n.kind}${n.changed ? ' · <span style="color:var(--amber)">반영 전 바뀐 것</span>' : ''}</span>
+    <h3>${n.title}</h3>
+    <div class="tabs2" role="tablist">
+      <button role="tab" aria-selected="true" data-t="parts">부품</button>
+      <button role="tab" aria-selected="false" data-t="why">고른 이유</button>
+      <button role="tab" aria-selected="false" data-t="ck">검사</button>
+    </div>
+    <div class="tab on" data-tab="parts"><dl>${n.parts.map(([p, c]) => `<dt>${ckLabel[c]}</dt><dd>${p}</dd>`).join('')}</dl></div>
+    <div class="tab" data-tab="why">${V[cur].rows.filter(r => n.parts.some(([p]) => r[1].startsWith(p.split(' ')[0]))).map(r => `<p><b>${r[1]}</b><br>${r[2]}<br>${evidence(r[6])}</p>`).join('') || '<p>조사에서 고른 부품이 아니라, 셋업을 짜며 더한 설정입니다. <span class="b b-inf">추론</span></p>'}</div>
+    <div class="tab" data-tab="ck"><div class="log">${log}</div></div>`;
+}
+
+side.addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'); if (!t) return;
+  side.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', b === t));
+  side.querySelectorAll('[data-tab]').forEach(x => x.classList.toggle('on', x.dataset.tab === t.dataset.t));
+});
+document.getElementById('nodes').addEventListener('click', e => { const n = e.target.closest('.node'); if (n) openNode(n.dataset.node); });
+document.querySelectorAll('.vtabs button, [data-v-go]').forEach(b => b.addEventListener('click', () => { render(Number(b.dataset.v || b.dataset.vGo)); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+document.getElementById('showDiff').addEventListener('click', () => {
+  side.innerHTML = `<span class="state">반영 전 바뀐 것</span><h3>첫째 판과 견주기</h3>
+    <table class="plain"><tr><th>무엇</th><th>첫째 판</th><th>둘째 판 초안</th></tr>
+    <tr><td>위치 계산 부품</td><td>5.x</td><td><b>6.0</b></td></tr>
+    <tr><td>궤도 자료 받는 주기</td><td>두 시간</td><td><b>한 시간</b></td></tr></table>
+    <p class="hint" style="margin-top:var(--s-3)">받는 주기는 자료를 내는 곳이 두 시간마다 고치므로 더 자주 받아도 얻는 것이 없습니다. 빼는 것을 권합니다. <span class="b b-inf">추론</span></p>
+    <button class="btn small" type="button">받는 주기 바꾸기 빼기</button>`;
+});
+document.getElementById('envOk').addEventListener('click', () => {
+  document.getElementById('envWall').outerHTML = '<p class="hint">위치 오차 검사는 검사 칸에서만 쓰기로 했습니다. 판 기록에 남았습니다.</p>';
+});
+document.getElementById('parts').addEventListener('change', e => {
+  const c = e.target.closest('[data-inc]'); if (!c) return;
+  const i = Number(c.dataset.inc);
+  c.checked ? OFF[cur].delete(i) : OFF[cur].add(i);
+  delete warns[i];
+  if (trialOn && !c.checked && LEANS[i]) warns[i] = LEANS[i];
+  render(cur);
+});
+document.getElementById('b1').addEventListener('click', e => {
+  if (e.currentTarget.getAttribute('aria-disabled') === 'true') return;
+  trialOn = true;
+  render(cur);
+});
+document.getElementById('dropFailed').addEventListener('click', () => {
+  V[cur].rows.forEach((r, i) => { if (r[4] === 'fail') OFF[cur].add(i); });
+  render(cur);
+});
+document.getElementById('busyDemo').addEventListener('click', () => { document.getElementById('busyWall').hidden = false; document.getElementById('b1').setAttribute('aria-disabled', 'true'); });
+document.getElementById('busyOff').addEventListener('click', () => { document.getElementById('busyWall').hidden = true; render(cur); });
+window.addEventListener('resize', drawWires);
+render(["#판2", "#v2"].includes(decodeURIComponent(location.hash)) ? 2 : 1);
+</script>
+</body>
+</html>

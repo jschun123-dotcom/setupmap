@@ -1,0 +1,42 @@
+{
+ "bundle": "예시 관측 자료 묶음",
+ "version": 1,
+ "project": "예시 프로젝트(지어낸 기록)",
+ "run": "example-bundle",
+ "components": [
+  {
+   "name": "관측 자료 받는 스크립트",
+   "kind": "tool",
+   "form": "data_script",
+   "pick": {"seq": 18, "item": 1},
+   "source": {"url": "https://example.org/observatory/fetch", "grade": "official"},
+   "run": {"service": "obs-fetch", "image": "ghcr.io/example/obs-fetch:1.4.2",
+           "command": ["python", "fetch.py", "--out", "/data"], "env": ["OBS_API_KEY"]},
+   "use": "띄우면 /data에 오늘 자료를 받음"
+  },
+  {
+   "name": "자료 검색 MCP 서버",
+   "kind": "tool",
+   "form": "mcp_server",
+   "pick": {"seq": 19, "item": 2},
+   "source": {"url": "https://example.org/community/search-mcp", "grade": "community"},
+   "run": {"service": "search-mcp", "image": "ghcr.io/example/search-mcp:0.9.0",
+           "ports": ["8765:8765"], "env": ["SEARCH_TOKEN"], "profile": "search"},
+   "use": "에이전트 설정에 http://localhost:8765 를 MCP 서버로 넣음"
+  },
+  {
+   "name": "출처 기록 스킬",
+   "kind": "general_skill",
+   "repo_path": "skills/example-skill",
+   "source": {"grade": "unverified"},
+   "use": "files/skills/example-skill 폴더를 에이전트 스킬 위치에 복사"
+  },
+  {
+   "name": "예시 분야 부품",
+   "kind": "domain_pack",
+   "repo_path": "docs/research/분야부품_예시.md",
+   "source": {"grade": "unverified"},
+   "use": "files/packs 문서를 조사 때 분야 부품으로 읽음"
+  }
+ ]
+}

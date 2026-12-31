@@ -1,0 +1,21 @@
+# 예시 관측 자료 묶음 v1 (조사 기록 example-bundle). python -m fogmap.bundle build 로 만듦
+# 비밀값은 여기 쓰지 않음. .env.example을 .env로 복사해 값을 채움
+services:
+  obs-fetch:
+    image: "ghcr.io/example/obs-fetch:1.4.2"
+    command: ["python", "fetch.py", "--out", "/data"]
+    environment:
+      OBS_API_KEY: "${OBS_API_KEY}"
+    labels:
+      fogmap.component: "관측 자료 받는 스크립트"
+      fogmap.pick: "example-bundle#18"
+  search-mcp:
+    image: "ghcr.io/example/search-mcp:0.9.0"
+    ports:
+      - "8765:8765"
+    environment:
+      SEARCH_TOKEN: "${SEARCH_TOKEN}"
+    profiles: ["search"]
+    labels:
+      fogmap.component: "자료 검색 MCP 서버"
+      fogmap.pick: "example-bundle#19"

@@ -1,0 +1,3 @@
+# r 셋업 v1 (조사 기록 r). python -m fogmap.bundle build 로 만듦
+# 비밀값은 여기 쓰지 않음. .env.example을 .env로 복사해 값을 채움
+services: {}

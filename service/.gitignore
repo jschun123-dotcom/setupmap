@@ -1,0 +1,20 @@
+.env
+.env.*
+!.env.example
+# DB 비밀번호 평문이 있음 — 커밋 금지
+Intent-Plan.md
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite
+# 윈도에서 WSL 의 bash 가 역슬래시를 지워 시험 결과를 여기에 만든 것
+*pytest-of-*
+engine-out/
+# 수업 자료(PDF) — 서버에만 두고 저장소에 넣지 않음 (결정 053)
+design/*.pdf
+backend/tests/contract/_responses/
+# 학습 자료는 서버에만 (결정 073). 설명서만 올린다
+data/*
+!data/README.md
+# 판정 모델을 손으로 돌린 결과(judge/Makefile). 모델에 학습 자료의 이름이 들어 있음 (결정 073)
+judge/judge-out/

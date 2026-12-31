@@ -1,0 +1,11 @@
+{
+ "by": "human:tester",
+ "at": "2026-12-15",
+ "note": "지어낸 예시. example-C1을 본 사람이 다음 조사에 더하라고 적은 것",
+ "directives": [
+  {"kind": "add-source", "value": "분류 C", "reason": "분류 A·B에 없는 갈래가 있음"},
+  {"kind": "add-query", "value": "예시 검색어"},
+  {"kind": "recheck", "value": "example-C1#2", "reason": "버린 이유(글 없음)를 다시 봐 주세요"},
+  {"kind": "drop-source", "value": "분류 B", "reason": "주제 밖이 많았음"}
+ ]
+}

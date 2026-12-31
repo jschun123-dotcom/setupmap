@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조사 과정 · 안개지도</title>
+<link rel="stylesheet" href="fogmap.css">
+<style>
+  .headline { font-size: var(--t-3xl); line-height: 1.2; letter-spacing: -0.03em; margin: var(--s-1) 0 var(--s-2); }
+  .headline .num { font-weight: 800; }
+  .lens { display: flex; gap: 0; flex-wrap: wrap; margin: var(--s-3) 0 var(--s-2); border: 1.5px solid var(--ink); border-radius: var(--r-btn); width: fit-content; overflow: hidden; }
+  .lens button { font: inherit; font-size: var(--t-s); background: var(--paper); color: var(--ink-2); border: 0; border-right: 1px solid var(--mist); padding: 6px 12px; cursor: pointer; }
+  .lens button:last-child { border-right: 0; }
+  .lens button[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 700; }
+  /* 렌즈: 맞지 않는 것은 숨기지 않고 흐리게만 */
+  .dim { opacity: .28; }
+  .hit { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .flowlanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); grid-column: 1; }
+  .flowlanes .stage { padding: var(--s-2) var(--s-3); }
+  .flowlanes .stage .n { font-size: var(--t-l); }
+  @media (max-width: 640px) { .flowlanes { grid-template-columns: 1fr; } .headline { font-size: var(--t-2xl); } }
+  .stagelist { grid-column: 1 / -1; display: none; background: var(--paper); border: 1px solid var(--mist); border-radius: var(--r-panel); padding: var(--s-3) var(--s-4); }
+  .stagelist.open { display: block; }
+  .stagelist h4 { margin: 0 0 var(--s-2); font-size: var(--t-s); }
+  .stagelist .grp { margin-bottom: var(--s-2); font-size: var(--t-s); }
+  .stagelist .grp b { display: block; color: var(--ink-2); }
+  .recheck { font-size: var(--t-s); color: var(--ink-2); border-left: 3px solid var(--indigo); padding: var(--s-2) var(--s-3); background: var(--paper); margin: var(--s-3) 0; }
+  .bringbar { position: sticky; bottom: 0; background: var(--ink); color: #fff; padding: var(--s-3) var(--s-5); display: none; align-items: center; gap: var(--s-3); flex-wrap: wrap; z-index: 5; }
+  .bringbar.show { display: flex; }
+  .bringbar .btn { border-color: #fff; }
+  .drawer .acts { display: flex; gap: var(--s-2); flex-wrap: wrap; margin-top: var(--s-4); }
+  .drawer .raw { font-size: var(--t-xs); color: var(--haze); }
+  .drawer .empty { color: var(--haze); font-size: var(--t-s); }
+  details summary { cursor: pointer; font-size: var(--t-s); color: var(--ink-2); }
+  body.view-pick .v-proc, body.view-proc .v-pick { display: none; }
+  .flow .recheckbox { border: 1px solid var(--indigo); border-left-width: 3px; border-radius: var(--r-panel); padding: var(--s-2) var(--s-3); font-size: var(--t-s); color: var(--ink-2); background: var(--paper); }
+  .flow .recheckbox b { color: var(--indigo); }
+  .spine.picked-new { color: var(--pine); border: 2px solid var(--pine); font-weight: 700; }
+  .cand.unpicked-now { opacity: .45; text-decoration: line-through; }
+  .example { font-size: var(--t-xs); color: var(--haze); border: 1px dashed var(--mist); padding: 2px 8px; border-radius: var(--r-chip); display: inline-block; }
+  .footbar { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; margin-top: var(--s-6); padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="시작.html">안개지도<small>스타일 가이드 화면</small></a>
+  <nav aria-label="화면">
+    <a href="스타일가이드.html">스타일 가이드</a>
+    <a href="화면1_구상과범위.html">구상과 범위</a>
+    <a href="화면2_조사과정.html" aria-current="page">조사 과정</a>
+    <a href="화면3_개념카드.html">개념 카드</a>
+    <a href="화면4_셋업.html">셋업</a>
+    <a href="화면5_새판승격.html">새 판 승격</a>
+    <a href="화면6_조직서가.html">조직 서가</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <ol class="rail" aria-label="진행">
+    <li class="auto"><a href="화면1_구상과범위.html">구상과 범위<b>스스로 정함</b><span class="sub">건너뛴 이유: 맡길 때 범위 확인을 건너뛰라고 지시함</span></a></li>
+    <li class="done">모으고 고르기<b>끝남</b><span class="sub" id="railUnseen"></span></li>
+    <li class="now">결과 고르기와 과정 보기<b>지금</b></li>
+    <li class="optional"><a href="화면3_개념카드.html">개념 익히기<b>들르지 않아도 됨</b></a></li>
+    <li><a href="화면4_셋업.html">셋업<b>고른 결과로 만들 수 있음</b></a></li>
+  </ol>
+
+  <div class="cols">
+    <section>
+      <p class="ask" id="ask"></p>
+      <h1 class="headline" id="headline"></h1>
+      <p class="lead" id="subline"></p>
+      <div class="ver">
+        <span class="chip strong" id="resultVer">결과 첫째 판</span>
+        <span class="chip">범위안 첫째 판으로 찾음</span>
+        <span class="chip">조사 방식: 셋째 판</span>
+        <span class="chip">범위 확인: 건너뜀(맡길 때 지시)</span>
+      </div>
+
+      <nav class="viewtabs" aria-label="나눠 보기" id="viewtabs">
+        <a href="#모두" data-view="all">모두 보기</a>
+        <a href="#결과고르기" data-view="pick">결과 고르기</a>
+        <a href="#조사과정" data-view="proc">조사 과정</a>
+        <a href="화면3_개념카드.html">개념</a>
+      </nav>
+
+      <div class="v-proc">
+      <h2>어떻게 줄였나</h2>
+      <p class="hint">상자를 누르면 그 단계에 든 것이 이유별로 펼쳐집니다. 빠진 것은 점선 상자에 정해진 사유와 사유마다의 수로 남습니다.</p>
+      <div class="flow" id="flow"></div>
+      </div>
+
+      <div class="v-pick">
+      <h2>확신이 낮아 여쭙는 것</h2>
+      <p class="hint">판정이 갈리거나 확신이 낮은 후보만 한 번에 하나씩 묻습니다. 답하면 다음 판정에 쓰이고, 쓸모 있는 것이 한동안 나오지 않으면 묻기를 멈춥니다. 답하지 않아도 조사 결과는 그대로입니다.</p>
+      <span class="example">어느 후보를 물을지와 횟수는 모양을 보이려는 예시입니다. 이 조사 기록에는 확신 값이 없습니다</span>
+      <div class="clarify" id="askCard"></div>
+      <p class="hint" style="margin-top:var(--s-2)"><span class="askcount">묻거나 확인받은 횟수 <b id="askDone">0</b> 범위 확인은 건너뜀</span> <span id="askStop"></span></p>
+
+      <h2>무엇이 있고 무엇을 골랐나</h2>
+      <p class="hint">초록 칸이 고른 것, 그 아래 이름들이 함께 살펴본 것입니다. 무엇을 진하게 볼지 고르면 나머지는 흐려지기만 하고 사라지지 않습니다.</p>
+      <div class="lens" role="group" aria-label="진하게 볼 것" id="lens"></div>
+      <div class="legend">
+        <span><i class="sw chosen"></i>고름</span>
+        <span><i class="sw read"></i>읽고 고르지 않음</span>
+        <span><i class="sw unread"></i>읽지 않음</span>
+        <span><i class="sw out"></i>처음에 뺌</span>
+      </div>
+      <div id="shelves"></div>
+      </div>
+
+      <div class="v-proc">
+      <h2>어디까지 봤나</h2>
+      <p class="hint">"다 봤다"고 말하지 않고 넷으로 나눠 말합니다. 넷째는 추정이라 한 숫자 대신 구간으로 씁니다.</p>
+      <div class="tally four">
+        <div><div class="k">볼 만한 것 가운데 읽은 것</div><div class="v"><span id="tRead"></span> <small>/ <span id="tWorth"></span></small></div><div class="x" id="tReadX"></div></div>
+        <div><div class="k">남이 만든 목록과 견줌</div><div class="v"><span id="tOv"></span> <small>/ <span id="tOvAll"></span>줄</small></div><div class="x" id="tOvX"></div></div>
+        <div><div class="k">이름만 알고 안 본 곳</div><div class="v"><span id="tUn"></span> <small>곳</small></div><div class="x">아래 목록</div></div>
+        <div><div class="k">아직 못 찾았을 수</div><div class="v">약 9 <small>4~15</small></div>
+          <span class="range" aria-label="구간 4에서 15, 가장 그럴듯한 값 9"><span class="bar"><i style="left:16%;width:44%"></i><em style="left:36%"></em></span><span class="ends"><span>0</span><span>25</span></span></span>
+          <div class="x">두 찾은 길이 함께 찾은 수로 추정. 두 길이 서로 기대면 적게 나올 수 있습니다. <span class="example">예시 값, 계산 도구는 아직 없음</span></div></div>
+      </div>
+      <ul class="unseen" id="unseen"></ul>
+      <p class="hint">앞의 세 숫자는 조사 기록을 세는 도구의 결과를 그대로 옮긴 것입니다. 넷째는 모양을 보이려는 예시입니다.</p>
+      </div>
+
+      <div class="footbar v-pick">
+        <span id="pickBar" class="hint"></span>
+        <button class="btn primary" type="button" id="confirmPick" hidden>바꾼 고르기 확정</button>
+        <a class="btn go" href="화면4_셋업.html" id="toSetup">고른 것으로 셋업 만들기</a>
+        <a class="btn quiet" href="화면3_개념카드.html">낯선 말 익히기</a>
+      </div>
+      <p class="lockwhy v-pick" id="setupWhy" hidden>바꾼 고르기를 확정하면 새 결과 판으로 셋업을 만들 수 있습니다.</p>
+    </section>
+
+    <aside>
+      <div class="drawer" id="drawer" aria-live="polite">
+        <p class="empty">항목을 누르면 여기에 어디서 왔는지와 고른 이유가 나옵니다.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="bringbar" id="bringbar" role="status">
+  <span id="bringText"></span>
+  <button class="btn primary" type="button" id="bringUndo">마지막 것 되돌리기</button>
+  <span class="hint" style="color:#c8d1d9">가져온 것은 다음 조사에서 열어 읽고 판정한 뒤에야 고를 수 있습니다. 가져온 수는 조사가 놓친 수라 판마다 줄어야 할 수로 기록에 남습니다.</span>
+</div>
+
+<script src="조사기록_우주정거장.js"></script>
+<script>
+const D = window.FOGMAP;
+const I = D.items;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ids = Object.keys(I);
+const by = st => ids.filter(k => I[k].status === st);
+const n = { all: ids.length, out: by('out').length, unread: by('unread').length, readnot: by('readnot').length, chosen: by('chosen').length };
+n.read = n.readnot + n.chosen; n.worth = n.all - n.out;
+
+document.getElementById('ask').textContent = D.ask;
+document.getElementById('headline').innerHTML =
+  `<span class="num">${n.all}</span>개를 찾아 <span class="num">${n.read}</span>개를 읽고 <span class="num">${n.chosen}</span>개를 골랐습니다`;
+document.getElementById('subline').textContent =
+  `${n.out}개는 이름과 소개만 보고 뺐고, ${n.unread}개는 읽지 않고 미뤘고, ${n.readnot}개는 읽었지만 고르지 않았습니다.`;
+const T = D.three;
+document.getElementById('tRead').textContent = T.read;
+document.getElementById('tWorth').textContent = T.inScope;
+document.getElementById('tReadX').textContent = `${T.overlapList}에만 있고 보지 않은 ${T.knownUnseen}개를 넣으면 ${T.denomWithUnseen}개 가운데 ${T.read}개`;
+document.getElementById('tOv').textContent = T.overlapFound;
+document.getElementById('tOvAll').textContent = T.overlapEntries;
+document.getElementById('tOvX').textContent = `${T.overlapList}의 위성·궤도 줄 가운데 우리도 찾은 것`;
+document.getElementById('tUn').textContent = T.unexplored.length;
+document.getElementById('unseen').innerHTML = T.unexplored.map(u => `<li>${esc(u)}</li>`).join('');
+
+/* ---------- 순서도 ---------- */
+const groupsOf = list => {
+  const g = {};
+  list.forEach(k => { const key = I[k].group || (I[k].status === 'readnot' ? '읽어 보니 덜 맞음' : '기타'); (g[key] ||= []).push(k); });
+  return Object.entries(g).sort((a, b) => b[1].length - a[1].length);
+};
+// 빠진 것은 정해진 사유 목록으로 나누고 사유마다 수(사유별 숫자 상자)
+const outBox = (label, list) => `<div class="out"><b>${label} ${list.length}</b><ul class="reasons">${
+  groupsOf(list).map(([g, l]) => `<li>${esc(g)}<span class="c">${l.length}</span></li>`).join('')}</ul></div>`;
+const stageBtn = (key, label, count, src, extra = '') =>
+  `<button class="stage ${extra}" type="button" data-stage="${key}" aria-expanded="false"><span class="n">${count}</span>${label}${src ? `<span class="src">${src}</span>` : ''}</button>`;
+const lanes = Object.entries(D.lanes);
+const flow = document.getElementById('flow');
+flow.innerHTML = `
+  <div class="flowlanes">${lanes.map(([l, c]) => stageBtn('lane:' + l, '', c, esc(l) + (l === D.three.overlapList ? '<br>다른 목록과 견주다 되살림' : ''))).join('')}</div><div></div>
+  <div class="arrow"></div><div></div>
+  ${stageBtn('all', '개 찾음', n.all, '찾은 길 셋을 합침')}<div></div>
+  <div class="arrow"></div>${outBox('처음에 뺌', by('out'))}
+  ${stageBtn('worth', '개 볼 만함', n.worth, '이름과 소개로 거름')}<div class="recheckbox" id="recheck"></div>
+  <div class="arrow"></div>${outBox('읽지 않고 미룸', by('unread'))}
+  ${stageBtn('read', '개 읽음', n.read, '연 쪽을 읽고 판정')}<div></div>
+  <div class="arrow"></div>${outBox('읽고 고르지 않음', by('readnot'))}
+  ${stageBtn('chosen', '개 고름', n.chosen, '자리마다 첫째와 함께 쓸 것', 'chosen-stage')}<div></div>
+  <div class="stagelist" id="stagelist"></div>`;
+
+const stageMembers = key => {
+  if (key.startsWith('lane:')) return ids.filter(k => I[k].lane === key.slice(5));
+  if (key === 'all') return ids;
+  if (key === 'worth') return ids.filter(k => I[k].status !== 'out');
+  if (key === 'read') return ids.filter(k => ['chosen', 'readnot'].includes(I[k].status));
+  return by('chosen');
+};
+const stNames = { chosen: '고름', readnot: '읽고 고르지 않음', unread: '읽지 않음', out: '처음에 뺌' };
+flow.addEventListener('click', e => {
+  const b = e.target.closest('.stage'); if (!b) return;
+  const list = document.getElementById('stagelist');
+  const was = b.getAttribute('aria-expanded') === 'true';
+  flow.querySelectorAll('.stage').forEach(x => x.setAttribute('aria-expanded', 'false'));
+  if (was) { list.classList.remove('open'); return; }
+  b.setAttribute('aria-expanded', 'true');
+  const m = stageMembers(b.dataset.stage);
+  const g = {};
+  m.forEach(k => (g[I[k].status] ||= []).push(k));
+  list.innerHTML = `<h4>${m.length}개, 지금 어디에 있나</h4>` + ['chosen', 'readnot', 'unread', 'out'].filter(s => g[s]).map(s =>
+    `<div class="grp"><b>${stNames[s]} ${g[s].length}</b>${g[s].map(k => `<button class="spine ${spineClass(k)}" data-id="${k}" type="button">${esc(I[k].name)}</button>`).join(' ')}</div>`).join('');
+  list.classList.add('open');
+});
+
+const s = D.sample || {};
+document.getElementById('recheck').innerHTML =
+  `<b>버린 쪽 다시 보기</b><br>처음에 뺀 것 가운데 ${(s['right-drop'] || 0) + (s['wrong-drop'] || 0) + (s['open-failed'] || 0)}개를 다시 열어 봤습니다. ` +
+  `${s['right-drop'] || 0}개는 맞게 뺐고, ${s['open-failed'] || 0}개는 열리지 않았고, ${s['wrong-drop'] || 0}개(${esc(D.wrongDropNames.join(', '))})는 잘못 빼서 되돌렸습니다. <span class="b b-ok">확인</span>`;
+
+/* ---------- 서가 ---------- */
+function spineClass(k) { return { readnot: 'read', unread: 'unread', out: 'out', chosen: 'read' }[I[k].status]; }
+const brought = [];
+const shelves = document.getElementById('shelves');
+shelves.innerHTML = D.shelves.map(sh => {
+  const ch = sh.items.filter(k => I[k].status === 'chosen');
+  const rest = sh.items.filter(k => I[k].status !== 'chosen');
+  return `<section class="shelf">
+    <div class="label"><h3>${esc(sh.name)}</h3><p>${esc(sh.desc)}</p><span class="count">${sh.items.length}개 가운데 ${ch.length}개</span></div>
+    <div>
+      <div class="front">${ch.map(k => `<button type="button" class="cand chosen" data-id="${k}" style="text-align:left;font:inherit;border:0;cursor:pointer">
+        <span class="name">${esc(I[k].name)}</span><span class="why" style="display:block;margin-top:4px">${esc(I[k].why)}</span></button>`).join('')}</div>
+      <div class="back"><span class="hint">${rest.length ? `고르지 않은 ${rest.length}개` : '찾은 것을 모두 고름'}</span>${rest.map(k =>
+        `<button type="button" class="spine ${spineClass(k)}" data-id="${k}">${esc(I[k].name)}</button>`).join('')}</div>
+    </div></section>`;
+}).join('');
+
+/* ---------- 렌즈: 숨기지 않고 흐리게 ---------- */
+const lensDefs = [
+  ['all', '모두 같게', () => true],
+  ['chosen', '고른 것', k => I[k].status === 'chosen'],
+  ['readnot', '읽고 안 고른 것', k => I[k].status === 'readnot'],
+  ...lanes.map(([l]) => ['lane:' + l, l + '에서 온 것', k => I[k].lane === l]),
+];
+const lens = document.getElementById('lens');
+lens.innerHTML = lensDefs.map(([key, label], i) => `<button type="button" data-lens="${key}" aria-pressed="${i === 0}">${esc(label)}</button>`).join('');
+function applyLens(key) {
+  const f = (lensDefs.find(d => d[0] === key) || lensDefs[0])[2];
+  document.querySelectorAll('#shelves [data-id]').forEach(el => el.classList.toggle('dim', !f(el.dataset.id)));
+  lens.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lens === key));
+}
+lens.addEventListener('click', e => { const b = e.target.closest('button'); if (b) applyLens(b.dataset.lens); });
+
+/* ---------- 출처 경로 서랍 ---------- */
+const badgeOf = it => {
+  if (it.status === 'chosen' || it.status === 'readnot') return it.pageUrl ? '<span class="b b-ok">확인</span>' : '<span class="b b-unv">미확인</span>';
+  // 뺀 것: 다시 보기에서 열어 맞게 뺐음을 확인했으면 확인, 이름과 소개만 보고 뺐으면 빼기 판단이 추론
+  if (it.status === 'out') return it.recheck === 'right-drop' ? '<span class="b b-ok">확인</span>' : '<span class="b b-inf">추론</span>';
+  return '<span class="b b-unv">미확인</span>';
+};
+const reasonLabel = { chosen: '고른 까닭', readnot: '고르지 않은 까닭', unread: '읽지 않은 까닭', out: '뺀 까닭' };
+const shelfOf = k => D.shelves.find(sh => sh.items.includes(Number(k)));
+let openKey = null, view = 'all';
+function openDrawer(k) {
+  openKey = k;
+  const it = I[k];
+  const dr = document.getElementById('drawer');
+  const link = u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 60))}</a>`;
+  const step = (lvl, val, cls = '') => `<li class="${cls}"><span class="lvl">${lvl}</span>${val}</li>`;
+  const path = [
+    step('찾은 길', esc(it.lane)),
+    it.query ? step('검색한 말', `${esc(it.queryPlain || '')}<br><span class="raw">${esc(it.query)}</span>`)
+             : step('검색한 말', '검색 없이 목록에서 읽음'),
+    it.site ? step('사이트', esc(it.site)) : step('사이트', '기록 없음 <span class="b b-unv">미확인</span>', 'gap'),
+    it.pageUrl ? step('읽은 쪽', link(it.pageUrl))
+      : it.recheckUrl ? step('다시 본 쪽', link(it.recheckUrl))
+      : step('읽은 쪽', '읽지 않음, 이어 그리지 않음', 'gap'),
+    step('항목', esc(it.name), 'end'),
+  ].join('');
+  const isBrought = brought.includes(k);
+  dr.innerHTML = `
+    <span class="state">${{ chosen: '<i class="sw chosen"></i>', readnot: '<i class="sw read"></i>', unread: '<i class="sw unread"></i>', out: '<i class="sw out"></i>' }[it.status]}${stNames[it.status]} ${badgeOf(it)}${it.rescued ? ' <span class="b b-inf">남의 목록에서 되살림</span>' : ''}</span>
+    <h3>${esc(it.name)}</h3>
+    <p style="font-size:var(--t-s);margin:0">${esc(it.desc)}</p>
+    <div class="k">${reasonLabel[it.status]}</div>
+    <p style="font-size:var(--t-s)">${esc(it.why)}${it.group ? ` <span class="hint">(${esc(it.group)})</span>` : ''} ${it.pageUrl ? `<button type="button" class="srcq" data-quote="${k}" aria-expanded="false">출처 구절</button>` : ''}</p>
+    <div class="quote" id="q-${k}" hidden><cite>${it.pageUrl ? esc(it.pageUrl.replace(/^https?:\/\//, '').slice(0, 60)) : ''}</cite>이 조사 기록에는 구절이 남지 않았습니다. 읽은 쪽 주소만 있습니다. <span class="b b-unv">미확인</span></div>
+    ${it.recheck ? `<p class="hint">${{ 'right-drop': '버린 쪽 다시 보기에서 열어 보고 맞게 뺀 것을 확인함', 'wrong-drop': '버린 쪽 다시 보기에서 잘못 뺀 것으로 보여 되돌림', 'open-failed': '버린 쪽 다시 보기에서 열려 했으나 열리지 않음' }[it.recheck]}</p>` : ''}
+    <div class="k">맡은 자리</div><p style="font-size:var(--t-s)">${esc(shelfOf(k)?.name)}</p>
+    <div class="k">어떻게 찾았나</div>
+    <ol class="path">${path}</ol>
+    <div class="acts">${pickAction(k)}</div>
+    ${canPick(k) || isPicked(k) ? '' : `<p class="lockwhy">읽고 판정하지 않은 항목이라 고를 수 없습니다. 가져와서 다음 조사에서 읽으면 고를 수 있습니다.</p>`}
+    <div class="acts">
+      <button class="btn small" type="button" data-same="${k}">같은 검색에서 온 것 진하게</button>
+      ${isPicked(k) || canPick(k) ? '' : isBrought
+        ? '<span class="spine brought">가져올 것에 넣음</span>'
+        : `<button class="btn small quiet" type="button" data-bring="${k}">이것도 가져오기</button>`}
+    </div>`;
+  document.querySelectorAll('#shelves .hit').forEach(x => x.classList.remove('hit'));
+  document.querySelectorAll(`#shelves [data-id="${k}"]`).forEach(x => x.classList.add('hit'));
+}
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-id]');
+  if (el) { openDrawer(el.dataset.id); if (window.innerWidth < 960) document.getElementById('drawer').scrollIntoView({ behavior: 'smooth' }); return; }
+  const same = e.target.closest('[data-same]');
+  if (same) {
+    const it = I[same.dataset.same];
+    const f = k => it.query ? I[k].query === it.query : I[k].lane === it.lane;
+    document.querySelectorAll('#shelves [data-id]').forEach(x => x.classList.toggle('dim', !f(x.dataset.id)));
+    lens.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    return;
+  }
+  const pk = e.target.closest('[data-pick]');
+  if (pk && pk.getAttribute('aria-disabled') !== 'true') { togglePick(pk.dataset.pick); return; }
+  const q = e.target.closest('[data-quote]');
+  if (q) { const box = document.getElementById('q-' + q.dataset.quote); box.hidden = !box.hidden; q.setAttribute('aria-expanded', !box.hidden); return; }
+  const br = e.target.closest('[data-bring]');
+  if (br) { brought.push(br.dataset.bring); updateBring(); openDrawer(br.dataset.bring); }
+});
+function updateBring() {
+  document.querySelectorAll('#shelves .spine').forEach(x => x.classList.toggle('brought', brought.includes(x.dataset.id)));
+  const bar = document.getElementById('bringbar');
+  bar.classList.toggle('show', brought.length > 0);
+  document.getElementById('bringText').textContent = `가져올 것 ${brought.length}개: ${brought.map(k => I[k].name).join(', ')}`;
+}
+document.getElementById('bringUndo').addEventListener('click', () => { const k = brought.pop(); updateBring(); if (k) openDrawer(k); });
+/* ---------- 고르기: 읽고 판정한 것만 고를 수 있음. 확인 없이 고르는 길은 두지 않음 ---------- */
+const picked = new Set(by('chosen'));
+const base = new Set(picked);
+function isPicked(k) { return picked.has(k); }
+function canPick(k) { return ['chosen', 'readnot'].includes(I[k].status) && !!I[k].pageUrl; }
+function pickAction(k) {
+  // 조사 과정 탭에는 바꾼 수·확정 띠가 없으므로 고르기 단추 대신 결과 고르기 탭으로 보냄
+  if (view === 'proc') return (isPicked(k) || canPick(k)) ? `<a class="btn small" href="#결과고르기">결과 고르기에서 ${isPicked(k) ? '빼기' : '고르기'}</a>` : '';
+  if (isPicked(k)) return `<button class="btn small" type="button" data-pick="${k}">빼기</button>`;
+  if (canPick(k)) return `<button class="btn small" type="button" data-pick="${k}">고르기</button>`;
+  return `<button class="btn small" type="button" data-pick="${k}" aria-disabled="true">고르기</button>`;
+}
+function togglePick(k) {
+  picked.has(k) ? picked.delete(k) : picked.add(k);
+  const added = [...picked].filter(x => !base.has(x)), removed = [...base].filter(x => !picked.has(x));
+  const changed = added.length + removed.length > 0;
+  document.querySelectorAll('#shelves [data-id]').forEach(el => {
+    el.classList.toggle('picked-new', added.includes(el.dataset.id));
+    el.classList.toggle('unpicked-now', removed.includes(el.dataset.id));
+  });
+  document.getElementById('pickBar').textContent = changed ? `고른 것 ${picked.size}개(더함 ${added.length}, 뺌 ${removed.length}). 확정하면 결과 둘째 판이 되고 첫째 판은 남습니다.` : '';
+  document.getElementById('confirmPick').hidden = !changed;
+  document.getElementById('toSetup').setAttribute('aria-disabled', changed);
+  document.getElementById('toSetup').classList.toggle('go', !changed);
+  document.getElementById('setupWhy').hidden = !changed;
+  openDrawer(k);
+}
+document.getElementById('confirmPick').addEventListener('click', () => {
+  base.clear(); picked.forEach(x => base.add(x));
+  document.getElementById('resultVer').textContent = '결과 둘째 판(첫째 판은 남음)';
+  document.querySelectorAll('.picked-new, .unpicked-now').forEach(el => el.classList.remove('picked-new', 'unpicked-now'));
+  document.getElementById('pickBar').textContent = '확정했습니다. 결과 둘째 판으로 셋업을 만들 수 있습니다.';
+  document.getElementById('confirmPick').hidden = true;
+  document.getElementById('toSetup').setAttribute('aria-disabled', 'false');
+  document.getElementById('toSetup').classList.add('go');
+  document.getElementById('setupWhy').hidden = true;
+});
+document.getElementById('toSetup').addEventListener('click', e => { if (e.currentTarget.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+/* ---------- 확신 낮은 것만 묻기(예시): 읽고 고르지 않은 것 가운데 둘 ---------- */
+const askList = by('readnot').slice(0, 2);
+const STOP_AFTER = 3;  // 쓸모 있는 답 뒤로 무관이 이만큼 이어지면 묻기를 멈춤(예시 값)
+let askI = 0, askDone = 0, sinceUseful = 0;
+function renderAsk() {
+  const card = document.getElementById('askCard');
+  document.getElementById('askDone').textContent = askDone;
+  document.getElementById('askStop').textContent = `쓸모 있는 답 뒤로 무관 ${sinceUseful} / 멈춤 기준 ${STOP_AFTER}`;
+  if (askI >= askList.length || sinceUseful >= STOP_AFTER) { card.className = 'clarify done'; card.innerHTML = '<span class="q">지금은 더 여쭐 것이 없습니다</span>'; return; }
+  const k = askList[askI];
+  card.className = 'clarify';
+  card.innerHTML = `<span class="n">여쭙기 ${askI + 1} / ${askList.length}</span><span class="q">${esc(I[k].name)}, 이 일에 쓸모 있나요?</span>
+    <div class="imp">${esc(I[k].desc)}</div>
+    <div class="opts"><button type="button" data-ans="yes">쓸모 있음</button><button type="button" data-ans="no">무관</button><button type="button" data-ans="skip">모름</button> <button type="button" data-id="${k}">출처 경로 보기</button></div>`;
+}
+document.getElementById('askCard').addEventListener('click', e => {
+  const b = e.target.closest('[data-ans]'); if (!b) return;
+  askDone++; sinceUseful = b.dataset.ans === 'yes' ? 0 : b.dataset.ans === 'no' ? sinceUseful + 1 : sinceUseful;
+  askI++; renderAsk();
+});
+renderAsk();
+document.getElementById('railUnseen').textContent = `못 본 곳 ${D.three.unexplored.length}`;
+
+/* ---------- 나눠 보기: #결과고르기, #조사과정 ---------- */
+function setView() {
+  const h = decodeURIComponent(location.hash);
+  const v = h === '#결과고르기' ? 'pick' : h === '#조사과정' ? 'proc' : 'all';
+  view = v;
+  if (openKey) openDrawer(openKey);
+  document.body.classList.toggle('view-pick', v === 'pick');
+  document.body.classList.toggle('view-proc', v === 'proc');
+  document.querySelectorAll('#viewtabs [data-view]').forEach(a => a.setAttribute('aria-current', a.dataset.view === v));
+}
+window.addEventListener('hashchange', setView);
+setView();
+
+// 다른 화면에서 #항목-번호 로 오면 그 항목의 서랍을 엶(셋업 부품 표의 "조사에서 보기")
+const want = decodeURIComponent(location.hash).match(/^#항목-(\d+)$/);
+if (want && I[want[1]]) { openDrawer(want[1]); document.querySelector(`#shelves [data-id="${want[1]}"]`)?.scrollIntoView({ block: 'center' }); }
+else openDrawer('1');
+</script>
+</body>
+</html>
