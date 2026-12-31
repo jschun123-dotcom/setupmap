@@ -1,0 +1,16 @@
+{
+ "name": "setup",
+ "version": "1.0.0",
+ "private": true,
+ "dependencies": {
+  "globe.gl": "2.46.2",
+  "satellite.js": "7.2.0",
+  "three-globe": "2.45.7",
+  "vite": "8.4.6"
+ },
+ "type": "module",
+ "scripts": {
+  "fetch": "node scripts/fetch-data.mjs",
+  "dev": "node scripts/fetch-data.mjs && vite"
+ }
+}

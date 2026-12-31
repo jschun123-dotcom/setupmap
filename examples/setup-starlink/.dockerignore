@@ -1,0 +1,5 @@
+# 이미지를 지을 때 이것들만 봄. 비밀값이 든 .env가 이미지로 들어가지 않게
+*
+!package.json
+!package-lock.json
+!files/example
